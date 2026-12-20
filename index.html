@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise 🌸</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #17152c;
+  color: #fff;
+  font-family: monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+.garden {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  padding: 30px 15px;
+}
+
+h1 {
+  color: #ff9ecb;
+  text-shadow: 3px 3px #6d356a;
+}
+
+.flowers {
+  font-size: 55px;
+  margin: 45px 0;
+  animation: grow 2s ease-in-out infinite alternate;
+}
+
+.flower {
+  display: inline-block;
+  animation: sway 2s ease-in-out infinite alternate;
+}
+
+.flower:nth-child(2) { animation-delay: .4s; }
+.flower:nth-child(3) { animation-delay: .8s; }
+
+.grass {
+  height: 65px;
+  background: repeating-linear-gradient(
+    90deg, #386c48 0 12px, #4d9159 12px 24px
+  );
+  border-top: 6px solid #79bd70;
+}
+
+.heart {
+  position: absolute;
+  animation: float 5s linear infinite;
+  font-size: 20px;
+}
+
+button {
+  background: #ff91c7;
+  color: #30172e;
+  border: 3px solid white;
+  padding: 15px 25px;
+  font-family: monospace;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 4px 4px #9b4c86;
+}
+
+#message {
+  display: none;
+  color: #ffc4df;
+  font-size: 18px;
+  line-height: 1.8;
+  margin-top: 25px;
+}
+
+@keyframes grow {
+  from { transform: scale(.85); }
+  to { transform: scale(1.1); }
+}
+
+@keyframes sway {
+  from { transform: rotate(-8deg); }
+  to { transform: rotate(8deg); }
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-100vh); }
+}
+</style>
+</head>
+<body>
+
+<div class="garden">
+  <h1>🌸 A LITTLE GARDEN 🌸</h1>
+  <p>Something beautiful is waiting for you...</p>
+
+  <div class="flowers">
+    <span class="flower">🌷</span>
+    <span class="flower">🌸</span>
+    <span class="flower">🌼</span>
+    <span class="flower">🌷</span>
+  </div>
+
+  <div class="grass"></div>
+
+  <br>
+  <button onclick="reveal()">OPEN YOUR SURPRISE 💗</button>
+
+  <div id="message">
+    Happy Birthday! 🎂<br>
+    I hope your day is as beautiful as these flowers.<br>
+    You deserve all the happiness in the world! 💗
+  </div>
+</div>
+
+<script>
+function reveal() {
+  document.getElementById("message").style.display = "block";
+  document.querySelector("button").textContent = "A LITTLE LOVE FOR YOU 💗";
+}
+
+for (let i = 0; i < 15; i++) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.textContent = "💗";
+  heart.style.left = Math.random() * 100 + "%";
+  heart.style.animationDelay = Math.random() * 5 + "s";
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
