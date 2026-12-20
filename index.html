@@ -1,141 +1,223 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Surprise 🌸</title>
+<title>Pour Ayoush 🌷</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #17152c;
-  color: #fff;
-  font-family: monospace;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  overflow: hidden;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100e20;color:white;
+ font-family:Georgia,serif;text-align:center;
+ overflow-x:hidden;min-height:100vh;
 }
-
-.garden {
-  position: relative;
-  width: 100%;
-  max-width: 650px;
-  padding: 30px 15px;
+#sky{
+ position:fixed;inset:0;width:100%;height:100%;
+ z-index:0;pointer-events:none;
 }
-
-h1 {
-  color: #ff9ecb;
-  text-shadow: 3px 3px #6d356a;
+main{
+ position:relative;z-index:1;min-height:100vh;
+ display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ padding:35px 16px;
 }
-
-.flowers {
-  font-size: 55px;
-  margin: 45px 0;
-  animation: grow 2s ease-in-out infinite alternate;
+.eyebrow{
+ color:#e9a6d1;letter-spacing:5px;
+ font:11px monospace;text-transform:uppercase;
 }
-
-.flower {
-  display: inline-block;
-  animation: sway 2s ease-in-out infinite alternate;
+h1{
+ font-size:clamp(42px,10vw,76px);
+ color:#ffc4e5;margin:18px 0;
+ text-shadow:0 0 25px #ee82ca;
+ animation:appear 2s both;
 }
-
-.flower:nth-child(2) { animation-delay: .4s; }
-.flower:nth-child(3) { animation-delay: .8s; }
-
-.grass {
-  height: 65px;
-  background: repeating-linear-gradient(
-    90deg, #386c48 0 12px, #4d9159 12px 24px
-  );
-  border-top: 6px solid #79bd70;
+.subtitle{color:#d6b8dc;font-size:17px}
+#garden{
+ width:min(100%,600px);height:auto;
+ image-rendering:pixelated;
+ filter:drop-shadow(0 0 22px #e879c455);
+ margin:12px 0;
 }
-
-.heart {
-  position: absolute;
-  animation: float 5s linear infinite;
-  font-size: 20px;
+button{
+ border:1px solid #f5b4dd;
+ background:linear-gradient(135deg,#e78abb,#a968bb);
+ color:white;padding:16px 26px;
+ border-radius:40px;font-size:15px;
+ cursor:pointer;letter-spacing:1px;
+ box-shadow:0 0 25px #e879c455;
+ transition:.3s;
 }
-
-button {
-  background: #ff91c7;
-  color: #30172e;
-  border: 3px solid white;
-  padding: 15px 25px;
-  font-family: monospace;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 4px 4px #9b4c86;
+button:hover{transform:scale(1.07)}
+#letter{
+ display:none;max-width:520px;
+ padding:28px;margin:20px auto;
+ background:#ffffff0d;
+ border:1px solid #d995c755;
+ border-radius:20px;
+ backdrop-filter:blur(8px);
+ animation:appear 1.5s both;
+ line-height:1.9;color:#f4dcec;
 }
-
-#message {
-  display: none;
-  color: #ffc4df;
-  font-size: 18px;
-  line-height: 1.8;
-  margin-top: 25px;
+#letter h2{color:#ffb9dc;font-size:27px}
+.signature{color:#f5a9d4;font-style:italic}
+footer{color:#987caa;font:11px monospace;margin-top:25px}
+.petal{
+ position:fixed;top:-20px;z-index:2;
+ pointer-events:none;animation:fall linear forwards;
 }
-
-@keyframes grow {
-  from { transform: scale(.85); }
-  to { transform: scale(1.1); }
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px)}
+ to{opacity:1;transform:translateY(0)}
 }
-
-@keyframes sway {
-  from { transform: rotate(-8deg); }
-  to { transform: rotate(8deg); }
-}
-
-@keyframes float {
-  from { transform: translateY(100vh); }
-  to { transform: translateY(-100vh); }
+@keyframes fall{
+ to{transform:translate(var(--drift),110vh) rotate(650deg);opacity:0}
 }
 </style>
 </head>
 <body>
+<canvas id="sky"></canvas>
 
-<div class="garden">
-  <h1>🌸 A LITTLE GARDEN 🌸</h1>
-  <p>Something beautiful is waiting for you...</p>
+<main>
+ <div class="eyebrow">✦ UNE PETITE SURPRISE ✦</div>
+ <h1>Pour Ayoush ♡</h1>
+ <p class="subtitle">J'ai quelque chose de spécial pour toi...</p>
 
-  <div class="flowers">
-    <span class="flower">🌷</span>
-    <span class="flower">🌸</span>
-    <span class="flower">🌼</span>
-    <span class="flower">🌷</span>
-  </div>
+ <canvas id="garden" width="320" height="190"></canvas>
 
-  <div class="grass"></div>
+ <p style="color:#e9b8d9;font-size:14px">
+  Une petite fleur, pour une personne exceptionnelle.
+ </p>
 
-  <br>
-  <button onclick="reveal()">OPEN YOUR SURPRISE 💗</button>
+ <button id="open">Découvrir ma surprise ✨</button>
 
-  <div id="message">
-    Happy Birthday! 🎂<br>
-    I hope your day is as beautiful as these flowers.<br>
-    You deserve all the happiness in the world! 💗
-  </div>
-</div>
+ <section id="letter">
+  <div style="font-size:34px">🌷 🌸 🌷</div>
+  <h2>Joyeux 17ème anniversaire, Ayoush !</h2>
+  <p>
+   Aujourd'hui est un jour spécial, parce que c'est le tien.
+   <br><br>
+   Je te souhaite une année remplie de bonheur,
+   de sourires, de belles surprises et de rêves réalisés.
+   <br><br>
+   Que chaque jour soit aussi beau que ce petit jardin,
+   et que la vie t'offre mille raisons de sourire.
+   <br><br>
+   Continue de briller et de rester cette personne unique.
+   Tu mérites tout le bonheur du monde. 💗
+  </p>
+  <div class="signature">Avec plein de belles pensées ♡</div>
+ </section>
+
+ <footer>FAIT AVEC AMOUR · POUR AYOUSH · 17 ANS</footer>
+</main>
 
 <script>
-function reveal() {
-  document.getElementById("message").style.display = "block";
-  document.querySelector("button").textContent = "A LITTLE LOVE FOR YOU 💗";
+// CIEL ÉTOILÉ
+const sky=document.getElementById("sky");
+const ctx=sky.getContext("2d");
+let stars=[];
+
+function resize(){
+ sky.width=innerWidth;
+ sky.height=innerHeight;
+ stars=Array.from({length:100},()=>({
+  x:Math.random()*sky.width,
+  y:Math.random()*sky.height,
+  s:Math.random()*2+0.5,
+  a:Math.random()
+ }));
+}
+resize();
+addEventListener("resize",resize);
+
+function drawSky(){
+ ctx.clearRect(0,0,sky.width,sky.height);
+ stars.forEach(s=>{
+  s.a+=.025;
+  ctx.globalAlpha=.3+Math.abs(Math.sin(s.a))*.7;
+  ctx.fillStyle="#fff0fa";
+  ctx.fillRect(s.x,s.y,s.s,s.s);
+ });
+ ctx.globalAlpha=1;
+ requestAnimationFrame(drawSky);
+}
+drawSky();
+
+// JARDIN PIXEL ART
+const garden=document.getElementById("garden");
+const g=garden.getContext("2d");
+let growth=0;
+let start=performance.now();
+
+function pixel(x,y,w,h,color){
+ g.fillStyle=color;
+ g.fillRect(Math.round(x),Math.round(y),w,h);
 }
 
-for (let i = 0; i < 15; i++) {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.textContent = "💗";
-  heart.style.left = Math.random() * 100 + "%";
-  heart.style.animationDelay = Math.random() * 5 + "s";
-  document.body.appendChild(heart);
+function drawFlower(x,base,height,color,t){
+ const stem=Math.max(0,height*t);
+ pixel(x,base-stem,4,stem,"#65a879");
+
+ if(t>.65){
+  let r=Math.min(1,(t-.65)/.35);
+  let size=Math.floor(r*8);
+  let cy=base-height-5;
+  [[-8,0],[8,0],[0,-8],[0,8]].forEach(([dx,dy])=>{
+   pixel(x+dx-size/2+2,cy+dy-size/2+2,size,size,color);
+  });
+  pixel(x-3,cy-3,7,7,"#ffe58a");
+ }
 }
+
+function drawGarden(now){
+ g.clearRect(0,0,320,190);
+ growth=Math.min(1,(now-start)/3500);
+ // Sol et herbe
+ pixel(0,160,320,30,"#315c48");
+ for(let x=0;x<320;x+=8){
+  pixel(x,155,4,5,"#71a66d");
+ }
+ // Petites étoiles du jardin
+ for(let i=0;i<12;i++){
+  let x=(i*47+20)%310;
+  let y=30+(i*29)%90;
+  pixel(x,y,2,2,"#ffe4f5");
+ }
+ // Fleurs qui poussent
+ drawFlower(75,155,65,"#ff9bcf",growth);
+ drawFlower(155,155,90,"#d9a5ff",growth);
+ drawFlower(245,155,72,"#ff9bcf",growth);
+ // Feuilles
+ if(growth>.35){
+  pixel(75,120,12,4,"#79c68b");
+  pixel(155,125,12,4,"#79c68b");
+  pixel(245,127,12,4,"#79c68b");
+ }
+ requestAnimationFrame(drawGarden);
+}
+requestAnimationFrame(drawGarden);
+
+// PÉTALES FLOTTANTS
+function petals(){
+ const p=document.createElement("div");
+ p.className="petal";
+ p.textContent=["🌸","🌷","✿","♡"][Math.floor(Math.random()*4)];
+ p.style.left=Math.random()*100+"vw";
+ p.style.fontSize=(12+Math.random()*15)+"px";
+ p.style.setProperty("--drift",(Math.random()*160-80)+"px");
+ p.style.animationDuration=(5+Math.random()*6)+"s";
+ document.body.appendChild(p);
+ setTimeout(()=>p.remove(),11000);
+}
+setInterval(petals,550);
+
+// SURPRISE
+document.getElementById("open").addEventListener("click",()=>{
+ document.getElementById("letter").style.display="block";
+ document.getElementById("open").style.display="none";
+ for(let i=0;i<35;i++)setTimeout(petals,i*90);
+});
 </script>
-
 </body>
 </html>
