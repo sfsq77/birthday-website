@@ -4,66 +4,62 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pour Ayoush 🌷</title>
+<title>Pour Ayoush 🌸</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#100e20;color:white;
+ margin:0;background:#100d20;color:white;
  font-family:Georgia,serif;text-align:center;
  overflow-x:hidden;min-height:100vh;
 }
-#sky{
- position:fixed;inset:0;width:100%;height:100%;
- z-index:0;pointer-events:none;
-}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 main{
  position:relative;z-index:1;min-height:100vh;
  display:flex;flex-direction:column;
  align-items:center;justify-content:center;
- padding:35px 16px;
+ padding:35px 14px;
 }
-.eyebrow{
- color:#e9a6d1;letter-spacing:5px;
- font:11px monospace;text-transform:uppercase;
-}
+.tag{color:#eeb4df;letter-spacing:5px;font:11px monospace}
 h1{
- font-size:clamp(42px,10vw,76px);
- color:#ffc4e5;margin:18px 0;
- text-shadow:0 0 25px #ee82ca;
+ font-size:clamp(43px,10vw,75px);
+ color:#ffc2e7;text-shadow:0 0 25px #ec80c8;
+ margin:20px 0;
  animation:appear 2s both;
 }
-.subtitle{color:#d6b8dc;font-size:17px}
+.subtitle{color:#e2c4e6;font-size:16px}
 #garden{
- width:min(100%,600px);height:auto;
+ width:min(100%,760px);height:auto;
  image-rendering:pixelated;
- filter:drop-shadow(0 0 22px #e879c455);
- margin:12px 0;
+ filter:drop-shadow(0 0 22px #f08ac755);
+ margin:15px 0;
 }
 button{
- border:1px solid #f5b4dd;
- background:linear-gradient(135deg,#e78abb,#a968bb);
- color:white;padding:16px 26px;
- border-radius:40px;font-size:15px;
- cursor:pointer;letter-spacing:1px;
- box-shadow:0 0 25px #e879c455;
+ border:1px solid #ffd0eb;
+ background:linear-gradient(135deg,#ec91c6,#a76bc5);
+ color:white;padding:16px 27px;
+ border-radius:35px;cursor:pointer;
+ font-size:14px;letter-spacing:1px;
+ box-shadow:0 0 25px #ed8bc755;
  transition:.3s;
 }
-button:hover{transform:scale(1.07)}
+button:hover{transform:scale(1.08)}
 #letter{
  display:none;max-width:520px;
- padding:28px;margin:20px auto;
- background:#ffffff0d;
- border:1px solid #d995c755;
+ padding:28px;margin:25px auto;
+ background:#ffffff10;
+ border:1px solid #eaa6d766;
  border-radius:20px;
  backdrop-filter:blur(8px);
  animation:appear 1.5s both;
- line-height:1.9;color:#f4dcec;
+ line-height:1.9;color:#f8dff0;
 }
-#letter h2{color:#ffb9dc;font-size:27px}
-.signature{color:#f5a9d4;font-style:italic}
-footer{color:#987caa;font:11px monospace;margin-top:25px}
+#letter h2{color:#ffbce1;font-size:27px}
+footer{
+ color:#d6a5cb;font:12px monospace;
+ letter-spacing:2px;margin-top:30px;
+}
 .petal{
- position:fixed;top:-20px;z-index:2;
+ position:fixed;top:-30px;z-index:2;
  pointer-events:none;animation:fall linear forwards;
 }
 @keyframes appear{
@@ -76,40 +72,48 @@ footer{color:#987caa;font:11px monospace;margin-top:25px}
 </style>
 </head>
 <body>
+
 <canvas id="sky"></canvas>
 
 <main>
- <div class="eyebrow">✦ UNE PETITE SURPRISE ✦</div>
- <h1>Pour Ayoush ♡</h1>
- <p class="subtitle">J'ai quelque chose de spécial pour toi...</p>
+ <div class="tag">✦ UN PETIT CADEAU POUR TOI ✦</div>
+ <h1>Ayoush ♡</h1>
+ <p class="subtitle">Un jardin rempli de fleurs, rien que pour toi...</p>
 
- <canvas id="garden" width="320" height="190"></canvas>
+ <canvas id="garden" width="480" height="280"></canvas>
 
- <p style="color:#e9b8d9;font-size:14px">
-  Une petite fleur, pour une personne exceptionnelle.
+ <p style="color:#f2c6e5">
+  Chaque fleur représente un petit souhait de bonheur. 🌷
  </p>
 
- <button id="open">Découvrir ma surprise ✨</button>
+ <button id="open">Ouvrir ma surprise ✨</button>
 
  <section id="letter">
-  <div style="font-size:34px">🌷 🌸 🌷</div>
+  <div style="font-size:38px">🌸 🌷 🌸</div>
   <h2>Joyeux 17ème anniversaire, Ayoush !</h2>
   <p>
-   Aujourd'hui est un jour spécial, parce que c'est le tien.
+   Aujourd'hui, c'est ton jour ! 💗
    <br><br>
-   Je te souhaite une année remplie de bonheur,
-   de sourires, de belles surprises et de rêves réalisés.
+   Je te souhaite une vie remplie de bonheur,
+   de magnifiques souvenirs, de réussite
+   et de moments inoubliables.
    <br><br>
-   Que chaque jour soit aussi beau que ce petit jardin,
-   et que la vie t'offre mille raisons de sourire.
+   Que tous tes rêves deviennent réalité
+   et que ton sourire ne disparaisse jamais.
    <br><br>
-   Continue de briller et de rester cette personne unique.
-   Tu mérites tout le bonheur du monde. 💗
+   Tu mérites toutes les belles choses
+   que la vie peut offrir.
+   <br><br>
+   Profite de tes 17 ans, cette journée est à toi ! 🎂
   </p>
-  <div class="signature">Avec plein de belles pensées ♡</div>
+  <div style="color:#ffb6df;font-style:italic">
+   Avec plein d'amour ♡
+  </div>
  </section>
 
- <footer>FAIT AVEC AMOUR · POUR AYOUSH · 17 ANS</footer>
+ <footer>
+  FAIT AVEC AMOUR ♡ · FAIT PAR SFSQ
+ </footer>
 </main>
 
 <script>
@@ -121,11 +125,11 @@ let stars=[];
 function resize(){
  sky.width=innerWidth;
  sky.height=innerHeight;
- stars=Array.from({length:100},()=>({
+ stars=Array.from({length:120},()=>({
   x:Math.random()*sky.width,
   y:Math.random()*sky.height,
-  s:Math.random()*2+0.5,
-  a:Math.random()
+  s:Math.random()*2+1,
+  a:Math.random()*6
  }));
 }
 resize();
@@ -136,7 +140,7 @@ function drawSky(){
  stars.forEach(s=>{
   s.a+=.025;
   ctx.globalAlpha=.3+Math.abs(Math.sin(s.a))*.7;
-  ctx.fillStyle="#fff0fa";
+  ctx.fillStyle="#ffe9fa";
   ctx.fillRect(s.x,s.y,s.s,s.s);
  });
  ctx.globalAlpha=1;
@@ -144,80 +148,132 @@ function drawSky(){
 }
 drawSky();
 
-// JARDIN PIXEL ART
+// GRAND JARDIN PIXEL ART
 const garden=document.getElementById("garden");
 const g=garden.getContext("2d");
-let growth=0;
-let start=performance.now();
 
-function pixel(x,y,w,h,color){
+const flowers=[
+ [25,225,75,"#ff91c8"],
+ [65,225,105,"#e9a3ff"],
+ [105,225,65,"#fff0ad"],
+ [145,225,115,"#ff91c8"],
+ [185,225,80,"#c7a2ff"],
+ [225,225,125,"#ffb1d9"],
+ [265,225,70,"#fff0ad"],
+ [305,225,110,"#e9a3ff"],
+ [345,225,85,"#ff91c8"],
+ [385,225,125,"#ffc1e3"],
+ [425,225,75,"#c7a2ff"],
+ [455,225,100,"#ff9acb"]
+];
+
+const extra=[
+ [45,225,45,"#fff0ad"],
+ [125,225,50,"#ffb1d9"],
+ [205,225,55,"#ff91c8"],
+ [285,225,48,"#fff0ad"],
+ [365,225,53,"#e9a3ff"],
+ [445,225,48,"#ffb1d9"]
+];
+
+function block(x,y,w,h,color){
  g.fillStyle=color;
  g.fillRect(Math.round(x),Math.round(y),w,h);
 }
 
-function drawFlower(x,base,height,color,t){
- const stem=Math.max(0,height*t);
- pixel(x,base-stem,4,stem,"#65a879");
+function flower(f,t){
+ const [x,base,height,color]=f;
+ const stem=height*t;
+ const top=base-stem;
 
- if(t>.65){
-  let r=Math.min(1,(t-.65)/.35);
-  let size=Math.floor(r*8);
-  let cy=base-height-5;
-  [[-8,0],[8,0],[0,-8],[0,8]].forEach(([dx,dy])=>{
-   pixel(x+dx-size/2+2,cy+dy-size/2+2,size,size,color);
+ // Tige
+ block(x-2,base-stem,5,stem,"#548f62");
+
+ // Feuilles
+ if(t>.35){
+  block(x-13,base-height*.45,12,5,"#70bd79");
+  block(x+3,base-height*.65,12,5,"#79c985");
+  block(x-13,base-height*.45-4,5,4,"#70bd79");
+ }
+
+ // Fleur qui s'ouvre
+ if(t>.55){
+  const open=Math.min(1,(t-.55)/.45);
+  const r=Math.floor(5*open);
+  const cy=top-7;
+  const petals=[
+   [-r-3,-r],[3,-r-3],
+   [r+3,-r],[3,r+3],
+   [-r-3,3],[-r-3,-r-3]
+  ];
+
+  petals.forEach(([dx,dy],i)=>{
+   block(x+dx,cy+dy,7,7,color);
   });
-  pixel(x-3,cy-3,7,7,"#ffe58a");
+
+  block(x-3,cy-3,7,7,"#ffe99a");
+  block(x-1,cy-1,3,3,"#fff8d5");
  }
 }
 
-function drawGarden(now){
- g.clearRect(0,0,320,190);
- growth=Math.min(1,(now-start)/3500);
- // Sol et herbe
- pixel(0,160,320,30,"#315c48");
- for(let x=0;x<320;x+=8){
-  pixel(x,155,4,5,"#71a66d");
+function drawGarden(){
+ g.clearRect(0,0,480,280);
+
+ // Fond du jardin
+ block(0,228,480,52,"#264d40");
+ block(0,238,480,42,"#315c47");
+
+ // Herbe pixelisée
+ for(let x=0;x<480;x+=8){
+  block(x,220,4,9,"#71aa70");
+  block(x+4,225,4,5,"#548b61");
  }
- // Petites étoiles du jardin
- for(let i=0;i<12;i++){
-  let x=(i*47+20)%310;
-  let y=30+(i*29)%90;
-  pixel(x,y,2,2,"#ffe4f5");
+
+ // Petites fleurs au sol
+ for(let x=8;x<480;x+=19){
+  block(x,215+(x%3)*2,4,4,"#ffb8df");
+  block(x+4,215+(x%3)*2,4,4,"#ffe5a0");
  }
- // Fleurs qui poussent
- drawFlower(75,155,65,"#ff9bcf",growth);
- drawFlower(155,155,90,"#d9a5ff",growth);
- drawFlower(245,155,72,"#ff9bcf",growth);
- // Feuilles
- if(growth>.35){
-  pixel(75,120,12,4,"#79c68b");
-  pixel(155,125,12,4,"#79c68b");
-  pixel(245,127,12,4,"#79c68b");
- }
+
+ const now=performance.now();
+ flowers.forEach((f,i)=>{
+  let t=Math.min(1,Math.max(0,(now-start-i*180)/1800));
+  flower(f,t);
+ });
+ extra.forEach((f,i)=>{
+  let t=Math.min(1,Math.max(0,(now-start-i*100-900)/1300));
+  flower(f,t);
+ });
+
  requestAnimationFrame(drawGarden);
 }
+
+let start=performance.now();
 requestAnimationFrame(drawGarden);
 
-// PÉTALES FLOTTANTS
+// PÉTALES QUI TOMBENT
 function petals(){
  const p=document.createElement("div");
  p.className="petal";
- p.textContent=["🌸","🌷","✿","♡"][Math.floor(Math.random()*4)];
+ p.textContent=["🌸","🌷","✿","♡","🌺"][Math.floor(Math.random()*5)];
  p.style.left=Math.random()*100+"vw";
- p.style.fontSize=(12+Math.random()*15)+"px";
- p.style.setProperty("--drift",(Math.random()*160-80)+"px");
+ p.style.fontSize=(12+Math.random()*16)+"px";
+ p.style.setProperty("--drift",(Math.random()*180-90)+"px");
  p.style.animationDuration=(5+Math.random()*6)+"s";
  document.body.appendChild(p);
- setTimeout(()=>p.remove(),11000);
+ setTimeout(()=>p.remove(),12000);
 }
-setInterval(petals,550);
+setInterval(petals,400);
 
 // SURPRISE
 document.getElementById("open").addEventListener("click",()=>{
  document.getElementById("letter").style.display="block";
  document.getElementById("open").style.display="none";
- for(let i=0;i<35;i++)setTimeout(petals,i*90);
+ for(let i=0;i<40;i++){
+  setTimeout(petals,i*80);
+ }
 });
 </script>
 </body>
 </html>
+
