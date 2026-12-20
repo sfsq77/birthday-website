@@ -3,343 +3,237 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pour Ayoush ♡</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayoush ♡ 17 ans</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap');
-
 *{box-sizing:border-box}
 body{
- margin:0;
- min-height:100vh;
+ margin:0;background:#160d29;color:#ffe5f4;
+ font-family:monospace;text-align:center;
  overflow-x:hidden;
- color:white;
- background:radial-gradient(ellipse at bottom,#281044 0%,#100b25 48%,#050711 100%);
- font-family:Poppins,sans-serif;
- text-align:center;
+ image-rendering:pixelated;
 }
-#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
-.screen{
- position:relative;z-index:2;
- min-height:100vh;
- display:flex;flex-direction:column;
- align-items:center;justify-content:center;
- padding:35px 18px;
+#sky{
+ position:fixed;inset:0;pointer-events:none;
+ background:radial-gradient(ellipse at bottom,#44204f,#160d29 70%);
 }
-.hidden{display:none!important}
-.glow{
- text-shadow:0 0 12px #ff8fdb,0 0 35px #ff4dbb,0 0 65px #a64cff;
-}
-.gift{
- font-size:100px;
- animation:bounce 1.5s infinite;
- filter:drop-shadow(0 0 25px #ff62c5);
-}
-@keyframes bounce{
- 0%,100%{transform:translateY(0) rotate(-5deg)}
- 50%{transform:translateY(-18px) rotate(5deg)}
-}
+#stars{position:fixed;inset:0;pointer-events:none}
+main{position:relative;z-index:1;padding:50px 15px}
 h1{
- font-family:'Playfair Display',serif;
- font-size:clamp(38px,8vw,75px);
- margin:15px 0;
+ color:#ffb4df;font-size:clamp(30px,8vw,60px);
+ text-shadow:4px 4px #9d4d91,0 0 20px #ff8dcc;
+ line-height:1.3;
 }
-p{color:#f3d9f1;line-height:1.8}
+p{color:#ffd5ee;line-height:1.8}
 button{
- border:0;border-radius:50px;
- padding:17px 30px;
- font-family:Poppins,sans-serif;
- font-weight:800;font-size:15px;
- letter-spacing:1px;
- color:#381044;
- background:linear-gradient(110deg,#ff9bdc,#ffc4e9,#d9a3ff);
- cursor:pointer;
- box-shadow:0 0 25px #ff6dcc88,0 8px 25px #0006;
- transition:.25s;
+ font-family:monospace;font-weight:bold;
+ font-size:16px;padding:17px 22px;
+ color:#5c2853;background:#ffb9df;
+ border:4px solid #fff0f8;
+ box-shadow:5px 5px #9e5591;
+ cursor:pointer;margin:15px;
 }
-button:hover{transform:scale(1.08);box-shadow:0 0 40px #ff7bdc}
-.small{font-size:12px;letter-spacing:3px;color:#d9a5e9}
-#countNumber{
- font-size:130px;font-weight:800;
- color:#ffb5e9;
- text-shadow:0 0 35px #ff4dc4;
- animation:zoom .8s;
-}
-@keyframes zoom{
- from{transform:scale(.2);opacity:0}
- to{transform:scale(1);opacity:1}
-}
-.badge{
- display:inline-block;padding:10px 25px;
- border:1px solid #ff9bdf;border-radius:30px;
- color:#ffd1ef;letter-spacing:5px;
- background:#ffffff10;
-}
+button:hover{transform:translate(-2px,-2px)}
 #garden{
- position:relative;width:100%;max-width:900px;
- height:350px;margin:20px auto 5px;
+ position:relative;max-width:900px;
+ height:360px;margin:25px auto 0;
+ border-bottom:8px solid #477b58;
+ background:linear-gradient(transparent 75%,#244333 75%);
+ overflow:hidden;
 }
 .flower{
- position:absolute;bottom:0;
- width:50px;height:110px;
+ position:absolute;bottom:5px;
+ width:50px;height:125px;
+ animation:sway 2.5s ease-in-out infinite alternate;
  transform-origin:bottom;
- animation:sway 3s ease-in-out infinite alternate;
 }
-@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+@keyframes sway{
+ from{transform:rotate(-5deg)}
+ to{transform:rotate(5deg)}
+}
 .stem{
- position:absolute;bottom:0;left:24px;
- width:5px;height:75px;background:#55bd78;
- border-radius:10px;
+ position:absolute;bottom:0;left:23px;
+ width:5px;height:75px;background:#61b978;
 }
 .leaf{
- position:absolute;bottom:35px;left:27px;
- width:22px;height:11px;background:#65d68a;
- border-radius:100% 0 100% 0;
- transform:rotate(-25deg);
+ position:absolute;bottom:40px;left:27px;
+ width:18px;height:9px;background:#7bd28c;
+ box-shadow:4px 4px #397d53;
 }
 .bloom{
  position:absolute;top:0;left:5px;
  width:40px;height:40px;
- animation:spin 12s linear infinite;
+ animation:bloom 2s ease-in-out infinite alternate;
 }
+@keyframes bloom{from{transform:scale(.8)}to{transform:scale(1.1)}}
 .petal{
- position:absolute;width:17px;height:17px;
- border-radius:50%;background:var(--petal);
- box-shadow:0 0 12px var(--petal);
+ position:absolute;width:15px;height:15px;
+ background:var(--pink);
+ box-shadow:3px 3px #a34e88;
 }
-.petal:nth-child(1){left:12px;top:0}
-.petal:nth-child(2){left:23px;top:11px}
-.petal:nth-child(3){left:12px;top:22px}
-.petal:nth-child(4){left:1px;top:11px}
+.p1{top:0;left:12px}
+.p2{top:12px;left:24px}
+.p3{top:24px;left:12px}
+.p4{top:12px;left:0}
 .center{
- position:absolute;left:13px;top:13px;
- width:14px;height:14px;border-radius:50%;
- background:#ffe58a;z-index:2;
- box-shadow:0 0 10px #ffe58a;
+ position:absolute;top:13px;left:13px;
+ width:12px;height:12px;background:#ffe98c;
+ z-index:2;
 }
-@keyframes spin{to{transform:rotate(360deg)}}
-#letterBox{
- max-width:650px;width:100%;
- margin:25px auto;padding:30px;
- border:1px solid #ff9cdb66;
- border-radius:25px;
- background:linear-gradient(145deg,#ffffff15,#ffffff08);
- box-shadow:0 0 35px #e65acb22;
- display:none;
+.butterfly{
+ position:fixed;z-index:3;pointer-events:none;
+ font-size:27px;
+ image-rendering:pixelated;
+ animation:fly 12s linear infinite;
 }
-#letterBox.open{display:block;animation:zoom .6s}
-#letterBox p{font-family:'Playfair Display',serif;font-size:18px}
-#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
-footer{
- position:relative;z-index:3;
- padding:25px 10px 35px;
- color:#dba9df;font-size:11px;letter-spacing:3px;
+@keyframes fly{
+ 0%{transform:translate(-10vw,15vh)}
+ 25%{transform:translate(30vw,-5vh)}
+ 50%{transform:translate(65vw,20vh)}
+ 75%{transform:translate(100vw,-10vh)}
+ 100%{transform:translate(120vw,10vh)}
 }
 .heart{
- position:fixed;bottom:-30px;z-index:1;
- pointer-events:none;animation:rise 7s linear forwards;
+ position:fixed;bottom:-30px;z-index:3;
+ animation:rise 8s linear forwards;pointer-events:none;
 }
 @keyframes rise{
- to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+ to{transform:translateY(-110vh);opacity:0}
 }
+#letter{
+ display:none;max-width:600px;margin:30px auto;
+ padding:25px;border:4px dashed #ffacd9;
+ background:#48264d;
+ line-height:2;
+}
+#letter.show{display:block}
+footer{
+ position:relative;z-index:2;padding:30px 10px;
+ color:#f8b5de;letter-spacing:2px;font-size:12px;
+}
+.hidden{display:none!important}
 </style>
 </head>
-
 <body>
+<div id="sky"></div>
 <canvas id="stars"></canvas>
-<canvas id="confetti"></canvas>
 
-<section class="screen" id="welcome">
- <div class="gift">🎁</div>
- <div class="small">UNE PETITE SURPRISE POUR</div>
- <h1 class="glow">Ayoush ♡</h1>
- <p>J'ai préparé quelque chose de spécial pour toi...</p>
- <button id="openButton">OUVRIR MON CADEAU ✨</button>
- <p class="small" style="margin-top:30px">FAIS UN VŒU ♡</p>
-</section>
+<main>
+ <div style="font-size:50px">🌸 🦋 🌷</div>
+ <p>UNE PETITE SURPRISE POUR</p>
+ <h1>AYOUSH ♡</h1>
+ <p>Un petit jardin magique rien que pour toi...</p>
+ <button id="start">🌷 DÉCOUVRIR MON JARDIN 🌷</button>
 
-<section class="screen hidden" id="countdown">
- <div class="small">ATTENTION AYOUSH...</div>
- <div id="countNumber">3</div>
- <p>La magie commence maintenant ✨</p>
-</section>
-
-<section class="screen hidden" id="birthday">
- <div class="small">AUJOURD'HUI, C'EST TON JOUR !</div>
- <h1 class="glow">JOYEUX<br>ANNIVERSAIRE !</h1>
- <h1 style="color:#ffb6e8;margin:0">AYOUSH ♡</h1>
- <div class="badge">17 ANS ✨</div>
- <p>17 ans de beauté, de sourires et de magie.<br>Aujourd'hui, le monde brille un peu plus grâce à toi.</p>
-
- <div id="garden"></div>
-
- <button id="letterButton">💌 OUVRIR TA LETTRE</button>
-
- <div id="letterBox">
-  <h2 class="glow">Pour Ayoush ♡</h2>
-  <p>
-   Aujourd'hui est un jour spécial, parce que c'est TON jour ! 💗<br><br>
-   Je te souhaite une année remplie de bonheur, de réussite,
-   de beaux souvenirs et de rêves qui deviennent réalité.<br><br>
-   Que chaque jour t'apporte une nouvelle raison de sourire,
-   et que cette nouvelle année soit encore plus belle que la précédente.<br><br>
-   Profite de tes 17 ans, tu le mérites ! 🌸<br><br>
-   <strong>Joyeux anniversaire, Ayoush ! ♡</strong>
-  </p>
-  <div style="font-size:28px">🌷 🌸 💗 🌺 🌷</div>
- </div>
-
- <p class="glow" style="margin-top:30px">QUE TA JOURNÉE SOIT MAGIQUE ♡</p>
-</section>
-
+ <section id="celebration" class="hidden">
+  <h1>JOYEUX ANNIVERSAIRE !</h1>
+  <h1>17 ANS ♡</h1>
+  <p>Que tes journées soient aussi belles que ces fleurs !</p>
+  <div id="garden"></div>
+  <div style="font-size:30px;margin:20px">🌸 🦋 💗 🦋 🌷</div>
+  <button id="letterButton">💌 OUVRIR MA LETTRE</button>
+  <div id="letter">
+   <h2>Pour Ayoush ♡</h2>
+   <p>
+    Joyeux anniversaire ! 💗<br>
+    17 ans, une nouvelle année, de nouveaux rêves
+    et encore plein de beaux souvenirs à créer.<br>
+    Je te souhaite énormément de bonheur,
+    de réussite, de douceur et de sourires.<br>
+    Continue de briller et de rester toi-même.<br>
+    Tu mérites tout le bonheur du monde ! 🌷<br>
+    <strong>Profite de ta journée, Ayoush ! ♡</strong>
+   </p>
+  </div>
+ </section>
+</main>
 <footer>FAIT AVEC AMOUR ♡ · FAIT PAR SFSQ</footer>
 
 <script>
-const welcome=document.getElementById("welcome");
-const countdown=document.getElementById("countdown");
-const birthday=document.getElementById("birthday");
-const countNumber=document.getElementById("countNumber");
+const start=document.getElementById("start");
+const celebration=document.getElementById("celebration");
 
-document.getElementById("openButton").addEventListener("click",()=>{
- welcome.classList.add("hidden");
- countdown.classList.remove("hidden");
-
- let number=3;
- countNumber.textContent=number;
-
- const timer=setInterval(()=>{
-  number--;
-  if(number>0){
-   countNumber.textContent=number;
-   countNumber.style.animation="none";
-   void countNumber.offsetWidth;
-   countNumber.style.animation="zoom .8s";
-  }else{
-   clearInterval(timer);
-   countdown.classList.add("hidden");
-   birthday.classList.remove("hidden");
-   createFlowers();
-   launchConfetti();
-   setInterval(launchConfetti,3500);
-  }
- },1000);
+start.addEventListener("click",()=>{
+ start.classList.add("hidden");
+ celebration.classList.remove("hidden");
+ makeGarden();
 });
 
-document.getElementById("letterButton").addEventListener("click",()=>{
- const letter=document.getElementById("letterBox");
- letter.classList.toggle("open");
- if(letter.classList.contains("open")){
-  letter.scrollIntoView({behavior:"smooth",block:"center"});
- }
-});
-
-function createFlowers(){
+function makeGarden(){
  const garden=document.getElementById("garden");
- if(garden.children.length)return;
- const colors=["#ff80c8","#ffb3d9","#d99aff","#fff0a6","#ff6f91","#a9a1ff","#ff9eab"];
- for(let i=0;i<36;i++){
-  const flower=document.createElement("div");
-  flower.className="flower";
-  flower.style.left=(2+Math.random()*94)+"%";
-  flower.style.transform=`scale(${.55+Math.random()*.85})`;
-  flower.style.animationDelay=(Math.random()*2)+"s";
-  const color=colors[i%colors.length];
-  flower.innerHTML=`
-   <div class="bloom" style="--petal:${color}">
-    <div class="petal"></div><div class="petal"></div>
-    <div class="petal"></div><div class="petal"></div>
+ const colors=["#ff8fc9","#ffc0e1","#ffaad8","#f77fba","#ffe0f0"];
+ for(let i=0;i<35;i++){
+  const f=document.createElement("div");
+  f.className="flower";
+  f.style.left=(Math.random()*94)+"%";
+  f.style.transform=`scale(${.55+Math.random()*.8})`;
+  f.style.animationDelay=Math.random()*2+"s";
+  f.style.setProperty("--pink",colors[i%colors.length]);
+  f.innerHTML=`
+   <div class="bloom">
+    <div class="petal p1"></div><div class="petal p2"></div>
+    <div class="petal p3"></div><div class="petal p4"></div>
     <div class="center"></div>
    </div>
    <div class="stem"></div><div class="leaf"></div>`;
-  garden.appendChild(flower);
+  garden.appendChild(f);
  }
 }
 
-const confetti=document.getElementById("confetti");
-const ctx=confetti.getContext("2d");
-let pieces=[];
+document.getElementById("letterButton").addEventListener("click",()=>{
+ document.getElementById("letter").classList.toggle("show");
+});
+
+function butterfly(){
+ const b=document.createElement("div");
+ b.className="butterfly";
+ b.textContent=["🦋","🦋","💗"][Math.floor(Math.random()*3)];
+ b.style.top=(10+Math.random()*70)+"vh";
+ b.style.animationDuration=(10+Math.random()*8)+"s";
+ document.body.appendChild(b);
+ setTimeout(()=>b.remove(),19000);
+}
+setInterval(butterfly,1600);
+
+function heart(){
+ const h=document.createElement("div");
+ h.className="heart";
+ h.textContent=["💗","🌸","💕"][Math.floor(Math.random()*3)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(15+Math.random()*20)+"px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),8000);
+}
+setInterval(heart,700);
+
+const canvas=document.getElementById("stars");
+const ctx=canvas.getContext("2d");
+let stars=[];
 function resize(){
- confetti.width=innerWidth*devicePixelRatio;
- confetti.height=innerHeight*devicePixelRatio;
- ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+ stars=Array.from({length:100},()=>({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  r:Math.random()*2+.5,
+  a:Math.random()*6
+ }));
 }
 window.addEventListener("resize",resize);
 resize();
 
-function launchConfetti(){
- const colors=["#ff83d1","#ffe28c","#c99aff","#ffffff","#ff6b9f"];
- for(let i=0;i<130;i++){
-  pieces.push({
-   x:Math.random()*innerWidth,
-   y:-20-Math.random()*innerHeight*.4,
-   vx:(Math.random()-.5)*5,
-   vy:2+Math.random()*5,
-   size:3+Math.random()*6,
-   color:colors[Math.floor(Math.random()*colors.length)],
-   rotation:Math.random()*6,
-   spin:(Math.random()-.5)*.2,
-   life:180
-  });
- }
-}
-function animateConfetti(){
+function draw(){
  ctx.clearRect(0,0,innerWidth,innerHeight);
- pieces=pieces.filter(p=>p.life>0&&p.y<innerHeight+30);
- for(const p of pieces){
-  p.x+=p.vx;p.y+=p.vy;p.rotation+=p.spin;p.life--;
-  ctx.save();
-  ctx.translate(p.x,p.y);
-  ctx.rotate(p.rotation);
-  ctx.fillStyle=p.color;
-  ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*1.5);
-  ctx.restore();
- }
- requestAnimationFrame(animateConfetti);
+ stars.forEach(s=>{
+  s.a+=.03;
+  ctx.globalAlpha=.3+Math.abs(Math.sin(s.a))*.7;
+  ctx.fillStyle="#ffd9f0";
+  ctx.fillRect(s.x,s.y,s.r*2,s.r*2);
+ });
+ ctx.globalAlpha=1;
+ requestAnimationFrame(draw);
 }
-animateConfetti();
-
-function makeHeart(){
- const heart=document.createElement("div");
- heart.className="heart";
- heart.textContent=["💗","💕","🌸","✨","🌷"][Math.floor(Math.random()*5)];
- heart.style.left=Math.random()*100+"vw";
- heart.style.fontSize=(15+Math.random()*22)+"px";
- document.body.appendChild(heart);
- setTimeout(()=>heart.remove(),7500);
-}
-setInterval(makeHeart,650);
-
-// Étoiles scintillantes
-const stars=document.getElementById("stars");
-const sctx=stars.getContext("2d");
-let starPoints=[];
-function resizeStars(){
- stars.width=innerWidth*devicePixelRatio;
- stars.height=innerHeight*devicePixelRatio;
- sctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
- starPoints=Array.from({length:130},()=>({
-  x:Math.random()*innerWidth,y:Math.random()*innerHeight,
-  r:.5+Math.random()*1.7,a:Math.random()
- }));
-}
-window.addEventListener("resize",resizeStars);
-resizeStars();
-
-function drawStars(){
- sctx.clearRect(0,0,innerWidth,innerHeight);
- for(const s of starPoints){
-  s.a+=.025;
-  sctx.globalAlpha=.3+Math.abs(Math.sin(s.a))*.7;
-  sctx.fillStyle="#fff";
-  sctx.beginPath();
-  sctx.arc(s.x,s.y,s.r,0,Math.PI*2);
-  sctx.fill();
- }
- sctx.globalAlpha=1;
- requestAnimationFrame(drawStars);
-}
-drawStars();
+draw();
 </script>
 </body>
 </html>
