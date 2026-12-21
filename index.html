@@ -1,245 +1,179 @@
 
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Joyeux anniversaire Ayoush ♡</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيوش | عيد ميلاد سعيد</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #f8f5ed;
-  color: #465d49;
-  font-family: Georgia, serif;
-  text-align: center;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101c2a;color:#fff;
+ font-family:Tahoma,Arial,sans-serif;text-align:center;
+ overflow-x:hidden
 }
-
-header { padding: 32px 15px 10px; }
-
-header p {
-  color: #8c9b80;
-  font: 12px Arial, sans-serif;
-  letter-spacing: 3px;
+.page{width:min(100% - 24px,680px);margin:auto;padding:30px 0}
+.top{color:#a8c9dc;font-size:12px;letter-spacing:3px}
+h1{font-size:clamp(36px,9vw,55px);margin:12px 0;color:#ffd8e8}
+.subtitle{color:#c2d6df;font-size:14px}
+.scene{
+ margin:25px auto 20px;
+ width:100%;aspect-ratio:16/10;
+ background:#192e49;border:4px solid #405d78;
+ border-radius:8px;overflow:hidden;
+ box-shadow:0 0 35px #6a9bc333
 }
-
-h1 {
-  font-size: clamp(36px, 9vw, 52px);
-  margin: 10px 0;
-  color: #668363;
+canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.card{
+ background:#1c3047;border:2px solid #48637d;
+ border-radius:10px;padding:25px 18px;margin:20px auto;
+ box-shadow:0 8px 25px #0003
 }
-
-.garden {
-  position: relative;
-  width: calc(100% - 24px);
-  max-width: 680px;
-  height: 300px;
-  margin: 20px auto;
-  overflow: hidden;
-  border-radius: 18px;
-  background: linear-gradient(#b9d9e8 0%, #f5dfc9 70%, #a6c58c 70%);
+.card h2{color:#ffd8e8;font-size:24px;margin:10px}
+.card p{line-height:2;color:#e1eaf0;font-size:15px}
+button{
+ background:#f2a9c5;color:#34243a;border:0;
+ padding:16px 25px;font-size:15px;font-weight:bold;
+ border-radius:5px;cursor:pointer;margin:12px 0;
+ min-height:52px;font-family:inherit;
+ box-shadow:0 5px 0 #a9698a
 }
-
-.sun {
-  position: absolute;
-  top: 32px;
-  right: 16%;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: #ffe5a0;
-  box-shadow: 0 0 35px #ffe5a088;
-}
-
-.cloud {
-  position: absolute;
-  color: white;
-  font-size: 38px;
-  opacity: .8;
-  animation: clouds 16s linear infinite alternate;
-}
-
-.c1 { top: 45px; left: 8%; }
-.c2 { top: 95px; right: 25%; animation-delay: 2s; }
-
-@keyframes clouds {
-  to { transform: translateX(35px); }
-}
-
-.hill {
-  position: absolute;
-  bottom: 60px;
-  width: 75%;
-  height: 100px;
-  border-radius: 50% 50% 0 0;
-  background: #8eb47d;
-}
-
-.h1 { left: -20%; }
-.h2 { right: -25%; background: #9cbd87; }
-
-.grass {
-  position: absolute;
-  bottom: 0;
-  height: 100px;
-  width: 100%;
-  background: #80a96e;
-}
-
-.flower {
-  position: absolute;
-  bottom: 37px;
-  font-size: 31px;
-  animation: sway 2s ease-in-out infinite alternate;
-}
-
-.f1 { left: 8%; }
-.f2 { left: 23%; animation-delay: .4s; }
-.f3 { left: 43%; animation-delay: .8s; }
-.f4 { left: 65%; animation-delay: .3s; }
-.f5 { left: 86%; animation-delay: .6s; }
-
-@keyframes sway {
-  from { transform: rotate(-9deg); }
-  to { transform: rotate(9deg) translateY(-5px); }
-}
-
-.butterfly {
-  position: absolute;
-  font-size: 24px;
-  animation: flutter 4s ease-in-out infinite alternate;
-}
-
-.b1 { top: 120px; left: 18%; }
-.b2 { top: 165px; right: 18%; animation-delay: 1s; }
-.b3 { top: 70px; left: 52%; animation-delay: 2s; }
-
-@keyframes flutter {
-  to { transform: translate(20px, -22px) rotate(15deg); }
-}
-
-.card {
-  background: white;
-  width: calc(100% - 28px);
-  max-width: 510px;
-  margin: 24px auto;
-  padding: 28px 18px;
-  border-radius: 18px;
-  box-shadow: 0 8px 25px #536b5215;
-}
-
-.card h2 {
-  color: #779574;
-  font-size: 27px;
-}
-
-.card p {
-  line-height: 1.8;
-  font-size: 15px;
-}
-
-button {
-  background: #829e7b;
-  color: white;
-  border: none;
-  border-radius: 30px;
-  padding: 15px 25px;
-  font-size: 14px;
-  cursor: pointer;
-  min-height: 48px;
-}
-
-#gift {
-  display: none;
-  line-height: 1.8;
-  padding-top: 15px;
-  animation: reveal .8s ease;
-}
-
-@keyframes reveal {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-footer {
-  padding: 25px 10px;
-  color: #98a38f;
-  font: 11px Arial, sans-serif;
-  letter-spacing: 1px;
-}
-
-@media(max-width: 480px) {
-  .garden { height: 270px; }
-  .card { padding: 25px 16px; }
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #a9698a}
+#gift{display:none;line-height:2;margin-top:20px;animation:show .8s ease}
+#gift h2{color:#ffd8e8}
+@keyframes show{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.signature{color:#91aabe;font-size:11px;letter-spacing:2px;padding:25px 5px}
+@media(max-width:480px){
+ .page{padding-top:23px}
+ .scene{aspect-ratio:1/1}
+ .card{padding:23px 14px}
+ .card p{font-size:14px}
 }
 </style>
 </head>
-
 <body>
+<main class="page">
+ <div class="top">✦ A SPECIAL LITTLE WORLD ✦</div>
+ <h1>عيوش ♡</h1>
+ <div class="subtitle">استعدّي لمفاجأتك الصغيرة...</div>
 
-<header>
-  <p>UNE PETITE SURPRISE POUR TOI</p>
-  <h1>Ayoush ♡</h1>
-  <p>20 DÉCEMBRE · 17 ANS</p>
-</header>
+ <div class="scene">
+  <canvas id="world" width="320" height="200"></canvas>
+ </div>
 
-<div class="garden">
-  <div class="sun"></div>
-  <div class="cloud c1">☁</div>
-  <div class="cloud c2">☁</div>
-  <div class="hill h1"></div>
-  <div class="hill h2"></div>
-  <div class="grass"></div>
-
-  <div class="butterfly b1">🦋</div>
-  <div class="butterfly b2">🦋</div>
-  <div class="butterfly b3">🦋</div>
-
-  <div class="flower f1">🌸</div>
-  <div class="flower f2">🌼</div>
-  <div class="flower f3">🌷</div>
-  <div class="flower f4">🌺</div>
-  <div class="flower f5">🌸</div>
-</div>
-
-<div class="card">
-  <p>♡ AUJOURD'HUI EST TON JOUR ♡</p>
-  <h2>Joyeux anniversaire !</h2>
-  <h3>Ayoush — 17 ans 🎀</h3>
-  <p>
-    Une nouvelle année remplie de rêves,<br>
-    de sourires et de beaux souvenirs.
-  </p>
-
-  <button id="open" onclick="openGift()">
-    OUVRIR MON CADEAU ♡
-  </button>
+ <section class="card">
+  <div class="subtitle">20 DECEMBER · LEVEL 17</div>
+  <h2>كل عام وانتي بخير يا عيوش! ♡</h2>
+  <p>اليوم مو يوم عادي... اليوم يوم ميلاد شخص يستاهل كل الأشياء الحلوة.</p>
+  <button id="open" onclick="openGift()">افتحي هديتك ♡</button>
 
   <div id="gift">
-    <h2>Une petite surprise !</h2>
-    <p>
-      Que tes 17 ans soient remplis de bonheur,<br>
-      de moments magiques et de belles surprises.<br>
-      Tu mérites le meilleur. ♡
-    </p>
-    <p>Avec plein d'amour ♡</p>
+   <h2>مفاجأة لك يا عيوش! 🎀</h2>
+   <p>
+    يا عيوش، كل عام وانتي بخير يا بعد قلبي ❤️<br>
+    وأخيراً صرتي 17! يا رب تكون هالسنة بداية لأشياء حلوة كثير بحياتك، وتتحقق فيها كل أمنياتك.<br><br>
+    أتمنى أشوفك دايم مبسوطة وضحكتك ما تفارقك، وتكون أيامك كلها فرح وراحة بال.<br><br>
+    تستاهلين كل شيء حلو، وإن شاء الله هذي أحلى سنة لك. أحب لك الخير من كل قلبي، وانبسطي بيومك يا حلوة! ❤️
+   </p>
+   <div style="color:#ffd8e8">♡ ♡ ♡</div>
   </div>
-</div>
+ </section>
 
-<footer>FAIT AVEC AMOUR ♡ · FAIT PAR SFSQ|</footer>
+ <div class="signature">MADE WITH LOVE ♡ · FAIT PAR SFSQ</div>
+</main>
 
 <script>
-function openGift() {
-  document.getElementById("gift").style.display = "block";
-  document.getElementById("open").style.display = "none";
-  document.getElementById("gift").scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
+const canvas=document.getElementById("world");
+const ctx=canvas.getContext("2d");
+let frame=0;
+
+function pixel(x,y,w,h,color){
+ ctx.fillStyle=color;
+ ctx.fillRect(x,y,w,h);
+}
+
+function flower(x,y,color){
+ pixel(x+5,y+9,4,13,"#477d55");
+ pixel(x+1,y+5,12,5,color);
+ pixel(x+5,y+1,5,13,color);
+ pixel(x+5,y+5,4,4,"#ffe69a");
+ pixel(x+2,y+17,4,3,"#5a9a62");
+}
+
+function butterfly(x,y,color){
+ pixel(x+7,y+5,3,9,"#25334c");
+ pixel(x+1,y+1,6,5,color);
+ pixel(x+10,y+1,6,5,color);
+ pixel(x+1,y+8,5,4,color);
+ pixel(x+11,y+8,5,4,color);
+}
+
+function draw(){
+ frame++;
+ ctx.clearRect(0,0,320,200);
+
+ // Night-blue sky
+ pixel(0,0,320,200,"#243e5e");
+ // Stars
+ for(let i=0;i<25;i++){
+  let x=(i*47+13)%320,y=(i*29+8)%115;
+  pixel(x,y,2,2,i%3===0?"#ffe5a7":"#d8e8ef");
+ }
+ // Moon
+ pixel(247,19,23,23,"#ffe4a2");
+ pixel(255,14,23,23,"#243e5e");
+
+ // Distant hills
+ pixel(0,120,320,30,"#476d72");
+ pixel(0,132,320,20,"#527c69");
+
+ // Ground
+ pixel(0,145,320,55,"#477b55");
+ pixel(0,154,320,46,"#568d5c");
+
+ // Little path
+ pixel(130,150,55,50,"#b79a78");
+ pixel(145,150,35,50,"#c5a987");
+
+ // Pixel cottage
+ pixel(25,102,55,45,"#dba98b");
+ pixel(19,100,67,10,"#874e62");
+ pixel(29,87,47,16,"#b87583");
+ pixel(45,120,14,27,"#714b50");
+ pixel(32,113,9,9,"#b7d8e1");
+
+ // Flowers
+ flower(14,145,"#f7a4c7");
+ flower(47,157,"#f5d78c");
+ flower(83,143,"#d5a9f0");
+ flower(110,164,"#f18d9e");
+ flower(211,154,"#f7d78d");
+ flower(245,143,"#f5a4c7");
+ flower(282,160,"#d5a9f0");
+ flower(300,143,"#fff0ba");
+
+ // Pixel butterflies moving around
+ let bx=150+Math.sin(frame/22)*35;
+ let by=80+Math.cos(frame/19)*12;
+ butterfly(bx,by,"#ffb5d0");
+ butterfly(220+Math.sin(frame/25)*18,92+Math.cos(frame/20)*10,"#ffe5a2");
+ butterfly(80+Math.sin(frame/28)*12,65+Math.cos(frame/23)*8,"#b9d9ef");
+
+ // Fireflies
+ for(let i=0;i<9;i++){
+  let x=(i*39+frame*.35)%320;
+  let y=125+(i*17)%65+Math.sin(frame/12+i)*4;
+  pixel(x,y,3,3,"#ffe7a1");
+ }
+ requestAnimationFrame(draw);
+}
+draw();
+
+function openGift(){
+ document.getElementById("gift").style.display="block";
+ document.getElementById("open").style.display="none";
+ document.getElementById("gift").scrollIntoView({behavior:"smooth",block:"center"});
 }
 </script>
-
 </body>
 </html>
-
