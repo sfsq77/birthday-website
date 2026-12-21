@@ -3,281 +3,183 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ayoush's Dream World ♡</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayoush — Le Jardin Magique</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
-
 *{box-sizing:border-box}
-:root{--pink:#ffb9df;--light:#ffe8f5;--purple:#b58ad7}
 body{
- margin:0;background:#17142e;color:white;
- font-family:'Press Start 2P',monospace;
- overflow:hidden;image-rendering:pixelated
+ margin:0;background:#100d25;color:white;
+ font-family:Georgia,serif;text-align:center;
+ overflow-x:hidden
 }
-#scene{
- min-height:100vh;height:100dvh;overflow:auto;
- position:relative;text-align:center;
+header{padding:25px 12px 10px}
+h1{color:#ffc6e7;font-size:clamp(28px,6vw,48px);margin:8px}
+header p{color:#d9c5ef}
+#game{
+ position:relative;width:min(94vw,800px);
+ height:min(65vh,510px);min-height:360px;
+ margin:15px auto;border:4px solid #e6a9e0;
+ border-radius:16px;overflow:hidden;
  background:
- radial-gradient(ellipse at 50% 100%,#67446d 0%,transparent 55%),
- linear-gradient(#17142e,#292044 65%,#493657);
- padding:22px 12px 55px;
+ radial-gradient(circle at 15% 20%,#fff7 1px,transparent 3px),
+ radial-gradient(circle at 75% 25%,#fff7 1px,transparent 3px),
+ linear-gradient(#25204c 0%,#493267 60%,#28513d 60%,#163b31 100%);
+ background-size:65px 65px,91px 91px,auto;
 }
-.stars{
- position:fixed;inset:0;pointer-events:none;
- background-image:
- radial-gradient(#fff 1px,transparent 2px),
- radial-gradient(#ffb9df 1px,transparent 2px);
- background-size:43px 49px,79px 83px;
- background-position:0 0,20px 30px;
- animation:twinkle 2s steps(2) infinite alternate
+#moon{position:absolute;right:12%;top:9%;font-size:48px}
+#ground{
+ position:absolute;bottom:0;height:40%;width:100%;
+ background:repeating-linear-gradient(90deg,#28553d 0 35px,#326548 35px 70px)
 }
-@keyframes twinkle{to{opacity:.3}}
-.moon{
- position:absolute;right:9%;top:8%;font-size:40px;
- filter:drop-shadow(0 0 14px #ffe5a9);
- animation:moon 3s ease-in-out infinite
+.flower{
+ position:absolute;font-size:30px;cursor:pointer;
+ animation:bob 1.5s infinite ease-in-out;
+ user-select:none;z-index:3
 }
-@keyframes moon{50%{transform:translateY(-8px)}}
-.topline{font-size:8px;color:#c8a6e8;letter-spacing:2px;margin:8px}
-h1{
- color:var(--pink);font-size:clamp(20px,5vw,34px);
- line-height:1.8;text-shadow:4px 4px #744b85;
- margin:18px 0 8px
+@keyframes bob{50%{transform:translateY(-9px)}}
+#player{
+ position:absolute;left:50%;bottom:37%;
+ font-size:42px;z-index:5;transform:translateX(-50%);
+ transition:left .12s,bottom .12s;
+ filter:drop-shadow(0 3px 3px #0008)
 }
-.subtitle{font-size:9px;color:#e8d4f3;line-height:2.2}
-.level{
- display:inline-block;margin:18px auto 8px;
- padding:13px 15px;border:3px solid #f9c5e7;
- background:#5b3d70;color:#ffe1f3;
- box-shadow:5px 5px #20152e;font-size:10px
+.butterfly{position:absolute;font-size:24px;animation:fly 5s infinite alternate ease-in-out}
+@keyframes fly{to{transform:translate(55px,-35px)}}
+#hud{font-family:Arial,sans-serif;font-size:16px;margin:12px}
+#controls{display:flex;justify-content:center;gap:12px;margin:12px}
+button{
+ background:#e99acb;color:#29152f;border:0;border-radius:13px;
+ padding:13px 22px;font-size:17px;font-weight:bold;cursor:pointer
 }
-.level span{color:#ffcf70}
-.intro{
- max-width:450px;margin:12px auto 15px;
- font-size:9px;line-height:2.4;color:#ead6ef
+button:active{transform:scale(.94)}
+#message{min-height:28px;color:#ffd5ec;font-size:18px}
+#gift{
+ display:none;position:fixed;inset:0;background:#100d25ee;
+ z-index:20;align-items:center;justify-content:center;padding:20px
 }
-#envelope-area{cursor:pointer;position:relative;z-index:5}
-.envelope{
- position:relative;width:230px;height:150px;
- margin:20px auto;background:#f0a5cf;
- border:5px solid #ffe1f2;
- box-shadow:8px 8px #965c9c;
- transition:transform .3s
+#giftCard{
+ max-width:500px;background:#33234b;border:2px solid #f4b5df;
+ border-radius:22px;padding:30px;box-shadow:0 0 50px #e99acb66
 }
-.envelope:before{
- content:"";position:absolute;top:0;left:0;
- border-left:110px solid transparent;
- border-right:110px solid transparent;
- border-top:82px solid #ffd0e9
-}
-.envelope:after{
- content:"";position:absolute;bottom:0;left:0;
- border-left:110px solid #df86ba;
- border-right:110px solid #df86ba;
- border-top:70px solid transparent
-}
-.seal{
- position:absolute;z-index:3;left:50%;top:49%;
- transform:translate(-50%,-50%);
- color:white;font-size:31px;text-shadow:3px 3px #9e508f
-}
-#envelope-area:hover .envelope{transform:translateY(-8px)}
-.clickhint{
- color:#ffd2ed;font-size:9px;line-height:2.5;
- animation:blink 1s steps(2) infinite
-}
-@keyframes blink{50%{opacity:.4}}
-.decor{
- display:flex;justify-content:center;gap:24px;
- font-size:24px;margin:12px auto
-}
-.info{
- display:flex;justify-content:center;flex-wrap:wrap;
- gap:12px;margin:18px auto
-}
-.info div{
- border:2px solid #9470b7;background:#302449;
- padding:12px 10px;color:#f8c8e7;
- font-size:8px;line-height:2
-}
-.garden{
- position:relative;height:90px;max-width:550px;
- margin:0 auto;display:flex;justify-content:space-around;
- align-items:end;border-bottom:5px solid #47704d;
- background:linear-gradient(transparent,#263f3b)
-}
-.garden span{font-size:25px;animation:bloom 1.7s steps(3) infinite alternate}
-@keyframes bloom{to{transform:translateY(-7px)}}
-.footer{font-size:8px;color:#c5a4d6;line-height:2;margin-top:16px}
-.particle,.butterfly{
- position:fixed;z-index:8;pointer-events:none
-}
-.particle{animation:float linear forwards}
-@keyframes float{
- from{transform:translateY(0);opacity:0}
- 15%{opacity:1}
- to{transform:translateY(-105vh) translateX(var(--drift));opacity:0}
-}
-.butterfly{font-size:22px;animation:fly 7s ease-in-out infinite alternate}
-@keyframes fly{to{transform:translate(100px,-50px) scaleX(-1)}}
-#card{
- display:none;position:relative;z-index:10;
- width:min(92%,510px);max-height:80vh;overflow:auto;
- margin:20px auto;background:#ffe3f2;color:#75436c;
- border:7px solid white;outline:5px solid #c77eae;
- box-shadow:10px 10px #17112c;padding:26px 20px;
- animation:appear .8s steps(6)
-}
-@keyframes appear{
- from{opacity:0;transform:scale(.3) translateY(80px)}
- to{opacity:1;transform:scale(1) translateY(0)}
-}
-#card h2{font-size:clamp(15px,4vw,22px);line-height:2}
-#card p{font-size:9px;line-height:2.7}
-.line{color:#c77eae;letter-spacing:3px}
-.signature{color:#a34e91;margin-top:20px}
-#back{
- font-family:inherit;font-size:9px;background:#d77eb5;
- color:white;border:3px solid white;padding:12px;
- box-shadow:4px 4px #874c82;cursor:pointer
-}
-@media(max-height:700px){
- #scene{padding-top:10px}
- .intro{margin:7px auto}
- .envelope{margin:12px auto;transform:scale(.85)}
- .garden{height:65px}
-}
+#giftCard h2{color:#ffc6e7;font-size:34px}
+#giftCard p{line-height:1.7}
+.small{font:13px Arial;color:#cbb8d9}
 </style>
 </head>
 <body>
-<div id="scene">
- <div class="stars"></div>
- <div class="moon">🌙</div>
+<header>
+ <div style="font-size:35px">🦋 ✨ 🌷</div>
+ <h1>Le Jardin Magique d'Ayoush</h1>
+ <p>Une petite aventure pour tes 17 ans... 💗</p>
+</header>
 
- <div id="main">
-  <div class="topline">✦ A SPECIAL PLACE MADE FOR YOU ✦</div>
-  <div style="font-size:25px;margin-top:15px">✧ 🦋 ✧</div>
+<div id="hud">🌸 Fleurs : <span id="count">0</span> / 17</div>
 
-  <h1>AYOUSH'S<br>DREAM WORLD</h1>
-  <div class="subtitle">Bienvenue dans ton petit monde magique ♡</div>
+<div id="game">
+ <div id="moon">🌙</div>
+ <div id="ground"></div>
+ <div id="player">👧🏻</div>
+ <div class="butterfly" style="left:15%;top:35%">🦋</div>
+ <div class="butterfly" style="left:70%;top:45%;animation-delay:1s">🦋</div>
+</div>
 
-  <div class="level">★ LEVEL <span>17</span> UNLOCKED ★</div>
+<div id="message">Trouve les 17 fleurs magiques ! 🌼</div>
 
-  <div class="intro">
-   Un petit monde rempli de fleurs,<br>
-   de papillons et de magie...<br>
-   spécialement créé pour toi.
-  </div>
+<div id="controls">
+ <button onclick="move(-1)">⬅️</button>
+ <button onclick="move(1)">➡️</button>
+ <button onclick="jump()">⬆️ Sauter</button>
+</div>
+<p class="small">Tu peux aussi utiliser les flèches du clavier et la barre espace.</p>
 
-  <div class="decor">
-   <span>✿</span><span>♡</span><span>✧</span><span>♡</span><span>✿</span>
-  </div>
-
-  <div id="envelope-area" onclick="openCard()">
-   <div style="font-size:10px;color:#ffcee9">UNE LETTRE T'ATTEND...</div>
-   <div class="envelope"><div class="seal">♥</div></div>
-   <div class="clickhint">[ CLIQUE POUR OUVRIR ]</div>
-  </div>
-
-  <div class="info">
-   <div>🎂<br>17 ANS</div>
-   <div>💗<br>100% AMOUR</div>
-   <div>🦋<br>UNIQUE</div>
-  </div>
-
-  <div class="garden">
-   <span>🌷</span><span>🌸</span><span>🌼</span>
-   <span>🌺</span><span>🌷</span><span>🌸</span>
-  </div>
-
-  <div class="footer">
-   MADE WITH LOVE ♡<br>
-   UN PETIT UNIVERS POUR AYOUSH
-  </div>
+<div id="gift">
+ <div id="giftCard">
+  <div style="font-size:55px">💐🦋💗</div>
+  <h2>Joyeux anniversaire Ayoush !</h2>
+  <p>
+   17 ans de beauté, de douceur et de magie.<br>
+   Que cette nouvelle année soit remplie de bonheur,
+   de rêves réalisés et de moments inoubliables.
+  </p>
+  <h3>Tu mérites toutes les fleurs du monde. 🌷</h3>
+  <p>Avec beaucoup d'amour 💗</p>
+  <p class="small">Fait par SFSQ</p>
+  <button onclick="document.getElementById('gift').style.display='none'">Revoir le jardin</button>
  </div>
-
- <article id="card">
-  <div style="font-size:30px">✿ ♡ ✿</div>
-  <div class="line">━━━━━━━━━━</div>
-  <h2>JOYEUX<br>ANNIVERSAIRE<br>AYOUSH !</h2>
-  <h3 style="font-size:14px">♡ 17 ANS ♡</h3>
-  <div class="line">━━━━━━━━━━</div>
-  <p>
-   Aujourd'hui est un jour spécial,<br>
-   parce qu'une personne spéciale<br>
-   mérite une journée magique.
-  </p>
-  <p>
-   Je te souhaite des sourires sans fin,<br>
-   des rêves qui deviennent réalité,<br>
-   beaucoup d'amour et de bonheur.
-  </p>
-  <p>
-   N'oublie jamais à quel point<br>
-   tu es précieuse. Continue de briller<br>
-   et de rendre le monde plus beau.
-  </p>
-  <div style="font-size:30px">🌷 ♡ 🦋 ♡ 🌷</div>
-  <div class="line">━━━━━━━━━━</div>
-  <p class="signature">
-   Avec beaucoup d'amour,<br><br>
-   FAIT PAR SFSQ ♡
-  </p>
-  <div style="font-size:25px">✧ ♥ ✧</div>
-  <button id="back" onclick="closeCard()">RETOURNER AU JARDIN</button>
- </article>
 </div>
 
 <script>
-let opened=false;
-function particle(symbol){
- const p=document.createElement("div");
- p.className="particle";
- p.textContent=symbol;
- p.style.left=Math.random()*100+"vw";
- p.style.bottom="-30px";
- p.style.fontSize=(12+Math.random()*18)+"px";
- p.style.setProperty("--drift",(Math.random()*150-75)+"px");
- p.style.animationDuration=(5+Math.random()*5)+"s";
- document.body.appendChild(p);
- setTimeout(()=>p.remove(),11000);
-}
-function butterfly(){
- const b=document.createElement("div");
- b.className="butterfly";
- b.textContent="🦋";
- b.style.left=Math.random()*85+"vw";
- b.style.top=(10+Math.random()*70)+"vh";
- b.style.animationDuration=(5+Math.random()*6)+"s";
- document.body.appendChild(b);
-}
-for(let i=0;i<6;i++)setTimeout(butterfly,i*400);
-setInterval(()=>particle(["♥","♡","✧","✿","💗"][Math.floor(Math.random()*5)]),850);
+const game=document.getElementById("game");
+const player=document.getElementById("player");
+const countText=document.getElementById("count");
+const message=document.getElementById("message");
 
-function openCard(){
- if(opened)return;
- opened=true;
- const main=document.getElementById("main");
- main.style.transition="opacity .6s,transform .6s";
- main.style.opacity="0";
- main.style.transform="scale(.8)";
+let x=50,y=37,collected=0,jumping=false;
+let found=new Set();
+
+const positions=[
+ [10,25],[22,43],[35,20],[48,48],[60,25],
+ [75,45],[88,23],[15,65],[30,70],[45,65],
+ [58,75],[72,65],[85,70],[8,45],[38,35],
+ [65,35],[92,48]
+];
+
+positions.forEach((p,i)=>{
+ const f=document.createElement("div");
+ f.className="flower";
+ f.textContent=["🌸","🌷","🌼","🌺"][i%4];
+ f.style.left=p[0]+"%";
+ f.style.bottom=(p[1]*0.48)+"%";
+ f.dataset.index=i;
+ game.appendChild(f);
+});
+
+function render(){
+ player.style.left=x+"%";
+ player.style.bottom=y+"%";
+}
+
+function move(direction){
+ x=Math.max(5,Math.min(95,x+direction*5));
+ render();checkFlowers();
+}
+
+function jump(){
+ if(jumping)return;
+ jumping=true;
+ y=Math.min(75,y+13);render();checkFlowers();
  setTimeout(()=>{
-  main.style.display="none";
-  document.getElementById("card").style.display="block";
-  for(let i=0;i<25;i++)
-   setTimeout(()=>particle(["♥","♡","✧","✿","💗"][i%5]),i*100);
-  for(let i=0;i<8;i++)butterfly();
- },650);
+  y=37;jumping=false;render();checkFlowers();
+ },450);
 }
-function closeCard(){
- document.getElementById("card").style.display="none";
- const main=document.getElementById("main");
- main.style.display="block";
- main.style.opacity="1";
- main.style.transform="scale(1)";
- opened=false;
+
+function checkFlowers(){
+ document.querySelectorAll(".flower").forEach(f=>{
+  const p=positions[Number(f.dataset.index)];
+  if(!found.has(f.dataset.index)&&Math.abs(x-p[0])<7){
+   found.add(f.dataset.index);
+   f.style.display="none";
+   collected++;
+   countText.textContent=collected;
+   message.textContent="Une fleur magique pour toi ! 💗";
+   if(collected===17){
+    message.textContent="Tu as trouvé toutes les fleurs ! 🎉";
+    setTimeout(()=>{
+     document.getElementById("gift").style.display="flex";
+    },700);
+   }
+  }
+ });
 }
+
+document.addEventListener("keydown",e=>{
+ if(["ArrowLeft","ArrowRight","ArrowUp"," "].includes(e.key))e.preventDefault();
+ if(e.key==="ArrowLeft")move(-1);
+ if(e.key==="ArrowRight")move(1);
+ if(e.key==="ArrowUp"||e.key===" ")jump();
+});
+
+render();
 </script>
 </body>
 </html>
