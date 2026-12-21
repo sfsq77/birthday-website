@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pour Ayoush ♡</title>
 
 <style>
@@ -11,183 +11,182 @@
 
 body {
   margin: 0;
-  background: #f8f3ee;
-  color: #405342;
-  font-family: Georgia, serif;
+  background: #f8f5ef;
+  color: #657b61;
+  font-family: "Courier New", monospace;
   text-align: center;
+  padding: 25px 12px;
 }
 
-header {
-  padding: 35px 15px 15px;
+main {
+  max-width: 600px;
+  margin: auto;
+}
+
+.small {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #a4aa91;
 }
 
 h1 {
-  font-size: clamp(30px, 8vw, 48px);
-  margin: 10px 0;
-}
-
-.subtitle {
-  color: #8b9b82;
-  font-size: 16px;
+  font-family: Georgia, serif;
+  font-size: clamp(35px, 9vw, 52px);
+  margin: 12px 0;
+  color: #748e70;
 }
 
 .garden {
-  position: relative;
-  max-width: 650px;
-  height: 290px;
-  margin: 15px auto;
+  background: #fffdf8;
+  border: 1px solid #e7e6d9;
+  border-radius: 14px;
+  padding: 22px 5px;
+  margin: 25px auto;
   overflow: hidden;
-  background: #dcebdc;
-  border-radius: 18px;
-  border: 5px solid white;
 }
 
-.sky {
-  height: 70%;
-  background: linear-gradient(#d8e9ef, #f7e8df);
-  position: relative;
+pre {
+  white-space: pre;
+  display: inline-block;
+  text-align: left;
+  font-family: "Courier New", monospace;
+  font-size: clamp(9px, 2.5vw, 14px);
+  line-height: 1.35;
+  color: #78916e;
+  margin: 0;
 }
-
-.sun {
-  position: absolute;
-  top: 30px;
-  right: 16%;
-  width: 48px;
-  height: 48px;
-  background: #ffe5a7;
-  border-radius: 50%;
-}
-
-.grass {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 38%;
-  background: #a8c89a;
-}
-
-.flower {
-  position: absolute;
-  bottom: 35px;
-  font-size: 30px;
-  animation: sway 2s ease-in-out infinite alternate;
-  image-rendering: pixelated;
-}
-
-.f1 { left: 10%; }
-.f2 { left: 28%; animation-delay: .4s; }
-.f3 { left: 48%; animation-delay: .7s; }
-.f4 { left: 70%; animation-delay: .2s; }
-.f5 { left: 88%; animation-delay: .5s; }
 
 .butterfly {
-  position: absolute;
-  font-size: 22px;
-  animation: fly 5s ease-in-out infinite alternate;
+  display: inline-block;
+  animation: float 2.5s ease-in-out infinite alternate;
 }
 
-.b1 { top: 35px; left: 18%; }
-.b2 { top: 95px; right: 20%; animation-delay: 1s; }
-
-@keyframes sway {
-  from { transform: rotate(-8deg) translateY(0); }
-  to { transform: rotate(8deg) translateY(-5px); }
-}
-
-@keyframes fly {
-  from { transform: translate(0, 0); }
-  to { transform: translate(25px, -20px); }
+@keyframes float {
+  from { transform: translateY(3px) rotate(-5deg); }
+  to { transform: translateY(-8px) rotate(5deg); }
 }
 
 .card {
   background: white;
-  border-radius: 18px;
-  padding: 28px 18px;
-  max-width: 520px;
-  width: calc(100% - 28px);
-  margin: 22px auto;
-  box-shadow: 0 8px 25px #536b5215;
+  border-radius: 14px;
+  padding: 28px 16px;
+  margin: 20px auto;
+  border: 1px solid #eeeadd;
 }
 
 .card h2 {
-  color: #718d70;
+  font-family: Georgia, serif;
+  color: #82977a;
   font-size: 27px;
 }
 
-button {
-  border: 0;
-  background: #8ba889;
-  color: white;
-  padding: 15px 24px;
-  border-radius: 30px;
-  font-size: 15px;
-  cursor: pointer;
-  margin: 12px 0;
-  min-height: 48px;
+.card p {
+  line-height: 1.8;
+  font-size: 14px;
 }
 
-button:active { transform: scale(.97); }
+button {
+  background: #82977a;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 22px;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+button:hover { background: #687f62; }
 
 #gift {
   display: none;
+  margin-top: 22px;
   line-height: 1.8;
-  color: #61745e;
-  padding-top: 10px;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 footer {
-  padding: 25px 10px;
-  font-size: 12px;
-  color: #9aab96;
-}
-
-@media(max-width: 480px) {
-  .garden { height: 250px; margin: 12px; }
-  .card { padding: 24px 16px; }
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #a9ad9b;
+  padding: 20px 0;
 }
 </style>
 </head>
 
 <body>
+<main>
 
-<header>
-  <div class="subtitle">UNE PETITE SURPRISE POUR TOI ♡</div>
-  <h1>Ayoush 🌷</h1>
-  <div class="subtitle">Un jardin rempli de douceur...</div>
-</header>
+<div class="small">UNE PETITE SURPRISE POUR TOI</div>
+<h1>Ayoush ♡</h1>
+<div class="small">20 DÉCEMBRE · 17 ANS</div>
 
 <div class="garden">
-  <div class="sky">
-    <div class="sun"></div>
-    <div class="butterfly b1">🦋</div>
-    <div class="butterfly b2">🦋</div>
-  </div>
-  <div class="grass"></div>
-  <div class="flower f1">🌸</div>
-  <div class="flower f2">🌼</div>
-  <div class="flower f3">🌷</div>
-  <div class="flower f4">🌸</div>
-  <div class="flower f5">🌼</div>
+<pre>
+       .        *        .
+             .     .
+          /\       /\ 
+         /  \     /  \
+          ||       ||
+     .    ||   .   ||
+          ||       ||
+
+       @@@@@       @@@@@
+      @@   @@     @@   @@
+        @@@         @@@
+         |           |
+        / \         / \
+
+   .-._.-.               .-._.-.
+  (  o o  )             (  o o  )
+   `-._.-'               `-._.-'
+      \                     /
+       \       .---.       /
+        \     (     )     /
+         `-----`---'-----'
+
+       .  .  .  .  .  .  .
+          A LITTLE GARDEN
+       .  .  .  .  .  .  .
+</pre>
 </div>
 
 <div class="card">
-  <div>♡ 20 DÉCEMBRE ♡</div>
+  <div class="small">♡ C'EST TON JOUR ♡</div>
   <h2>Joyeux anniversaire !</h2>
-  <h3>17 ans, Ayoush 🎀</h3>
-  <p>Une nouvelle année, de nouveaux souvenirs<br>
-  et plein de belles choses qui t'attendent.</p>
+  <p>
+    À notre chère Ayoush,<br>
+    17 ans de toi, et encore tant de<br>
+    belles choses à découvrir.
+  </p>
 
-  <button onclick="openGift()">Ouvrir mon cadeau ♡</button>
+  <button id="open" onclick="openGift()">
+    [ OUVRIR MON CADEAU ]
+  </button>
 
   <div id="gift">
-    <h2>Surprise ! 💗</h2>
+    <pre>
+       .  *  .  *  .
+          \  |  /
+        --  ♡  --
+          /  |  \
+       .  *  .  *  .
+    </pre>
+    <h2>Une surprise pour toi ♡</h2>
     <p>
-      J'espère que cette journée sera aussi belle que ton sourire.
-      Tu mérites tout le bonheur du monde.
-      <br><br>
-      Profite bien de tes 17 ans ! ♡
+      J'espère que cette nouvelle année<br>
+      sera remplie de bonheur, de rires<br>
+      et de souvenirs inoubliables.<br><br>
+      N'oublie jamais à quel point tu es spéciale.<br>
+      Profite de tes 17 ans ! ♡
     </p>
-    <div>🌸 🦋 🌷 🦋 🌸</div>
+    <div class="small">AVEC TOUTE MON AFFECTION</div>
   </div>
 </div>
 
@@ -195,14 +194,18 @@ footer {
   FAIT AVEC AMOUR ♡ · FAIT PAR SFSQ
 </footer>
 
+</main>
+
 <script>
 function openGift() {
-  const gift = document.getElementById("gift");
-  gift.style.display = "block";
-  gift.scrollIntoView({ behavior: "smooth", block: "center" });
+  document.getElementById("gift").style.display = "block";
+  document.getElementById("open").style.display = "none";
+  document.getElementById("gift").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 }
 </script>
 
 </body>
 </html>
-
