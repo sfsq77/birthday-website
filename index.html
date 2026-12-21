@@ -10,38 +10,26 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Tajawal:wght@400;500;700;800&display=swap');
 
 *{box-sizing:border-box}
-
 :root{
  --pink:#ffb9df;
  --light:#ffe8f5;
  --purple:#b58ad7;
 }
-
 body{
- margin:0;
- background:#17142e;
- color:white;
+ margin:0;background:#17142e;color:white;
  font-family:'Tajawal',sans-serif;
- overflow:hidden;
- image-rendering:pixelated;
+ overflow:hidden;image-rendering:pixelated;
 }
-
 #scene{
- min-height:100vh;
- height:100dvh;
- overflow:auto;
- position:relative;
- text-align:center;
+ min-height:100vh;height:100dvh;overflow:auto;
+ position:relative;text-align:center;
  background:
  radial-gradient(ellipse at 50% 100%,#67446d 0%,transparent 55%),
  linear-gradient(#17142e,#292044 65%,#493657);
  padding:22px 12px 55px;
 }
-
 .stars{
- position:fixed;
- inset:0;
- pointer-events:none;
+ position:fixed;inset:0;pointer-events:none;
  background-image:
  radial-gradient(#fff 1px,transparent 2px),
  radial-gradient(#ffb9df 1px,transparent 2px);
@@ -49,303 +37,154 @@ body{
  background-position:0 0,20px 30px;
  animation:twinkle 2s steps(2) infinite alternate;
 }
-
-@keyframes twinkle{
- to{opacity:.3}
-}
-
+@keyframes twinkle{to{opacity:.3}}
 .moon{
- position:absolute;
- right:9%;
- top:8%;
- font-size:40px;
+ position:absolute;right:9%;top:8%;font-size:40px;
  filter:drop-shadow(0 0 14px #ffe5a9);
  animation:moon 3s ease-in-out infinite;
 }
-
-@keyframes moon{
- 50%{transform:translateY(-8px)}
-}
-
+@keyframes moon{50%{transform:translateY(-8px)}}
 .topline{
  font-family:'Press Start 2P',monospace;
- font-size:8px;
- color:#c8a6e8;
- letter-spacing:2px;
- margin:8px;
+ font-size:8px;color:#c8a6e8;letter-spacing:2px;margin:8px;
  direction:ltr;
 }
-
 h1{
  font-family:'Press Start 2P',monospace;
- color:var(--pink);
- font-size:clamp(17px,4vw,29px);
- line-height:1.8;
- text-shadow:4px 4px #744b85;
- margin:18px 0 8px;
- direction:ltr;
+ color:var(--pink);font-size:clamp(17px,4vw,29px);
+ line-height:1.8;text-shadow:4px 4px #744b85;
+ margin:18px 0 8px;direction:ltr;
 }
-
-.subtitle{
- font-size:17px;
- color:#e8d4f3;
- line-height:2;
-}
-
+.subtitle{font-size:17px;color:#e8d4f3;line-height:2}
 .level{
- display:inline-block;
- margin:18px auto 8px;
- padding:13px 15px;
- border:3px solid #f9c5e7;
- background:#5b3d70;
- color:#ffe1f3;
+ display:inline-block;margin:18px auto 8px;padding:13px 15px;
+ border:3px solid #f9c5e7;background:#5b3d70;color:#ffe1f3;
  box-shadow:5px 5px #20152e;
- font-family:'Press Start 2P',monospace;
- font-size:9px;
- direction:ltr;
+ font-family:'Press Start 2P',monospace;font-size:9px;direction:ltr;
 }
-
 .level span{color:#ffcf70}
-
 .intro{
- max-width:450px;
- margin:12px auto 15px;
- font-size:15px;
- line-height:2.2;
- color:#ead6ef;
+ max-width:450px;margin:12px auto 15px;
+ font-size:15px;line-height:2.2;color:#ead6ef;
 }
-
-.decor{
- display:flex;
- justify-content:center;
- gap:24px;
- font-size:24px;
- margin:12px auto;
+.decor{display:flex;justify-content:center;gap:24px;font-size:24px;margin:12px auto}
+.music-box{
+ width:min(90%,370px);margin:20px auto;
+ padding:15px;background:#302449;
+ border:3px solid #f9c5e7;
+ box-shadow:5px 5px #20152e;color:#ffe1f3;
 }
-
-#envelope-area{
- cursor:pointer;
- position:relative;
- z-index:5;
+.music-box h3{font-size:16px;line-height:1.8;margin:8px}
+.music-box p{font-size:13px;color:#d9b8e8}
+.music-box iframe{
+ width:100%;height:190px;border:3px solid #f9c5e7;
+ display:block;
 }
-
+#envelope-area{cursor:pointer;position:relative;z-index:5}
 .envelope{
- position:relative;
- width:230px;
- height:150px;
- margin:20px auto;
- background:#f0a5cf;
+ position:relative;width:230px;height:150px;
+ margin:20px auto;background:#f0a5cf;
  border:5px solid #ffe1f2;
- box-shadow:8px 8px #965c9c;
- transition:transform .3s;
+ box-shadow:8px 8px #965c9c;transition:transform .3s;
  direction:ltr;
 }
-
 .envelope:before{
- content:"";
- position:absolute;
- top:0;
- left:0;
+ content:"";position:absolute;top:0;left:0;
  border-left:110px solid transparent;
  border-right:110px solid transparent;
  border-top:82px solid #ffd0e9;
 }
-
 .envelope:after{
- content:"";
- position:absolute;
- bottom:0;
- left:0;
+ content:"";position:absolute;bottom:0;left:0;
  border-left:110px solid #df86ba;
  border-right:110px solid #df86ba;
  border-top:70px solid transparent;
 }
-
 .seal{
- position:absolute;
- z-index:3;
- left:50%;
- top:49%;
+ position:absolute;z-index:3;left:50%;top:49%;
  transform:translate(-50%,-50%);
- color:white;
- font-size:31px;
- text-shadow:3px 3px #9e508f;
+ color:white;font-size:31px;text-shadow:3px 3px #9e508f;
 }
-
-#envelope-area:hover .envelope{
- transform:translateY(-8px);
-}
-
+#envelope-area:hover .envelope{transform:translateY(-8px)}
 .clickhint{
- color:#ffd2ed;
- font-size:14px;
- line-height:2.5;
+ color:#ffd2ed;font-size:14px;line-height:2.5;
  animation:blink 1s steps(2) infinite;
 }
-
-@keyframes blink{
- 50%{opacity:.4}
-}
-
+@keyframes blink{50%{opacity:.4}}
 .info{
- display:flex;
- justify-content:center;
- flex-wrap:wrap;
- gap:12px;
- margin:18px auto;
+ display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:18px auto;
 }
-
 .info div{
- border:2px solid #9470b7;
- background:#302449;
- padding:12px 15px;
- color:#f8c8e7;
- font-size:13px;
- line-height:2;
+ border:2px solid #9470b7;background:#302449;
+ padding:12px 15px;color:#f8c8e7;font-size:13px;line-height:2;
 }
-
 .garden{
- position:relative;
- height:90px;
- max-width:550px;
- margin:0 auto;
- display:flex;
- justify-content:space-around;
- align-items:end;
+ position:relative;height:90px;max-width:550px;margin:0 auto;
+ display:flex;justify-content:space-around;align-items:end;
  border-bottom:5px solid #47704d;
  background:linear-gradient(transparent,#263f3b);
 }
-
-.garden span{
- font-size:25px;
- animation:bloom 1.7s steps(3) infinite alternate;
-}
-
-@keyframes bloom{
- to{transform:translateY(-7px)}
-}
-
+.garden span{font-size:25px;animation:bloom 1.7s steps(3) infinite alternate}
+@keyframes bloom{to{transform:translateY(-7px)}}
 .footer{
  font-family:'Press Start 2P',monospace;
- font-size:7px;
- color:#c5a4d6;
- line-height:2.5;
- margin-top:16px;
- direction:ltr;
+ font-size:7px;color:#c5a4d6;line-height:2.5;margin-top:16px;direction:ltr;
 }
-
-.particle,.butterfly{
- position:fixed;
- z-index:8;
- pointer-events:none;
-}
-
-.particle{
- animation:float linear forwards;
-}
-
+.particle,.butterfly{position:fixed;z-index:8;pointer-events:none}
+.particle{animation:float linear forwards}
 @keyframes float{
  from{transform:translateY(0);opacity:0}
  15%{opacity:1}
- to{
-  transform:translateY(-105vh) translateX(var(--drift));
-  opacity:0;
- }
+ to{transform:translateY(-105vh) translateX(var(--drift));opacity:0}
 }
-
-.butterfly{
- font-size:22px;
- animation:fly 7s ease-in-out infinite alternate;
-}
-
-@keyframes fly{
- to{transform:translate(100px,-50px) scaleX(-1)}
-}
-
+.butterfly{font-size:22px;animation:fly 7s ease-in-out infinite alternate}
+@keyframes fly{to{transform:translate(100px,-50px) scaleX(-1)}}
 #card{
- display:none;
- position:relative;
- z-index:10;
- width:min(92%,510px);
- max-height:80vh;
- overflow:auto;
- margin:20px auto;
- background:#ffe3f2;
- color:#75436c;
- border:7px solid white;
- outline:5px solid #c77eae;
- box-shadow:10px 10px #17112c;
- padding:26px 20px;
+ display:none;position:relative;z-index:10;
+ width:min(92%,510px);max-height:80vh;overflow:auto;
+ margin:20px auto;background:#ffe3f2;color:#75436c;
+ border:7px solid white;outline:5px solid #c77eae;
+ box-shadow:10px 10px #17112c;padding:26px 20px;
  animation:appear .8s steps(6);
 }
-
 @keyframes appear{
  from{opacity:0;transform:scale(.3) translateY(80px)}
  to{opacity:1;transform:scale(1) translateY(0)}
 }
-
 #card h2{
- font-size:clamp(21px,5vw,28px);
- line-height:2;
- color:#a34e91;
+ font-size:clamp(21px,5vw,28px);line-height:2;color:#a34e91;
 }
-
 #card h3{font-size:18px}
-
-#card p{
- font-size:16px;
- line-height:2.5;
-}
-
-.line{
- color:#c77eae;
- letter-spacing:3px;
- direction:ltr;
-}
-
-.signature{
- color:#a34e91;
- margin-top:20px;
-}
-
+#card p{font-size:16px;line-height:2.5}
+.line{color:#c77eae;letter-spacing:3px;direction:ltr}
+.signature{color:#a34e91;margin-top:20px}
 #back{
- font-family:'Tajawal',sans-serif;
- font-weight:800;
- font-size:14px;
- background:#d77eb5;
- color:white;
- border:3px solid white;
- padding:12px 18px;
- box-shadow:4px 4px #874c82;
- cursor:pointer;
+ font-family:'Tajawal',sans-serif;font-weight:800;font-size:14px;
+ background:#d77eb5;color:white;border:3px solid white;
+ padding:12px 18px;box-shadow:4px 4px #874c82;cursor:pointer;
 }
-
 @media(max-height:700px){
  #scene{padding-top:10px}
  .intro{margin:7px auto}
  .envelope{margin:12px auto;transform:scale(.85)}
  .garden{height:65px}
 }
-
 @media(max-width:480px){
  .intro{font-size:13px}
  #card p{font-size:14px}
  .envelope{max-width:90vw}
+ .music-box iframe{height:170px}
 }
 </style>
 </head>
 
 <body>
-
 <div id="scene">
-
  <div class="stars"></div>
  <div class="moon">🌙</div>
 
  <div id="main">
-
   <div class="topline">✦ A SPECIAL BIRTHDAY SURPRISE ✦</div>
-
   <div style="font-size:25px;margin-top:15px">✧ 🦋 ✧</div>
 
   <h1>AYOUSH'S<br>BIRTHDAY</h1>
@@ -354,9 +193,7 @@ h1{
    يا هلا بعيد ميلادك يا عيوش ♡
   </div>
 
-  <div class="level">
-   ★ LEVEL <span>17</span> UNLOCKED ★
-  </div>
+  <div class="level">★ LEVEL <span>17</span> UNLOCKED ★</div>
 
   <div class="intro" dir="rtl">
    اليوم مو يوم عادي، اليوم يوم ميلاد أحلى عيوش!<br>
@@ -365,27 +202,27 @@ h1{
   </div>
 
   <div class="decor">
-   <span>✿</span>
-   <span>♡</span>
-   <span>✧</span>
-   <span>♡</span>
-   <span>✿</span>
+   <span>✿</span><span>♡</span><span>✧</span><span>♡</span><span>✿</span>
+  </div>
+
+  <div class="music-box">
+   <div style="font-size:23px">♫ ♡ ♪</div>
+   <h3>أغنيتك الحلوة 🎶</h3>
+   <p>مهما صار — عبادي الجوهر</p>
+   <iframe
+    src="https://www.youtube.com/embed/-x7_KL_lsv4"
+    title="مهما صار - عبادي الجوهر"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+   </iframe>
+   <p>اسمعيها وانبسطي يا عيوش 💗</p>
   </div>
 
   <div id="envelope-area" onclick="openCard()">
-
-   <div style="font-size:15px;color:#ffcee9">
-    فيه رسالة صغيرة لك...
-   </div>
-
-   <div class="envelope">
-    <div class="seal">♥</div>
-   </div>
-
-   <div class="clickhint">
-    [ اضغطي عشان تفتحينها ]
-   </div>
-
+   <div style="font-size:15px;color:#ffcee9">فيه رسالة صغيرة لك...</div>
+   <div class="envelope"><div class="seal">♥</div></div>
+   <div class="clickhint">[ اضغطي عشان تفتحينها ]</div>
   </div>
 
   <div class="info">
@@ -395,32 +232,21 @@ h1{
   </div>
 
   <div class="garden">
-   <span>🌷</span>
-   <span>🌸</span>
-   <span>🌼</span>
-   <span>🌺</span>
-   <span>🌷</span>
-   <span>🌸</span>
+   <span>🌷</span><span>🌸</span><span>🌼</span>
+   <span>🌺</span><span>🌷</span><span>🌸</span>
   </div>
 
   <div class="footer">
    MADE WITH LOVE ♡<br>
    A LITTLE BIRTHDAY SURPRISE
   </div>
-
  </div>
 
  <article id="card" dir="rtl">
-
   <div style="font-size:30px">✿ ♡ ✿</div>
-
   <div class="line">━━━━━━━━━━</div>
 
-  <h2>
-   كل عام وأنتِ بخير<br>
-   يا عيوش! 💗
-  </h2>
-
+  <h2>كل عام وأنتِ بخير<br>يا عيوش! 💗</h2>
   <h3>♡ صرتِ 17 ♡</h3>
 
   <div class="line">━━━━━━━━━━</div>
@@ -448,12 +274,11 @@ h1{
   </p>
 
   <div style="font-size:30px">🌷 ♡ 🦋 ♡ 🌷</div>
-
   <div class="line">━━━━━━━━━━</div>
 
   <p class="signature">
    بكل حب،<br><br>
-   من SFSQ|Mjoudi ♡
+   من SFSQ ♡
   </p>
 
   <div style="font-size:25px">✧ ♥ ✧</div>
@@ -461,14 +286,11 @@ h1{
   <button id="back" onclick="closeCard()">
    ارجعي للحديقة
   </button>
-
  </article>
-
 </div>
 
 <script>
 let opened=false;
-let particleTimer=null;
 
 function particle(symbol){
  const p=document.createElement("div");
@@ -477,14 +299,9 @@ function particle(symbol){
  p.style.left=Math.random()*100+"vw";
  p.style.bottom="-30px";
  p.style.fontSize=(12+Math.random()*18)+"px";
- p.style.setProperty(
-  "--drift",
-  (Math.random()*150-75)+"px"
- );
+ p.style.setProperty("--drift",(Math.random()*150-75)+"px");
  p.style.animationDuration=(5+Math.random()*5)+"s";
-
  document.body.appendChild(p);
-
  setTimeout(()=>p.remove(),11000);
 }
 
@@ -495,7 +312,6 @@ function butterfly(){
  b.style.left=Math.random()*85+"vw";
  b.style.top=(10+Math.random()*70)+"vh";
  b.style.animationDuration=(5+Math.random()*6)+"s";
-
  document.body.appendChild(b);
 }
 
@@ -503,10 +319,8 @@ for(let i=0;i<6;i++){
  setTimeout(butterfly,i*400);
 }
 
-particleTimer=setInterval(()=>{
- particle(["♥","♡","✧","✿","💗"][
-  Math.floor(Math.random()*5)
- ]);
+setInterval(()=>{
+ particle(["♥","♡","✧","✿","💗"][Math.floor(Math.random()*5)]);
 },850);
 
 function openCard(){
@@ -514,17 +328,14 @@ function openCard(){
  opened=true;
 
  const main=document.getElementById("main");
-
  main.style.transition="opacity .6s,transform .6s";
  main.style.opacity="0";
  main.style.transform="scale(.8)";
 
  setTimeout(()=>{
   main.style.display="none";
-
   const card=document.getElementById("card");
   card.style.display="block";
-
   document.getElementById("scene").scrollTop=0;
 
   for(let i=0;i<25;i++){
@@ -532,27 +343,19 @@ function openCard(){
     particle(["♥","♡","✧","✿","💗"][i%5]);
    },i*100);
   }
-
-  for(let i=0;i<8;i++){
-   butterfly();
-  }
-
+  for(let i=0;i<8;i++)butterfly();
  },650);
 }
 
 function closeCard(){
  document.getElementById("card").style.display="none";
-
  const main=document.getElementById("main");
  main.style.display="block";
  main.style.opacity="1";
  main.style.transform="scale(1)";
-
  document.getElementById("scene").scrollTop=0;
-
  opened=false;
 }
 </script>
-
 </body>
 </html>
