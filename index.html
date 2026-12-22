@@ -3,379 +3,359 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>عيد ميلاد عيوش ♡</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Tajawal:wght@400;500;700;800&display=swap');
 
-:root {
-  --pink:#ffb9df;
-  --purple:#b58ad7;
-  --cream:#fff0df;
+*{box-sizing:border-box}
+:root{
+ --pink:#ffb9df;
+ --light:#ffe8f5;
+ --purple:#b58ad7;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  min-height:100vh;
-  overflow-x:hidden;
-  background:#17142e;
-  color:white;
-  font-family:'Tajawal',sans-serif;
+body{
+ margin:0;background:#17142e;color:white;
+ font-family:'Tajawal',sans-serif;
+ overflow:hidden;image-rendering:pixelated;
 }
-#scene {
-  min-height:100vh;
-  position:relative;
-  overflow:hidden;
-  padding:35px 15px 55px;
-  text-align:center;
-  background:
-    radial-gradient(ellipse at 50% 100%,#67446d 0%,transparent 55%),
-    linear-gradient(#17142e,#292044 65%,#493657);
+#scene{
+ min-height:100vh;height:100dvh;overflow:auto;
+ position:relative;text-align:center;
+ background:
+ radial-gradient(ellipse at 50% 100%,#67446d 0%,transparent 55%),
+ linear-gradient(#17142e,#292044 65%,#493657);
+ padding:22px 12px 55px;
 }
-.stars {position:fixed;inset:0;pointer-events:none;z-index:0}
-.star {
-  position:absolute;width:3px;height:3px;
-  background:#fff4df;animation:twinkle 2s infinite alternate;
+.stars{
+ position:fixed;inset:0;pointer-events:none;
+ background-image:
+ radial-gradient(#fff 1px,transparent 2px),
+ radial-gradient(#ffb9df 1px,transparent 2px);
+ background-size:43px 49px,79px 83px;
+ background-position:0 0,20px 30px;
+ animation:twinkle 2s steps(2) infinite alternate;
 }
-@keyframes twinkle {to{opacity:.2;transform:scale(.5)}}
-.moon {
-  position:absolute;right:9%;top:5%;
-  font-size:36px;filter:drop-shadow(0 0 12px #ffe5a9);
+@keyframes twinkle{to{opacity:.3}}
+.moon{
+ position:absolute;right:9%;top:8%;font-size:40px;
+ filter:drop-shadow(0 0 14px #ffe5a9);
+ animation:moon 3s ease-in-out infinite;
 }
-.content {position:relative;z-index:2}
-.topline {
-  font-family:'Press Start 2P',monospace;
-  color:#c8a6e8;font-size:8px;letter-spacing:2px;
-  direction:ltr;margin:15px;
+@keyframes moon{50%{transform:translateY(-8px)}}
+.topline{
+ font-family:'Press Start 2P',monospace;
+ font-size:8px;color:#c8a6e8;letter-spacing:2px;margin:8px;
+ direction:ltr;
 }
-h1 {
-  font-family:'Press Start 2P',monospace;
-  color:var(--pink);
-  font-size:clamp(17px,4vw,29px);
-  line-height:1.9;
-  text-shadow:4px 4px #744b85;
-  direction:ltr;
+h1{
+ font-family:'Press Start 2P',monospace;
+ color:var(--pink);font-size:clamp(17px,4vw,29px);
+ line-height:1.8;text-shadow:4px 4px #744b85;
+ margin:18px 0 8px;direction:ltr;
 }
-.subtitle {font-size:17px;color:#e8d4f3;line-height:2}
-.level {
-  display:inline-block;margin:15px auto;
-  padding:13px;border:3px solid #f9c5e7;
-  background:#5b3d70;color:#ffe1f3;
-  box-shadow:5px 5px #20152e;
-  font-family:'Press Start 2P',monospace;font-size:9px;
-  direction:ltr;
+.subtitle{font-size:17px;color:#e8d4f3;line-height:2}
+.level{
+ display:inline-block;margin:18px auto 8px;padding:13px 15px;
+ border:3px solid #f9c5e7;background:#5b3d70;color:#ffe1f3;
+ box-shadow:5px 5px #20152e;
+ font-family:'Press Start 2P',monospace;font-size:9px;direction:ltr;
 }
-.level span {color:#ffcf70}
-.intro {
-  max-width:450px;margin:12px auto 20px;
-  font-size:15px;line-height:2.2;color:#ead6ef;
+.level span{color:#ffcf70}
+.intro{
+ max-width:450px;margin:12px auto 15px;
+ font-size:15px;line-height:2.2;color:#ead6ef;
 }
-.button {
-  padding:14px 22px;background:#f5b5d9;
-  color:#392443;border:3px solid #ffe5f2;
-  box-shadow:5px 5px #20152e;
-  font-family:'Tajawal',sans-serif;font-weight:800;
-  font-size:15px;cursor:pointer;transition:.2s;
+.decor{display:flex;justify-content:center;gap:24px;font-size:24px;margin:12px auto}
+.music-box{
+ width:min(90%,370px);margin:20px auto;
+ padding:15px;background:#302449;
+ border:3px solid #f9c5e7;
+ box-shadow:5px 5px #20152e;color:#ffe1f3;
 }
-.button:hover {transform:translateY(-3px);background:#ffe1f2}
-#envelope-area {cursor:pointer;margin:35px auto;width:230px;height:155px;position:relative}
-.envelope {
-  position:absolute;bottom:0;width:230px;height:140px;
-  background:#df86ba;border:4px solid #ffe1f2;
-  box-shadow:7px 7px #965c9c;
+.music-box h3{font-size:16px;line-height:1.8;margin:8px}
+.music-box p{font-size:13px;color:#d9b8e8}
+.music-box iframe{
+ width:100%;height:190px;border:3px solid #f9c5e7;
+ display:block;
 }
-.envelope-front {
-  position:absolute;bottom:0;width:0;height:0;
-  border-left:111px solid transparent;
-  border-right:111px solid transparent;
-  border-bottom:78px solid #f0a5cf;
-  z-index:3;
+#envelope-area{cursor:pointer;position:relative;z-index:5}
+.envelope{
+ position:relative;width:230px;height:150px;
+ margin:20px auto;background:#f0a5cf;
+ border:5px solid #ffe1f2;
+ box-shadow:8px 8px #965c9c;transition:transform .3s;
+ direction:ltr;
 }
-.flap {
-  position:absolute;top:15px;left:0;width:0;height:0;
-  border-left:111px solid transparent;
-  border-right:111px solid transparent;
-  border-top:85px solid #ffd0e9;
-  transform-origin:top;transition:transform .8s;z-index:4;
+.envelope:before{
+ content:"";position:absolute;top:0;left:0;
+ border-left:110px solid transparent;
+ border-right:110px solid transparent;
+ border-top:82px solid #ffd0e9;
 }
-.letter {
-  position:absolute;bottom:12px;left:20px;
-  width:190px;height:110px;background:#fff0df;
-  color:#744b85;display:flex;align-items:center;
-  justify-content:center;flex-direction:column;
-  font-size:19px;font-weight:800;
-  transition:transform 1s;z-index:2;
+.envelope:after{
+ content:"";position:absolute;bottom:0;left:0;
+ border-left:110px solid #df86ba;
+ border-right:110px solid #df86ba;
+ border-top:70px solid transparent;
 }
-.letter small {font-size:11px;margin-top:8px}
-.seal {
-  position:absolute;z-index:5;top:65px;left:93px;
-  width:42px;height:42px;border-radius:50%;
-  background:#a74d7e;color:white;
-  display:grid;place-items:center;font-size:22px;
-  transition:opacity .3s;
+.seal{
+ position:absolute;z-index:3;left:50%;top:49%;
+ transform:translate(-50%,-50%);
+ color:white;font-size:31px;text-shadow:3px 3px #9e508f;
 }
-#envelope-area.open .flap {transform:rotateX(180deg);z-index:1}
-#envelope-area.open .letter {transform:translateY(-100px)}
-#envelope-area.open .seal {opacity:0}
-#intro {transition:opacity .7s,transform .7s}
-#intro.hide {opacity:0;transform:translateY(-25px);pointer-events:none}
-#birthday {display:none;max-width:800px;margin:auto;position:relative}
-#birthday.show {display:block;animation:appear 1s ease}
-@keyframes appear {from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
-#birthday h2 {
-  font-family:'Press Start 2P',monospace;
-  color:#ffb9df;font-size:clamp(19px,5vw,35px);
-  line-height:1.9;direction:ltr;
-  text-shadow:4px 4px #744b85;
+#envelope-area:hover .envelope{transform:translateY(-8px)}
+.clickhint{
+ color:#ffd2ed;font-size:14px;line-height:2.5;
+ animation:blink 1s steps(2) infinite;
 }
-.message {
-  max-width:570px;margin:25px auto;
-  color:#f3dfee;font-size:17px;line-height:2.3;
+@keyframes blink{50%{opacity:.4}}
+.info{
+ display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:18px auto;
 }
-.message strong {color:#ffc5e2}
-canvas {
-  display:block;width:min(100%,650px);height:auto;
-  margin:25px auto;border:3px solid #f9c5e7;
-  box-shadow:7px 7px #20152e;
-  image-rendering:pixelated;
+.info div{
+ border:2px solid #9470b7;background:#302449;
+ padding:12px 15px;color:#f8c8e7;font-size:13px;line-height:2;
 }
-.music {
-  max-width:370px;margin:25px auto;padding:15px;
-  background:#302449;border:3px solid #f9c5e7;
-  box-shadow:5px 5px #20152e;
+.garden{
+ position:relative;height:90px;max-width:550px;margin:0 auto;
+ display:flex;justify-content:space-around;align-items:end;
+ border-bottom:5px solid #47704d;
+ background:linear-gradient(transparent,#263f3b);
 }
-.music p {font-size:13px;color:#d9b8e8}
-.music audio {width:100%}
-.signature {font-size:24px;color:#ffb9df;margin:30px}
-.signature small {display:block;font-size:11px;letter-spacing:3px;margin-top:10px;color:#c8a6e8}
-#replay {margin:15px}
+.garden span{font-size:25px;animation:bloom 1.7s steps(3) infinite alternate}
+@keyframes bloom{to{transform:translateY(-7px)}}
+.footer{
+ font-family:'Press Start 2P',monospace;
+ font-size:7px;color:#c5a4d6;line-height:2.5;margin-top:16px;direction:ltr;
+}
+.particle,.butterfly{position:fixed;z-index:8;pointer-events:none}
+.particle{animation:float linear forwards}
+@keyframes float{
+ from{transform:translateY(0);opacity:0}
+ 15%{opacity:1}
+ to{transform:translateY(-105vh) translateX(var(--drift));opacity:0}
+}
+.butterfly{font-size:22px;animation:fly 7s ease-in-out infinite alternate}
+@keyframes fly{to{transform:translate(100px,-50px) scaleX(-1)}}
+#card{
+ display:none;position:relative;z-index:10;
+ width:min(92%,510px);max-height:80vh;overflow:auto;
+ margin:20px auto;background:#ffe3f2;color:#75436c;
+ border:7px solid white;outline:5px solid #c77eae;
+ box-shadow:10px 10px #17112c;padding:26px 20px;
+ animation:appear .8s steps(6);
+}
+@keyframes appear{
+ from{opacity:0;transform:scale(.3) translateY(80px)}
+ to{opacity:1;transform:scale(1) translateY(0)}
+}
+#card h2{
+ font-size:clamp(21px,5vw,28px);line-height:2;color:#a34e91;
+}
+#card h3{font-size:18px}
+#card p{font-size:16px;line-height:2.5}
+.line{color:#c77eae;letter-spacing:3px;direction:ltr}
+.signature{color:#a34e91;margin-top:20px}
+#back{
+ font-family:'Tajawal',sans-serif;font-weight:800;font-size:14px;
+ background:#d77eb5;color:white;border:3px solid white;
+ padding:12px 18px;box-shadow:4px 4px #874c82;cursor:pointer;
+}
+@media(max-height:700px){
+ #scene{padding-top:10px}
+ .intro{margin:7px auto}
+ .envelope{margin:12px auto;transform:scale(.85)}
+ .garden{height:65px}
+}
+@media(max-width:480px){
+ .intro{font-size:13px}
+ #card p{font-size:14px}
+ .envelope{max-width:90vw}
+ .music-box iframe{height:170px}
+}
 </style>
 </head>
+
 <body>
 <div id="scene">
-  <div class="stars" id="stars"></div>
-  <div class="moon">☾</div>
+ <div class="stars"></div>
+ <div class="moon">🌙</div>
 
-  <main class="content">
-    <section id="intro">
-      <div class="topline">A SPECIAL SURPRISE FOR YOU</div>
-      <h1>HAPPY BIRTHDAY<br>AYOUSH!</h1>
-      <div class="subtitle">في شيء صغير وحلو ينتظرك يا عيوش ♡</div>
-      <div class="level">LEVEL <span>17</span> UNLOCKED</div>
-      <p class="intro">
-        جهزت لك شيء بسيط، بس من القلب.
-        اضغطي على الظرف وافتحي مفاجأتك 🎀
-      </p>
+ <div id="main">
+  <div class="topline">✦ A SPECIAL BIRTHDAY SURPRISE ✦</div>
+  <div style="font-size:25px;margin-top:15px">✧ 🦋 ✧</div>
 
-      <div id="envelope-area" aria-label="افتحي الظرف">
-        <div class="letter">
-          إلى عيوش ♡
-          <small>رسالة صغيرة لك</small>
-        </div>
-        <div class="envelope"></div>
-        <div class="envelope-front"></div>
-        <div class="flap"></div>
-        <div class="seal">♡</div>
-      </div>
+  <h1>AYOUSH'S<br>BIRTHDAY</h1>
 
-      <button class="button" id="openBtn">افتحي رسالتك ♡</button>
-    </section>
+  <div class="subtitle" dir="rtl">
+   يا هلا بعيد ميلادك يا عيوش ♡
+  </div>
 
-    <section id="birthday">
-      <div class="topline">TODAY IS YOUR DAY</div>
-      <h2>HAPPY BIRTHDAY<br>AYOUSH ♡</h2>
-      <div class="subtitle">كل عام وأنتِ أجمل من كبر سنة 🎂</div>
+  <div class="level">★ LEVEL <span>17</span> UNLOCKED ★</div>
 
-      <canvas id="garden" width="480" height="250"></canvas>
+  <div class="intro" dir="rtl">
+   اليوم مو يوم عادي، اليوم يوم ميلاد أحلى عيوش!<br>
+   سويت لك هالمكان الصغير عشان يكون لك ذكرى حلوة.<br>
+   ويارب تعجبك المفاجأة 💗
+  </div>
 
-      <div class="message">
-        يا عيوش، كل عام وأنتِ بخير يا أجمل إنسانة.
-        <br>
-        أتمنى لك سنة مليانة ضحكات وأيام حلوة
-        وأشياء تحقق لك كل اللي تتمنينه.
-        <br><br>
-        عسى كل أيامك تكون لطيفة مثل قلبك،
-        وعسى الفرحة ما تفارق عيونك أبد.
-        <br><br>
-        تستاهلين كل شيء جميل بالدنيا،
-        وإن شاء الله هالسنة تكون بداية لأشياء
-        أجمل وأحلى من كل اللي تتخيلينه.
-        <br><br>
-        <strong>عيد ميلاد سعيد يا عيوش، أحب لك كل السعادة ♡</strong>
-      </div>
+  <div class="decor">
+   <span>✿</span><span>♡</span><span>✧</span><span>♡</span><span>✿</span>
+  </div>
 
-      <div class="music">
-        <h3>🎵 أغنية لك</h3>
-        <p>أضيفي رابط ملف MP3 هنا إذا عندك الأغنية.</p>
-        <audio id="song" controls>
-          <source src="birthday-song.mp3" type="audio/mpeg">
-        </audio>
-      </div>
+  <div class="music-box">
+   <div style="font-size:23px">♫ ♡ ♪</div>
+   <h3>أغنيتك الحلوة 🎶</h3>
+   <p>مهما صار — عبادي الجوهر</p>
+   <iframe
+    src="https://www.youtube.com/embed/-x7_KL_lsv4"
+    title="مهما صار - عبادي الجوهر"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+   </iframe>
+   <p>اسمعيها وانبسطي يا عيوش 💗</p>
+  </div>
 
-      <div class="signature">
-        بكل الحب، SFSQ
-        <small>MADE WITH LOVE JUST FOR YOU</small>
-      </div>
+  <div id="envelope-area" onclick="openCard()">
+   <div style="font-size:15px;color:#ffcee9">فيه رسالة صغيرة لك...</div>
+   <div class="envelope"><div class="seal">♥</div></div>
+   <div class="clickhint">[ اضغطي عشان تفتحينها ]</div>
+  </div>
 
-      <button class="button" id="replay">شاهدي المفاجأة مرة ثانية ↻</button>
-    </section>
-  </main>
+  <div class="info">
+   <div>🎂<br>17 سنة</div>
+   <div>💗<br>100% حب</div>
+   <div>🦋<br>مميزة</div>
+  </div>
+
+  <div class="garden">
+   <span>🌷</span><span>🌸</span><span>🌼</span>
+   <span>🌺</span><span>🌷</span><span>🌸</span>
+  </div>
+
+  <div class="footer">
+   MADE WITH LOVE ♡<br>
+   A LITTLE BIRTHDAY SURPRISE
+  </div>
+ </div>
+
+ <article id="card" dir="rtl">
+  <div style="font-size:30px">✿ ♡ ✿</div>
+  <div class="line">━━━━━━━━━━</div>
+
+  <h2>كل عام وأنتِ بخير<br>يا عيوش! 💗</h2>
+  <h3>♡ صرتِ 17 ♡</h3>
+
+  <div class="line">━━━━━━━━━━</div>
+
+  <p>
+   يا عيوش، كل عام وأنتِ بخير،
+   وعقبال سنين كثيرة كلها فرح وضحكة.
+  </p>
+
+  <p>
+   أتمنى لك سنة حلوة مثل قلبك،
+   تتحقق فيها أمنياتك وتعيشين
+   أحلى اللحظات مع الناس اللي تحبينهم.
+  </p>
+
+  <p>
+   لا تفقدين ضحكتك أبد،
+   وخليك دايم كذا مميزة وعلى طبيعتك.
+   تستاهلين كل الأشياء الحلوة بالدنيا.
+  </p>
+
+  <p>
+   انبسطي بيومك، ترى اليوم يومك،
+   وعقبال الـ 100 سنة يا رب! 🥹
+  </p>
+
+  <div style="font-size:30px">🌷 ♡ 🦋 ♡ 🌷</div>
+  <div class="line">━━━━━━━━━━</div>
+
+  <p class="signature">
+   بكل حب،<br><br>
+   من SFSQ ♡
+  </p>
+
+  <div style="font-size:25px">✧ ♥ ✧</div>
+
+  <button id="back" onclick="closeCard()">
+   ارجعي للحديقة
+  </button>
+ </article>
 </div>
 
 <script>
-/* STARS */
-const stars = document.getElementById('stars');
-for(let i=0;i<75;i++){
-  const s=document.createElement('div');
-  s.className='star';
-  s.style.left=Math.random()*100+'%';
-  s.style.top=Math.random()*100+'%';
-  s.style.animationDelay=Math.random()*3+'s';
-  stars.appendChild(s);
-}
-
-/* ENVELOPE */
-const envelopeArea=document.getElementById('envelope-area');
-const intro=document.getElementById('intro');
-const birthday=document.getElementById('birthday');
-const openBtn=document.getElementById('openBtn');
 let opened=false;
 
+function particle(symbol){
+ const p=document.createElement("div");
+ p.className="particle";
+ p.textContent=symbol;
+ p.style.left=Math.random()*100+"vw";
+ p.style.bottom="-30px";
+ p.style.fontSize=(12+Math.random()*18)+"px";
+ p.style.setProperty("--drift",(Math.random()*150-75)+"px");
+ p.style.animationDuration=(5+Math.random()*5)+"s";
+ document.body.appendChild(p);
+ setTimeout(()=>p.remove(),11000);
+}
+
+function butterfly(){
+ const b=document.createElement("div");
+ b.className="butterfly";
+ b.textContent="🦋";
+ b.style.left=Math.random()*85+"vw";
+ b.style.top=(10+Math.random()*70)+"vh";
+ b.style.animationDuration=(5+Math.random()*6)+"s";
+ document.body.appendChild(b);
+}
+
+for(let i=0;i<6;i++){
+ setTimeout(butterfly,i*400);
+}
+
+setInterval(()=>{
+ particle(["♥","♡","✧","✿","💗"][Math.floor(Math.random()*5)]);
+},850);
+
 function openCard(){
-  if(opened)return;
-  opened=true;
-  envelopeArea.classList.add('open');
-  openBtn.disabled=true;
-  openBtn.textContent='لحظة صغيرة... ♡';
+ if(opened)return;
+ opened=true;
 
-  setTimeout(()=>intro.classList.add('hide'),900);
-  setTimeout(()=>{
-    intro.style.display='none';
-    birthday.classList.add('show');
-    startGarden();
-  },1600);
-}
-openBtn.addEventListener('click',openCard);
-envelopeArea.addEventListener('click',openCard);
+ const main=document.getElementById("main");
+ main.style.transition="opacity .6s,transform .6s";
+ main.style.opacity="0";
+ main.style.transform="scale(.8)";
 
-/* PIXEL GARDEN */
-const canvas=document.getElementById('garden');
-const ctx=canvas.getContext('2d');
-const W=480,H=250;
-let flowers=[],butterflies=[],petals=[];
-let running=false,frame=0;
+ setTimeout(()=>{
+  main.style.display="none";
+  const card=document.getElementById("card");
+  card.style.display="block";
+  document.getElementById("scene").scrollTop=0;
 
-function px(x,y,color,size=4){
-  ctx.fillStyle=color;
-  ctx.fillRect(Math.round(x),Math.round(y),size,size);
+  for(let i=0;i<25;i++){
+   setTimeout(()=>{
+    particle(["♥","♡","✧","✿","💗"][i%5]);
+   },i*100);
+  }
+  for(let i=0;i<8;i++)butterfly();
+ },650);
 }
 
-function background(){
-  ctx.fillStyle='#202944';ctx.fillRect(0,0,W,H);
-  ctx.fillStyle='#ffe5b5';
-  ctx.fillRect(380,35,22,22);
-  ctx.fillStyle='#202944';ctx.fillRect(390,28,15,15);
-
-  [[35,40],[90,65],[150,30],[220,50],[280,30],[330,75],[430,85],[190,90],[55,105]].forEach(([x,y])=>px(x,y,'#fff0c9',3));
-
-  ctx.fillStyle='#303750';ctx.fillRect(0,180,W,70);
-  ctx.fillStyle='#314b46';ctx.fillRect(0,215,W,35);
-  ctx.fillStyle='#45614c';ctx.fillRect(0,230,W,20);
-  for(let x=0;x<W;x+=16)px(x,220,'#7b9b68',3);
+function closeCard(){
+ document.getElementById("card").style.display="none";
+ const main=document.getElementById("main");
+ main.style.display="block";
+ main.style.opacity="1";
+ main.style.transform="scale(1)";
+ document.getElementById("scene").scrollTop=0;
+ opened=false;
 }
-
-function flower(f){
-  const stem=35*f.bloom;
-  ctx.fillStyle='#648b70';
-  ctx.fillRect(f.x-2,f.y-stem,4,stem);
-  px(f.x-8,f.y-stem/2,'#78a67a',6);
-  px(f.x+4,f.y-stem/2-5,'#78a67a',6);
-  const cy=f.y-stem-8;
-  [[-5,-10],[0,-15],[5,-10],[-10,-5],[10,-5],[-5,0],[5,0]].forEach(([x,y])=>px(f.x+x*f.scale,cy+y*f.scale,f.color,7*f.scale));
-  px(f.x-3*f.scale,cy-4*f.scale,'#ffdf83',7*f.scale);
-}
-
-function butterfly(b){
-  const w=Math.sin(b.wing)*3;
-  px(b.x-8,b.y-5-w,b.color,7);
-  px(b.x-12,b.y-1,b.color,5);
-  px(b.x-6,b.y+3+w,b.color,5);
-  px(b.x+3,b.y-5+w,b.color,7);
-  px(b.x+8,b.y-1,b.color,5);
-  px(b.x+2,b.y+3-w,b.color,5);
-  px(b.x-1,b.y-3,'#47324f',4);
-}
-
-function createGarden(){
-  const colors=['#f5a6c7','#ffd18c','#c4adff','#fff0e0','#f5a6c7','#ffd18c','#c4adff'];
-  flowers=colors.map((color,i)=>({
-    x:35+i*67,y:225+(i%2)*7,
-    scale:i%2?1:1.3,color,bloom:0
-  }));
-
-  butterflies=Array.from({length:9},(_,i)=>({
-    x:Math.random()*W,y:70+Math.random()*110,
-    speed:.4+Math.random()*.7,
-    wave:Math.random()*6,wing:Math.random()*6,
-    color:['#ffb5d3','#d2bdff','#fff0c9'][i%3]
-  }));
-
-  petals=Array.from({length:35},()=>({
-    x:Math.random()*W,y:Math.random()*H,
-    speed:.3+Math.random()*.7,
-    color:['#f5a6c7','#ffd6e6','#e5c7ff'][Math.floor(Math.random()*3)]
-  }));
-}
-
-function animate(){
-  if(!running)return;
-  background();
-
-  flowers.forEach(f=>{
-    f.bloom=Math.min(1,f.bloom+.012);
-    flower(f);
-  });
-
-  butterflies.forEach(b=>{
-    b.wing+=.22;
-    b.x+=b.speed;
-    b.y+=Math.sin(b.wave)*.5;
-    b.wave+=.035;
-    if(b.x>W+15){b.x=-15;b.y=70+Math.random()*110}
-    butterfly(b);
-  });
-
-  petals.forEach(p=>{
-    px(p.x,p.y,p.color,3);
-    p.y+=p.speed;
-    p.x+=Math.sin(p.y/15)*.5;
-    if(p.y>H){p.y=-5;p.x=Math.random()*W}
-  });
-
-  frame++;
-  requestAnimationFrame(animate);
-}
-
-function startGarden(){
-  if(running)return;
-  running=true;
-  createGarden();
-  animate();
-}
-
-/* REPLAY */
-document.getElementById('replay').addEventListener('click',()=>{
-  running=false;
-  opened=false;
-  birthday.classList.remove('show');
-  birthday.style.display='none';
-  intro.style.display='block';
-  intro.classList.remove('hide');
-  envelopeArea.classList.remove('open');
-  openBtn.disabled=false;
-  openBtn.textContent='افتحي رسالتك ♡';
-  window.scrollTo({top:0,behavior:'smooth'});
-});
 </script>
 </body>
 </html>
