@@ -3,674 +3,386 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#171421">
-<title>Ayoush — The Secret Garden</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Little Star Express — Ayoush</title>
 <style>
-:root{
- --bg:#171421;
- --pink:#f2b9d1;
- --soft:#f9dce9;
- --purple:#a88bc9;
- --white:#fff9fc;
- --muted:#c9baca;
- --panel:rgba(28,22,39,.82);
- --border:rgba(255,225,243,.16);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
- background:var(--bg);
- color:var(--white);
- font-family:'DM Sans',sans-serif;
- overflow-x:hidden;
-}
-button{font:inherit}
-a{color:inherit;text-decoration:none}
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
 
-/* BACKGROUND */
-#world{
- position:fixed;inset:0;z-index:-5;
- background:#171421;
+:root {
+  --night:#10152b;
+  --panel:#1c2745;
+  --pink:#ff9fc7;
+  --blue:#9cecff;
+  --gold:#ffdf8a;
+  --white:#fff2dc;
 }
-#world canvas{
- width:100%;height:100%;object-fit:cover;
- image-rendering:pixelated;
- filter:brightness(.55) saturate(.85);
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--night);
+  color:var(--white);
+  font-family:'VT323',monospace;
+  font-size:23px;
 }
-.overlay{
- position:fixed;inset:0;z-index:-4;
- background:linear-gradient(
-  180deg,rgba(17,13,28,.28),
-  rgba(23,20,33,.45) 45%,
-  #171421 100%
- );
+button {font:inherit;cursor:pointer}
+.shell {max-width:1000px;margin:auto;padding:20px}
+header {
+  display:flex;justify-content:space-between;
+  border-bottom:2px solid #425274;
+  padding:15px 0;gap:12px;
 }
-.grain{
- position:fixed;inset:0;z-index:10;pointer-events:none;
- opacity:.07;
- background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+.logo {font:9px 'Press Start 2P';color:var(--blue);line-height:2}
+.status {color:#b7f3c4;font-size:18px}
+.hero {padding:45px 0 25px}
+.eyebrow {font:9px 'Press Start 2P';color:var(--pink);line-height:2}
+h1 {
+  font:clamp(25px,5vw,43px)/1.5 'Press Start 2P';
+  text-shadow:4px 4px #874d82;
+  margin:18px 0;
 }
-#particles{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
-.particle{
- position:absolute;width:5px;height:5px;
- background:#ffd5e8;opacity:.5;
- box-shadow:0 0 12px #ffc4df;
- animation:floatUp linear infinite;
+h1 span {color:var(--pink)}
+.intro {font-size:27px;line-height:1.35;color:#d3dcef}
+.button {
+  background:var(--pink);color:#29142b;
+  border:0;border-bottom:5px solid #a44f86;
+  padding:14px 18px;
+  font:10px 'Press Start 2P';
+  line-height:1.8;
+  box-shadow:4px 4px #080d1b;
 }
-@keyframes floatUp{
- from{transform:translateY(110vh) rotate(0);opacity:0}
- 15%{opacity:.65}
- to{transform:translateY(-15vh) rotate(360deg);opacity:0}
+.button:hover {filter:brightness(1.12);transform:translateY(-2px)}
+.frame {
+  border:4px solid #7183a6;
+  background:#17203b;
+  box-shadow:8px 8px #080d1b;
 }
-
-/* NAVIGATION */
-nav{
- position:absolute;top:0;left:0;width:100%;
- padding:25px 6%;
- display:flex;align-items:center;justify-content:space-between;
- z-index:20;
+canvas {width:100%;display:block;image-rendering:pixelated;cursor:pointer}
+.hud {
+  display:flex;justify-content:space-between;
+  padding:10px;background:#202c4c;
+  font-size:18px;gap:8px;
 }
-.brand{
- font-family:'Cormorant Garamond',serif;
- font-size:26px;letter-spacing:3px;color:var(--soft);
+.hud b {color:var(--gold);font-weight:normal}
+.panel {
+  margin:30px 0;padding:22px;
+  border:2px solid #52658b;
+  background:linear-gradient(145deg,#1d2949,#151d36);
+  box-shadow:5px 5px #080d1b;
 }
-.nav-label{
- font-size:10px;letter-spacing:3px;color:#e5cbdc;
- text-transform:uppercase;
+h2 {font:10px/2 'Press Start 2P';color:var(--blue)}
+.panel p {font-size:26px;line-height:1.4;color:#d9e1f5}
+.stops {display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stop {
+  background:#253252;color:var(--white);
+  border:2px solid #60759d;
+  padding:14px;text-align:left;
+  min-height:120px;
 }
-.nav-dot{color:var(--pink);padding:0 8px}
-
-/* HERO */
-.hero{
- min-height:100vh;
- display:flex;align-items:center;justify-content:center;
- text-align:center;padding:130px 20px 80px;
- position:relative;
+.stop:hover {border-color:var(--pink);background:#30395d}
+.stop strong {display:block;color:var(--gold);font-size:19px;font-weight:normal}
+.stop small {display:block;margin-top:12px;font-size:17px;color:#aebbd7}
+.note {
+  display:none;
+  margin-top:16px;padding:18px;
+  background:#302447;border:2px dashed var(--pink);
+  font-size:25px;line-height:1.4;
 }
-.hero-content{max-width:850px;position:relative;z-index:3}
-.eyebrow{
- text-transform:uppercase;letter-spacing:5px;
- font-size:10px;color:#e8b9d1;margin-bottom:28px;
-}
-.hero h1{
- font-family:'Cormorant Garamond',serif;
- font-size:clamp(65px,12vw,130px);
- font-weight:400;line-height:.95;
- color:#fff0f7;
- text-shadow:0 0 45px rgba(242,185,209,.3);
-}
-.hero h1 span{
- display:block;color:var(--pink);font-style:italic;
-}
-.hero-description{
- max-width:480px;margin:28px auto 35px;
- color:#e4d6e2;line-height:1.9;font-size:14px;
-}
-.primary-btn{
- display:inline-flex;align-items:center;gap:12px;
- border:1px solid rgba(255,222,240,.5);
- padding:15px 26px;border-radius:3px;
- background:rgba(255,255,255,.08);
- color:#fff0f7;letter-spacing:1px;font-size:11px;
- text-transform:uppercase;cursor:pointer;
- transition:.3s;
-}
-.primary-btn:hover{
- background:var(--pink);color:#261c2b;
- box-shadow:0 0 35px #f2b9d166;
- transform:translateY(-3px);
-}
-.scroll-note{
- position:absolute;bottom:35px;left:50%;
- transform:translateX(-50%);
- color:#d7c4d4;font-size:9px;letter-spacing:3px;
- text-transform:uppercase;
-}
-
-/* GENERAL SECTIONS */
-section.content-section{
- max-width:1050px;margin:auto;padding:105px 25px;
-}
-.section-heading{text-align:center;margin-bottom:45px}
-.section-heading small{
- color:var(--pink);letter-spacing:4px;
- text-transform:uppercase;font-size:9px;
-}
-.section-heading h2{
- font-family:'Cormorant Garamond',serif;
- font-size:clamp(40px,7vw,66px);
- font-weight:400;margin-top:13px;
-}
-.section-heading p{
- color:var(--muted);font-size:13px;
- margin-top:12px;line-height:1.8;
-}
-
-/* COUNTDOWN */
-.countdown-box{
- border:1px solid var(--border);
- background:linear-gradient(135deg,rgba(59,43,68,.8),rgba(28,23,40,.85));
- padding:45px 20px;text-align:center;
- position:relative;overflow:hidden;
-}
-.countdown-box:before{
- content:"";position:absolute;inset:0;
- background:radial-gradient(ellipse at center,#f1b9d111,transparent 65%);
- pointer-events:none;
-}
-.countdown-label{
- color:var(--pink);font-size:10px;
- letter-spacing:4px;text-transform:uppercase;
-}
-.timer{
- display:flex;justify-content:center;gap:clamp(10px,4vw,45px);
- margin:30px 0;flex-wrap:wrap;
-}
-.time-unit{min-width:65px}
-.time-number{
- display:block;font-family:'Cormorant Garamond',serif;
- font-size:clamp(43px,7vw,70px);line-height:1;
- color:#fff0f7;
-}
-.time-name{
- display:block;margin-top:10px;font-size:9px;
- letter-spacing:3px;color:#d6b9d0;text-transform:uppercase;
-}
-.countdown-footer{
- color:#cdb9cc;font-size:12px;
-}
-
-/* PHOTO WORLD */
-.gallery{
- display:grid;grid-template-columns:1.3fr 1fr;
- gap:18px;
-}
-.scene{
- position:relative;min-height:330px;overflow:hidden;
- border:1px solid var(--border);
- background:#292037;cursor:pointer;
-}
-.scene.large{min-height:490px;grid-row:span 2}
-.scene img{
- width:100%;height:100%;position:absolute;inset:0;
- object-fit:cover;filter:saturate(.8) brightness(.8);
- image-rendering:pixelated;
- transition:transform .8s,filter .8s;
-}
-.scene:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,rgba(20,14,28,.9),transparent 65%);
-}
-.scene:hover img{transform:scale(1.07);filter:saturate(1.1) brightness(.95)}
-.scene-caption{
- position:absolute;bottom:25px;left:25px;right:25px;
- z-index:2;text-align:left;
-}
-.scene-caption small{
- color:var(--pink);letter-spacing:3px;font-size:9px;
- text-transform:uppercase;
-}
-.scene-caption h3{
- font-family:'Cormorant Garamond',serif;
- font-size:31px;font-weight:400;margin-top:7px;
-}
-
-/* PIXEL FILTER */
-.pixel-wrap{overflow:hidden;position:relative}
-.pixel-wrap img{
- image-rendering:pixelated;
-}
-
-/* SECRET MEMORIES */
-.memory-grid{
- display:grid;grid-template-columns:repeat(3,1fr);gap:15px;
-}
-.memory{
- padding:28px 18px;
- border:1px solid var(--border);
- background:rgba(43,32,54,.7);
- text-align:center;cursor:pointer;transition:.3s;
- min-height:185px;
- display:flex;flex-direction:column;justify-content:center;
-}
-.memory:hover{
- border-color:#e9a9cc;
- transform:translateY(-5px);
- background:rgba(71,48,70,.75);
-}
-.memory-icon{font-size:28px;margin-bottom:16px}
-.memory h3{
- font-family:'Cormorant Garamond',serif;
- font-size:25px;font-weight:500;
-}
-.memory p{color:#cbb9cc;font-size:11px;margin-top:9px;line-height:1.7}
-.memory-message{
- display:none;margin-top:15px;color:#f2c6dc;
- font-size:12px;line-height:1.8;
-}
-.memory.open .memory-message{display:block}
-.memory.open{border-color:var(--pink)}
-
-/* LETTER */
-.letter{
- max-width:700px;margin:auto;
- border:1px solid var(--border);
- background:rgba(36,28,48,.85);
- padding:clamp(25px,6vw,55px);
- text-align:center;position:relative;
-}
-.letter:before{
- content:"";position:absolute;inset:9px;
- border:1px solid rgba(242,185,209,.12);
- pointer-events:none;
-}
-.letter .heart{
- color:var(--pink);font-size:27px;margin-bottom:20px;
-}
-.letter h3{
- font-family:'Cormorant Garamond',serif;
- font-size:38px;font-weight:400;margin-bottom:20px;
-}
-.letter p{color:#dfd0df;font-size:13px;line-height:2.1}
-
-/* FINAL GIFT */
-.gift-box{
- max-width:650px;margin:auto;padding:50px 25px;
- text-align:center;
- border:1px solid rgba(242,185,209,.3);
- background:radial-gradient(ellipse at center,#50344c66,transparent 75%);
-}
-.gift-art{font-size:65px;margin-bottom:22px;filter:drop-shadow(0 0 20px #f2b9d166)}
-.gift-box h2{
- font-family:'Cormorant Garamond',serif;
- font-size:45px;font-weight:400;
-}
-.gift-box p{color:#d3c2d4;font-size:12px;line-height:2;margin:15px auto 25px;max-width:420px}
-.gift-result{
- display:none;margin-top:30px;padding:25px;
- background:rgba(255,255,255,.06);
- border:1px solid var(--border);
- color:#f9dce9;line-height:2;
-}
-.gift-result.show{display:block;animation:appear 1s ease}
-@keyframes appear{
- from{opacity:0;transform:translateY(20px)}
- to{opacity:1;transform:translateY(0)}
-}
-.locked{opacity:.55;cursor:not-allowed}
-
-/* MODAL */
-.modal{
- display:none;position:fixed;inset:0;z-index:50;
- background:rgba(10,8,18,.9);
- align-items:center;justify-content:center;padding:20px;
-}
-.modal.show{display:flex}
-.modal-content{
- max-width:500px;width:100%;
- background:#282036;border:1px solid #b983a9;
- padding:35px;text-align:center;
-}
-.modal-content h2{
- font-family:'Cormorant Garamond',serif;
- font-size:38px;font-weight:400;color:var(--pink);
-}
-.modal-content p{color:#e0d0e0;line-height:2;font-size:13px;margin:15px 0}
-.close{
- background:none;border:1px solid var(--border);
- color:white;padding:10px 20px;cursor:pointer;
-}
-
-/* FOOTER */
-footer{
- padding:55px 20px;text-align:center;
- border-top:1px solid var(--border);
- color:#c7b3c9;font-size:11px;letter-spacing:2px;
-}
-footer span{color:var(--pink)}
-@media(max-width:700px){
- nav{padding:20px}
- .nav-label{font-size:8px;letter-spacing:1px}
- .gallery{grid-template-columns:1fr}
- .scene.large{min-height:340px;grid-row:auto}
- .scene{min-height:280px}
- .memory-grid{grid-template-columns:1fr}
- .hero{min-height:90vh}
- section.content-section{padding:75px 18px}
- .timer{gap:20px}
+.letter {white-space:pre-line;color:#fff0e5!important}
+.gift {display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.gift-icon {font-size:65px;cursor:pointer}
+footer {text-align:center;color:#a0aac6;padding:35px 0;font-size:18px}
+footer span {color:var(--pink)}
+@media(max-width:650px) {
+  .shell {padding:14px}
+  .stops {grid-template-columns:1fr}
+  .panel {padding:16px}
+  .logo {font-size:7px}
+  .hero {padding-top:30px}
 }
 </style>
 </head>
 
 <body>
+<div class="shell">
 
-<div id="world">
- <canvas id="pixelCanvas"></canvas>
-</div>
-<div class="overlay"></div>
-<div class="grain"></div>
-<div id="particles"></div>
-
-<nav>
- <div class="brand">A Y O U S H</div>
- <div class="nav-label">
-  <span class="nav-dot">✦</span> A SECRET MADE WITH LOVE
- </div>
-</nav>
-
-<!-- HERO -->
-<header class="hero">
- <div class="hero-content">
-  <div class="eyebrow">A little world, just for you</div>
-  <h1>Dear <span>Ayoush.</span></h1>
-  <p class="hero-description">
-   Somewhere between a dream and a memory,
-   there is a little world waiting for you.
-   And every little detail has a reason.
-  </p>
-  <button class="primary-btn" onclick="enterGarden()">
-   Explore your secret world <span>↗</span>
-  </button>
- </div>
- <div class="scroll-note">Scroll to discover · ↓</div>
+<header>
+  <div class="logo">✦ THE LITTLE STAR EXPRESS ✦</div>
+  <div class="status">● SAVE SLOT: AYOUSH</div>
 </header>
 
-<!-- COUNTDOWN -->
-<section class="content-section" id="countdown">
- <div class="section-heading">
-  <small>The day is getting closer</small>
-  <h2>Something beautiful awaits.</h2>
-  <p>Every second brings us closer to your special day.</p>
- </div>
-
- <div class="countdown-box">
-  <div class="countdown-label">The secret will be revealed in</div>
-  <div class="timer">
-   <div class="time-unit">
-    <span class="time-number" id="days">00</span>
-    <span class="time-name">Days</span>
-   </div>
-   <div class="time-unit">
-    <span class="time-number" id="hours">00</span>
-    <span class="time-name">Hours</span>
-   </div>
-   <div class="time-unit">
-    <span class="time-number" id="minutes">00</span>
-    <span class="time-name">Minutes</span>
-   </div>
-   <div class="time-unit">
-    <span class="time-number" id="seconds">00</span>
-    <span class="time-name">Seconds</span>
-   </div>
-  </div>
-  <div class="countdown-footer">MARCH 14, 2027 · SAVE THE DATE ♡</div>
- </div>
-</section>
-
-<!-- GARDEN -->
-<section class="content-section" id="garden">
- <div class="section-heading">
-  <small>Chapter one</small>
-  <h2>The Garden of Dreams</h2>
-  <p>A few beautiful places in a world made especially for you.</p>
- </div>
-
- <div class="gallery">
-  <div class="scene large" onclick="showScene(0)">
-   <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1100&q=85" alt="Flower garden">
-   <div class="scene-caption">
-    <small>01 · Where it begins</small>
-    <h3>A Garden in Bloom</h3>
-   </div>
-  </div>
-
-  <div class="scene" onclick="showScene(1)">
-   <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=85" alt="Dreamy sunset">
-   <div class="scene-caption">
-    <small>02 · A little magic</small>
-    <h3>Golden Hour</h3>
-   </div>
-  </div>
-
-  <div class="scene" onclick="showScene(2)">
-   <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85" alt="Ocean">
-   <div class="scene-caption">
-    <small>03 · Somewhere peaceful</small>
-    <h3>Beyond the Horizon</h3>
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- MEMORIES -->
-<section class="content-section" id="memories">
- <div class="section-heading">
-  <small>Chapter two</small>
-  <h2>Little Things That Matter</h2>
-  <p>Some things are small, but they mean more than words can say.</p>
- </div>
-
- <div class="memory-grid">
-  <div class="memory" onclick="toggleMemory(this)">
-   <div class="memory-icon">✦</div>
-   <h3>A Little Reminder</h3>
-   <p>Click to uncover a secret</p>
-   <div class="memory-message">
-    Never forget how special you are.
-    The world is a little brighter with you in it.
-   </div>
-  </div>
-
-  <div class="memory" onclick="toggleMemory(this)">
-   <div class="memory-icon">♡</div>
-   <h3>A Hidden Note</h3>
-   <p>Something I wanted you to know</p>
-   <div class="memory-message">
-    You deserve happiness, beautiful moments,
-    and all the good things life has to offer.
-   </div>
-  </div>
-
-  <div class="memory" onclick="toggleMemory(this)">
-   <div class="memory-icon">❀</div>
-   <h3>A Wish For You</h3>
-   <p>Open your little surprise</p>
-   <div class="memory-message">
-    May this next year bring you more reasons
-    to smile than you can count.
-   </div>
-  </div>
- </div>
-</section>
-
-<!-- LETTER -->
-<section class="content-section">
- <div class="section-heading">
-  <small>Chapter three</small>
-  <h2>A Note From Me</h2>
- </div>
- <div class="letter">
-  <div class="heart">♡</div>
-  <h3>Just a little something...</h3>
-  <p>
-   I wanted to make something different.
-   Not just a message, not just a gift,
-   but a little place that you could explore.
-   <br><br>
-   Every flower, every light, and every little
-   detail is here to remind you that you deserve
-   something beautiful.
-   <br><br>
-   And this is only the beginning.
+<section class="hero">
+  <div class="eyebrow">A ONE-OF-A-KIND PIXEL JOURNEY</div>
+  <h1>ALL ABOARD,<br><span>AYOUSH.</span></h1>
+  <p class="intro">
+    A little train is travelling through a world made of
+    starlight. Three stops, secret postcards, and one
+    special birthday surprise. This adventure belongs to you.
   </p>
- </div>
+  <button class="button" onclick="startJourney()">START THE JOURNEY ▶</button>
 </section>
 
-<!-- FINAL GIFT -->
-<section class="content-section" id="gift">
- <div class="section-heading">
-  <small>The final chapter</small>
-  <h2>The Secret Gift</h2>
-  <p>Some surprises are worth waiting for.</p>
- </div>
-
- <div class="gift-box">
-  <div class="gift-art">✧ 🎁 ✧</div>
-  <h2>One last little secret.</h2>
-  <p>
-   This gift is waiting for the right moment.
-   Come back on March 14.
-   Something special is waiting for you.
-  </p>
-  <button class="primary-btn locked" id="giftButton" onclick="openGift()">
-   <span id="giftButtonText">Locked until March 14</span> 🔒
-  </button>
-  <div class="gift-result" id="giftResult">
-   <h2>Happy Birthday, Ayoush! ♡</h2>
-   <p>
-    Today is your day. I hope it brings you
-    happiness, laughter, beautiful memories,
-    and everything your heart wishes for.
-    <br><br>
-    Thank you for being you.
-    Never stop smiling, and never forget
-    how special you are.
-    <br><br>
-    With love,<br>
-    <strong>Made by SFSQ ♡</strong>
-   </p>
+<div class="frame">
+  <canvas id="world" width="384" height="240"></canvas>
+  <div class="hud">
+    <span>ROUTE: <b>AYOUSH LINE ♡</b></span>
+    <span>STARS: <b id="stars">0 / 3</b></span>
   </div>
- </div>
+</div>
+
+<p style="color:#aebbd7;font-size:19px">
+  ✦ Tap the landscape to discover its secrets.
+</p>
+
+<section class="panel" id="route">
+  <h2>01 / YOUR THREE STOPS</h2>
+  <p>Choose a destination. Each stop has a little postcard waiting for you.</p>
+
+  <div class="stops">
+    <button class="stop" onclick="visit(0)">
+      <strong>01 · FLOWER MEADOW</strong>
+      🌷 A field of little wishes
+      <small id="state0">VISIT THIS STOP →</small>
+    </button>
+
+    <button class="stop" onclick="visit(1)">
+      <strong>02 · MOON PIER</strong>
+      ☾ A message from the moon
+      <small id="state1">VISIT THIS STOP →</small>
+    </button>
+
+    <button class="stop" onclick="visit(2)">
+      <strong>03 · STAR STATION</strong>
+      ✦ Your final destination
+      <small id="state2">VISIT THIS STOP →</small>
+    </button>
+  </div>
+
+  <div class="note" id="postcard"></div>
+</section>
+
+<section class="panel">
+  <h2>02 / A LETTER FROM SFSQ</h2>
+  <p class="letter">Dear Ayoush,
+
+I wanted to make something a little different for you.
+
+Not just a birthday message, but a tiny world you can explore and keep.
+
+I hope this new chapter brings you beautiful memories, genuine smiles, good people, and dreams that become real.
+
+When life gets difficult, remember how much beauty is still waiting for you.
+
+Keep your sparkle. Never stop being yourself.
+
+With love,
+
+SFSQ ♡</p>
+</section>
+
+<section class="panel" id="present">
+  <h2>03 / THE PRESENT CAR</h2>
+  <div class="gift">
+    <div class="gift-icon" onclick="openGift()">🎁</div>
+    <div>
+      <p>Your birthday gift is unlocked. It's time to open it!</p>
+      <button class="button" onclick="openGift()">OPEN YOUR PRESENT ✦</button>
+    </div>
+  </div>
+
+  <div class="note" id="surprise">
+    ✨ YOU MADE IT, AYOUSH! ✨
+    <br><br>
+    HAPPY BIRTHDAY! ♡
+    <br><br>
+    I hope this year is gentle with your heart,
+    generous with surprises, and full of moments
+    worth remembering.
+    <br><br>
+    This little world was made just for you.
+    <br><br>
+    — SFSQ ♡
+  </div>
 </section>
 
 <footer>
- MADE WITH <span>♡</span> BY SFSQ · FOR AYOUSH
+  BUILT FROM TINY SQUARES & A VERY BIG WISH<br>
+  <span>MADE BY SFSQ · FOR AYOUSH</span>
 </footer>
-
-<div class="modal" id="modal" onclick="closeModal(event)">
- <div class="modal-content">
-  <h2 id="modalTitle">A little secret</h2>
-  <p id="modalText"></p>
-  <button class="close" onclick="hideModal()">Close</button>
- </div>
 </div>
 
 <script>
-/* ===================================
-   PIXEL BACKGROUND
-   Converts a photograph into a
-   low-resolution pixel-style canvas.
-=================================== */
+const canvas = document.getElementById("world");
+const ctx = canvas.getContext("2d");
+ctx.imageSmoothingEnabled = false;
 
-const canvas=document.getElementById("pixelCanvas");
-const ctx=canvas.getContext("2d");
-const backgroundImage=new Image();
-backgroundImage.crossOrigin="anonymous";
-backgroundImage.src=
- "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1600&q=85";
+const colors = {
+  sky:"#182341", hill:"#31476a",
+  hill2:"#263b59", grass:"#315a58",
+  pink:"#ff9fc7", gold:"#ffdf8a",
+  mint:"#83c6a5", train:"#e9a6a9",
+  dark:"#4b456c", cream:"#fff1bd"
+};
 
-function drawPixelBackground(){
- const w=window.innerWidth;
- const h=window.innerHeight;
- canvas.width=Math.max(1,Math.floor(w/5));
- canvas.height=Math.max(1,Math.floor(h/5));
- try{
-  ctx.imageSmoothingEnabled=true;
-  ctx.drawImage(backgroundImage,0,0,canvas.width,canvas.height);
- }catch(e){}
-}
-backgroundImage.onload=drawPixelBackground;
-window.addEventListener("resize",drawPixelBackground);
-
-/* PARTICLES */
-const particleArea=document.getElementById("particles");
-for(let i=0;i<35;i++){
- const p=document.createElement("div");
- p.className="particle";
- p.style.left=Math.random()*100+"%";
- p.style.animationDuration=(9+Math.random()*16)+"s";
- p.style.animationDelay=(-Math.random()*20)+"s";
- p.style.width=(2+Math.random()*4)+"px";
- p.style.height=p.style.width;
- particleArea.appendChild(p);
+function rect(x,y,w,h,color) {
+  ctx.fillStyle=color;
+  ctx.fillRect(x,y,w,h);
 }
 
-/* COUNTDOWN */
-const birthday=new Date("2027-03-14T00:00:00");
+function drawWorld() {
+  const c=colors;
+  rect(0,0,384,240,c.sky);
 
-function updateCountdown(){
- const now=new Date();
- const distance=birthday-now;
+  // Stars
+  for(let i=0;i<65;i++) {
+    let x=(i*71+17)%384;
+    let y=(i*43+13)%125;
+    rect(x,y,2,2,i%4===0?c.cream:"#a9c9ed");
+  }
 
- if(distance<=0){
-  document.getElementById("days").textContent="00";
-  document.getElementById("hours").textContent="00";
-  document.getElementById("minutes").textContent="00";
-  document.getElementById("seconds").textContent="00";
-  document.getElementById("giftButton").classList.remove("locked");
-  document.getElementById("giftButton").textContent="Open your gift ♡";
-  return;
- }
+  // Moon
+  rect(296,42,26,26,c.cream);
+  rect(290,48,34,14,c.cream);
+  rect(309,37,16,10,c.sky);
 
- const days=Math.floor(distance/86400000);
- const hours=Math.floor(distance/3600000)%24;
- const minutes=Math.floor(distance/60000)%60;
- const seconds=Math.floor(distance/1000)%60;
+  // Clouds
+  [[22,76],[143,54],[214,83]].forEach(([x,y])=>{
+    rect(x,y,26,5,"#35496b");
+    rect(x+7,y-4,15,4,"#35496b");
+  });
 
- document.getElementById("days").textContent=String(days).padStart(2,"0");
- document.getElementById("hours").textContent=String(hours).padStart(2,"0");
- document.getElementById("minutes").textContent=String(minutes).padStart(2,"0");
- document.getElementById("seconds").textContent=String(seconds).padStart(2,"0");
+  // Mountains
+  rect(0,130,384,38,c.hill2);
+  rect(20,116,55,25,c.hill);
+  rect(42,105,28,20,c.hill);
+  rect(125,122,58,30,c.hill);
+  rect(151,108,30,18,c.hill);
+  rect(270,118,70,28,c.hill);
+  rect(294,105,24,17,c.hill);
+
+  // Little houses
+  for(let x=15;x<370;x+=43) {
+    rect(x,145,19,24,"#554d72");
+    rect(x+5,138,10,9,"#796184");
+    rect(x+5,151,4,5,c.gold);
+    rect(x+13,151,4,5,c.gold);
+  }
+
+  // Grass
+  rect(0,168,384,72,c.grass);
+  rect(0,183,384,57,"#284a4d");
+
+  for(let x=0;x<384;x+=12) {
+    rect(x,178+(x%4),4,3,c.mint);
+    rect(x+6,207+(x%5),3,2,"#659d83");
+  }
+
+  // Railway
+  rect(0,198,384,6,"#805d78");
+  rect(0,216,384,6,"#805d78");
+  for(let x=0;x<384;x+=22) {
+    rect(x,194,8,28,"#b58a9b");
+  }
+
+  // Train body
+  rect(116,146,130,37,c.dark);
+  rect(108,140,123,35,c.train);
+  rect(117,133,95,10,"#f6c0bd");
+
+  // Train windows
+  [126,155,184].forEach(x=>{
+    rect(x,146,22,16,"#6a6284");
+    rect(x+3,149,5,5,"#a5d9e9");
+  });
+
+  // Engine front
+  rect(217,151,17,24,"#a55e86");
+  rect(226,157,5,7,c.gold);
+
+  // Wheels
+  rect(115,176,18,9,"#242b47");
+  rect(204,176,18,9,"#242b47");
+  rect(127,181,9,9,"#e5d5df");
+  rect(216,181,9,9,"#e5d5df");
+
+  // Smoke
+  rect(103,128,8,7,"#a7b8d3");
+  rect(94,119,8,7,"#8099bd");
+  rect(84,111,7,6,"#a7b8d3");
+
+  // Flowers
+  for(let x=18;x<90;x+=24) {
+    rect(x,181,3,10,c.mint);
+    rect(x-4,177,4,4,c.pink);
+    rect(x+3,177,4,4,c.pink);
+    rect(x,173,3,4,c.gold);
+  }
+
+  for(let x=278;x<370;x+=23) {
+    rect(x,181,3,10,c.mint);
+    rect(x-4,177,4,4,c.gold);
+    rect(x+3,177,4,4,c.gold);
+    rect(x,173,3,4,c.pink);
+  }
 }
-updateCountdown();
-setInterval(updateCountdown,1000);
 
-/* INTERACTIONS */
-function enterGarden(){
- document.getElementById("garden").scrollIntoView({behavior:"smooth"});
+drawWorld();
+
+// Twinkling stars
+let twinkle=0;
+function animate() {
+  twinkle++;
+  if(twinkle%35===0) {
+    let x=Math.floor(Math.random()*384);
+    let y=Math.floor(Math.random()*110);
+    rect(x,y,3,3,"#ffffff");
+    setTimeout(drawWorld,220);
+  }
+  requestAnimationFrame(animate);
 }
+animate();
 
-function toggleMemory(element){
- element.classList.toggle("open");
-}
-
-const sceneDetails=[
- ["A Garden in Bloom","A little reminder that beautiful things take time to grow."],
- ["Golden Hour","May your days always have moments as beautiful as this."],
- ["Beyond the Horizon","There are so many beautiful things still waiting for you."]
+const messages = [
+  "🌷 FLOWER MEADOW POSTCARD\n\nI hope you always find little reasons to smile, even on ordinary days. May good things keep finding you.",
+  "☾ MOON PIER POSTCARD\n\nOn the nights when everything feels difficult, remember that there is still so much beauty waiting for you. You deserve happiness.",
+  "✦ STAR STATION POSTCARD\n\nNever make yourself smaller to fit anywhere. Keep dreaming, keep laughing, and keep being wonderfully you."
 ];
 
-function showScene(index){
- document.getElementById("modalTitle").textContent=sceneDetails[index][0];
- document.getElementById("modalText").textContent=sceneDetails[index][1];
- document.getElementById("modal").classList.add("show");
-}
-function hideModal(){
- document.getElementById("modal").classList.remove("show");
-}
-function closeModal(event){
- if(event.target.id==="modal")hideModal();
+let visited=new Set();
+
+function visit(i) {
+  visited.add(i);
+  document.getElementById("stars").textContent=visited.size+" / 3";
+  document.getElementById("state"+i).textContent="VISITED ✓";
+
+  const box=document.getElementById("postcard");
+  box.style.display="block";
+  box.textContent=messages[i];
+
+  if(visited.size===3) {
+    box.textContent+="\n\n★ ALL THREE POSTCARDS COLLECTED! ★";
+  }
 }
 
-/* BIRTHDAY GIFT */
-function openGift(){
- if(new Date()<birthday){
-  document.getElementById("modalTitle").textContent="Not just yet ♡";
-  document.getElementById("modalText").textContent=
-   "Your surprise is still waiting for March 14. Some things are worth the wait.";
-  document.getElementById("modal").classList.add("show");
-  return;
- }
- document.getElementById("giftResult").classList.add("show");
- document.getElementById("giftButton").style.display="none";
- document.getElementById("giftResult").scrollIntoView({behavior:"smooth",block:"center"});
+function startJourney() {
+  document.getElementById("route").scrollIntoView({behavior:"smooth"});
 }
+
+function openGift() {
+  const box=document.getElementById("surprise");
+  box.style.display="block";
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+canvas.addEventListener("click",e=>{
+  const r=canvas.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width*384;
+  const y=(e.clientY-r.top)/r.height*240;
+
+  if(y<135 && x>260) visit(1);
+  else if(x<105 && y>145) visit(0);
+  else if(x>275 && y>145) visit(2);
+  else visit(Math.floor(Math.random()*3));
+});
 </script>
 </body>
 </html>
