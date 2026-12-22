@@ -1,749 +1,101 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Ayoush ♡</title>
+<title>عيد ميلاد عيوش ♡</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Quicksand:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Tajawal:wght@400;500;700;800&display=swap');
 
-:root {
-  --night: #10172a;
-  --pink: #f5a8c8;
-  --cream: #fff4df;
-  --lavender: #c5b4ff;
+*{box-sizing:border-box}
+:root{
+ --pink:#ffb9df;
+ --light:#ffe8f5;
+ --purple:#b58ad7;
 }
-
-* {
-  box-sizing: border-box;
+body{
+ margin:0;background:#17142e;color:white;
+ font-family:'Tajawal',sans-serif;
+ overflow:hidden;image-rendering:pixelated;
 }
-
-html, body {
-  margin: 0;
-  width: 100%;
-  min-height: 100%;
+#scene{
+ min-height:100vh;height:100dvh;overflow:auto;
+ position:relative;text-align:center;
+ background:
+ radial-gradient(ellipse at 50% 100%,#67446d 0%,transparent 55%),
+ linear-gradient(#17142e,#292044 65%,#493657);
+ padding:22px 12px 55px;
 }
-
-body {
-  min-height: 100vh;
-  overflow-x: hidden;
-  background:
-    radial-gradient(ellipse at 50% 100%, #3b294b 0%, transparent 55%),
-    linear-gradient(160deg, #10172a, #1b1d37 60%, #30213d);
-  color: var(--cream);
-  font-family: 'Quicksand', sans-serif;
+.stars{
+ position:fixed;inset:0;pointer-events:none;
+ background-image:
+ radial-gradient(#fff 1px,transparent 2px),
+ radial-gradient(#ffb9df 1px,transparent 2px);
+ background-size:43px 49px,79px 83px;
+ background-position:0 0,20px 30px;
+ animation:twinkle 2s steps(2) infinite alternate;
 }
-
-button {
-  font: inherit;
+@keyframes twinkle{to{opacity:.3}}
+.moon{
+ position:absolute;right:9%;top:8%;font-size:40px;
+ filter:drop-shadow(0 0 14px #ffe5a9);
+ animation:moon 3s ease-in-out infinite;
 }
-
-#stars {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 0;
+@keyframes moon{50%{transform:translateY(-8px)}}
+.topline{
+ font-family:'Press Start 2P',monospace;
+ font-size:8px;color:#c8a6e8;letter-spacing:2px;margin:8px;
+ direction:ltr;
 }
-
-.star {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  background: #fff4df;
-  opacity: .65;
-  animation: twinkle 3s infinite ease-in-out;
+h1{
+ font-family:'Press Start 2P',monospace;
+ color:var(--pink);font-size:clamp(17px,4vw,29px);
+ line-height:1.8;text-shadow:4px 4px #744b85;
+ margin:18px 0 8px;direction:ltr;
 }
-
-@keyframes twinkle {
-  0%, 100% { opacity: .2; transform: scale(.7); }
-  50% { opacity: 1; transform: scale(1.5); }
+.subtitle{font-size:17px;color:#e8d4f3;line-height:2}
+.level{
+ display:inline-block;margin:18px auto 8px;padding:13px 15px;
+ border:3px solid #f9c5e7;background:#5b3d70;color:#ffe1f3;
+ box-shadow:5px 5px #20152e;
+ font-family:'Press Start 2P',monospace;font-size:9px;direction:ltr;
 }
-
-.scene {
-  position: relative;
-  z-index: 1;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 35px 18px;
+.level span{color:#ffcf70}
+.intro{
+ max-width:450px;margin:12px auto 15px;
+ font-size:15px;line-height:2.2;color:#ead6ef;
 }
-
-.intro {
-  width: min(100%, 650px);
-  text-align: center;
-  transition: opacity .8s, transform .8s;
+.decor{display:flex;justify-content:center;gap:24px;font-size:24px;margin:12px auto}
+.music-box{
+ width:min(90%,370px);margin:20px auto;
+ padding:15px;background:#302449;
+ border:3px solid #f9c5e7;
+ box-shadow:5px 5px #20152e;color:#ffe1f3;
 }
-
-.small-label {
-  color: #eab6d1;
-  font-size: 11px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-  margin-bottom: 24px;
+.music-box h3{font-size:16px;line-height:1.8;margin:8px}
+.music-box p{font-size:13px;color:#d9b8e8}
+.music-box iframe{
+ width:100%;height:190px;border:3px solid #f9c5e7;
+ display:block;
 }
-
-.intro h1 {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(36px, 7vw, 65px);
-  font-weight: 400;
-  line-height: 1.05;
-  margin: 0 0 13px;
+#envelope-area{cursor:pointer;position:relative;z-index:5}
+.envelope{
+ position:relative;width:230px;height:150px;
+ margin:20px auto;background:#f0a5cf;
+ border:5px solid #ffe1f2;
+ box-shadow:8px 8px #965c9c;transition:transform .3s;
+ direction:ltr;
 }
-
-.intro p {
-  color: #d6c9dd;
-  font-size: 14px;
-  letter-spacing: 1px;
-  margin-bottom: 42px;
+.envelope:before{
+ content:"";position:absolute;top:0;left:0;
+ border-left:110px solid transparent;
+ border-right:110px solid transparent;
+ border-top:82px solid #ffd0e9;
 }
-
-.envelope-area {
-  position: relative;
-  width: 290px;
-  height: 205px;
-  margin: 0 auto 34px;
-  perspective: 900px;
-  cursor: pointer;
-}
-
-.envelope {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 165px;
-  background: #d78eaf;
-  border-radius: 5px;
-  box-shadow: 0 20px 50px #080b18a8;
-}
-
-.envelope::before,
-.envelope::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  width: 0;
-  height: 0;
-  border-style: solid;
-}
-
-.envelope::before {
-  left: 0;
-  border-width: 82px 145px;
-  border-color: transparent transparent #e7a5c1 #e7a5c1;
-}
-
-.envelope::after {
-  right: 0;
-  border-width: 82px 145px;
-  border-color: transparent #c87e9f #c87e9f transparent;
-}
-
-.envelope-flap {
-  position: absolute;
-  z-index: 5;
-  top: 40px;
-  left: 0;
-  width: 0;
-  height: 0;
-  border-left: 145px solid transparent;
-  border-right: 145px solid transparent;
-  border-top: 100px solid #f0b6ce;
-  transform-origin: top;
-  transition: transform 1s ease;
-}
-
-.letter {
-  position: absolute;
-  z-index: 2;
-  width: 240px;
-  height: 145px;
-  left: 25px;
-  bottom: 15px;
-  border-radius: 4px;
-  background: #fff2df;
-  color: #77475f;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  transition: transform 1.2s ease;
-}
-
-.letter span:first-child {
-  font-family: 'DM Serif Display', serif;
-  font-size: 27px;
-}
-
-.letter span:last-child {
-  font-size: 10px;
-  letter-spacing: 3px;
-  margin-top: 8px;
-}
-
-.seal {
-  position: absolute;
-  z-index: 8;
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  left: 50%;
-  top: 112px;
-  transform: translateX(-50%);
-  background: #a94e76;
-  color: #ffe6ef;
-  display: grid;
-  place-items: center;
-  font-size: 21px;
-  box-shadow: 0 4px 10px #55243d55;
-  transition: opacity .4s;
-}
-
-.envelope-area.open .envelope-flap {
-  transform: rotateX(180deg);
-  z-index: 1;
-}
-
-.envelope-area.open .letter {
-  transform: translateY(-125px);
-}
-
-.envelope-area.open .seal {
-  opacity: 0;
-}
-
-.open-button {
-  border: 1px solid #f0b6ce;
-  background: #f0b6ce;
-  color: #382137;
-  padding: 15px 29px;
-  border-radius: 3px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  cursor: pointer;
-  box-shadow: 0 7px 25px #e69abb33;
-  transition: .3s;
-}
-
-.open-button:hover {
-  background: #ffe0eb;
-  transform: translateY(-3px);
-  box-shadow: 0 10px 35px #e69abb55;
-}
-
-.hint {
-  font-size: 11px;
-  color: #a99bb6;
-  margin-top: 19px;
-  letter-spacing: 1px;
-}
-
-.intro.hide {
-  opacity: 0;
-  transform: translateY(-25px) scale(.96);
-  pointer-events: none;
-}
-
-/* THE REVEAL */
-
-#reveal {
-  display: none;
-  width: min(100%, 900px);
-  text-align: center;
-  animation: revealIn 1.3s ease forwards;
-}
-
-#reveal.visible {
-  display: block;
-}
-
-@keyframes revealIn {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.reveal-label {
-  font-size: 11px;
-  color: #efb4d0;
-  letter-spacing: 5px;
-  margin-bottom: 15px;
-}
-
-#reveal h2 {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(43px, 8vw, 82px);
-  font-weight: 400;
-  line-height: 1.05;
-  margin: 0;
-  color: #ffe7ee;
-  text-shadow: 0 0 35px #ef9ecb45;
-}
-
-#reveal h2 em {
-  color: #f5a8c8;
-  font-style: normal;
-}
-
-.subtitle {
-  color: #d9c8df;
-  letter-spacing: 2px;
-  font-size: 12px;
-  margin-top: 18px;
-}
-
-.garden-frame {
-  position: relative;
-  width: min(100%, 760px);
-  margin: 35px auto 25px;
-  border: 1px solid #d9a7c355;
-  background: #171d32;
-  box-shadow: 0 20px 65px #080b1880;
-  overflow: hidden;
-}
-
-canvas {
-  display: block;
-  width: 100%;
-  height: auto;
-  image-rendering: pixelated;
-}
-
-.message {
-  max-width: 580px;
-  margin: 28px auto 0;
-  padding: 0 15px;
-  color: #e6d9e8;
-  font-size: 15px;
-  line-height: 2;
-}
-
-.message strong {
-  color: #f6b5d0;
-}
-
-.signature {
-  margin-top: 25px;
-  font-family: 'DM Serif Display', serif;
-  font-size: 23px;
-  color: #f3b8d0;
-}
-
-.signature small {
-  display: block;
-  font-family: 'Quicksand', sans-serif;
-  font-size: 10px;
-  letter-spacing: 4px;
-  color: #a99bb6;
-  margin-top: 9px;
-}
-
-.replay {
-  margin-top: 27px;
-  padding: 11px 19px;
-  background: transparent;
-  border: 1px solid #a98aa9;
-  color: #e8d8e8;
-  font-size: 10px;
-  letter-spacing: 2px;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.replay:hover {
-  background: #ffffff13;
-  border-color: #f5a8c8;
-}
-
-@media(max-width: 500px) {
-  .envelope-area {
-    transform: scale(.88);
-    margin-top: -5px;
-    margin-bottom: 15px;
-  }
-
-  .message {
-    font-size: 13px;
-  }
-
-  .garden-frame {
-    margin-top: 25px;
-  }
-}
-</style>
-</head>
-
-<body>
-
-<div id="stars"></div>
-
-<main class="scene">
-
-  <section class="intro" id="intro">
-    <div class="small-label">A little something for you</div>
-
-    <h1>Someone has a<br>special surprise...</h1>
-    <p>A little envelope. A little magic. A lot of love.</p>
-
-    <div class="envelope-area" id="envelope">
-      <div class="letter">
-        <span>For Ayoush ♡</span>
-        <span>OPEN ME</span>
-      </div>
-      <div class="envelope"></div>
-      <div class="envelope-flap"></div>
-      <div class="seal">♡</div>
-    </div>
-
-    <button class="open-button" id="openBtn">
-      OPEN YOUR CARD ✦
-    </button>
-
-    <div class="hint">Psst... this little surprise is just for you.</div>
-  </section>
-
-  <section id="reveal">
-
-    <div class="reveal-label">A DAY AS LOVELY AS YOU</div>
-
-    <h2>Happy Birthday,<br><em>Ayoush!</em></h2>
-
-    <div class="subtitle">A little garden made just for you ♡</div>
-
-    <div class="garden-frame">
-      <canvas id="garden" width="480" height="250"></canvas>
-    </div>
-
-    <div class="message">
-      I hope your birthday is filled with little moments that make
-      you smile, unexpected happiness, and all the beautiful things
-      you deserve.
-
-      <br><br>
-
-      Keep being your lovely self. Never stop dreaming, laughing,
-      and making the world a little brighter just by being in it.
-
-      <br><br>
-
-      And whenever life feels a little cloudy, I hope you remember
-      that there will always be flowers waiting to bloom again.
-
-      <br><br>
-
-      <strong>May this new chapter be your most beautiful one yet.</strong>
-      ♡
-    </div>
-
-    <div class="signature">
-      With love, SFSQ
-      <small>MADE WITH LOVE · JUST FOR YOU</small>
-    </div>
-
-    <button class="replay" id="replayBtn">↻ WATCH IT AGAIN</button>
-
-  </section>
-
-</main>
-
-<script>
-/* STARS */
-
-const starContainer = document.getElementById('stars');
-
-for (let i = 0; i < 85; i++) {
-  const star = document.createElement('div');
-  star.className = 'star';
-  star.style.left = Math.random() * 100 + '%';
-  star.style.top = Math.random() * 100 + '%';
-  star.style.animationDelay = Math.random() * 4 + 's';
-  star.style.animationDuration = (2 + Math.random() * 4) + 's';
-  starContainer.appendChild(star);
-}
-
-/* OPEN THE CARD */
-
-const envelope = document.getElementById('envelope');
-const openBtn = document.getElementById('openBtn');
-const intro = document.getElementById('intro');
-const reveal = document.getElementById('reveal');
-
-let opened = false;
-
-function openCard() {
-  if (opened) return;
-  opened = true;
-
-  envelope.classList.add('open');
-  openBtn.textContent = 'OPENING YOUR SURPRISE...';
-
-  setTimeout(() => {
-    intro.classList.add('hide');
-  }, 1100);
-
-  setTimeout(() => {
-    intro.style.display = 'none';
-    reveal.classList.add('visible');
-    startGarden();
-  }, 1900);
-}
-
-openBtn.addEventListener('click', openCard);
-envelope.addEventListener('click', openCard);
-
-/* PIXEL ART GARDEN */
-
-const canvas = document.getElementById('garden');
-const ctx = canvas.getContext('2d');
-
-const W = canvas.width;
-const H = canvas.height;
-
-let animationFrame;
-let butterflies = [];
-let petals = [];
-let flowers = [];
-let gardenStarted = false;
-
-const flowerColors = [
-  '#f6a6c6',
-  '#ffd18c',
-  '#c4adff',
-  '#f5e5ec',
-  '#ff8fae'
-];
-
-function pixel(x, y, color, size = 4) {
-  ctx.fillStyle = color;
-  ctx.fillRect(Math.round(x), Math.round(y), size, size);
-}
-
-function drawFlower(f) {
-  const {x, y, scale, color, bloom} = f;
-  const s = scale;
-
-  const stemHeight = 35 * bloom;
-
-  // Stem
-  ctx.fillStyle = '#648b70';
-  ctx.fillRect(x - 2*s, y - stemHeight, 4*s, stemHeight);
-
-  // Leaves
-  pixel(x - 8*s, y - stemHeight/2, '#78a67a', 6*s);
-  pixel(x + 3*s, y - stemHeight/2 - 5*s, '#78a67a', 6*s);
-
-  // Flower petals
-  const centerY = y - stemHeight - 7*s;
-
-  const petals = [
-    [-5,-10], [0,-15], [5,-10],
-    [-10,-5], [10,-5],
-    [-5,0], [5,0]
-  ];
-
-  for (const [px, py] of petals) {
-    pixel(
-      x + px*s,
-      centerY + py*s,
-      color,
-      7*s
-    );
-  }
-
-  // Center
-  pixel(x - 3*s, centerY - 4*s, '#ffdf83', 7*s);
-  pixel(x - 3*s, centerY + 2*s, '#ffdf83', 4*s);
-}
-
-function drawButterfly(b) {
-  const wing = Math.sin(b.wing) * 3;
-  const x = b.x;
-  const y = b.y;
-
-  // Left wings
-  pixel(x - 8, y - 5 - wing, b.color, 7);
-  pixel(x - 12, y - 1, b.color, 5);
-  pixel(x - 6, y + 3 + wing, b.color, 5);
-
-  // Right wings
-  pixel(x + 3, y - 5 + wing, b.color, 7);
-  pixel(x + 8, y - 1, b.color, 5);
-  pixel(x + 2, y + 3 - wing, b.color, 5);
-
-  // Body and antennae
-  pixel(x - 1, y - 3, '#47324f', 4);
-  pixel(x - 4, y - 9, '#f4d5e8', 2);
-  pixel(x + 2, y - 9, '#f4d5e8', 2);
-}
-
-function drawBackground() {
-  // Evening sky
-  ctx.fillStyle = '#202944';
-  ctx.fillRect(0, 0, W, H);
-
-  // Soft distant hills
-  ctx.fillStyle = '#303750';
-  ctx.fillRect(0, 175, W, 75);
-
-  ctx.fillStyle = '#39435a';
-  ctx.fillRect(0, 190, 100, 60);
-  ctx.fillRect(120, 181, 100, 69);
-  ctx.fillRect(310, 185, 170, 65);
-
-  // Moon
-  ctx.fillStyle = '#ffe5b5';
-  ctx.fillRect(370, 32, 22, 22);
-  ctx.fillRect(366, 38, 30, 10);
-  ctx.fillStyle = '#202944';
-  ctx.fillRect(382, 27, 14, 13);
-
-  // Stars
-  const skyStars = [
-    [40, 40], [90, 65], [155, 29], [225, 50],
-    [280, 30], [330, 75], [430, 85], [190, 90],
-    [55, 105], [250, 100]
-  ];
-
-  skyStars.forEach(([x,y]) => {
-    pixel(x, y, '#fff0c9', 3);
-  });
-
-  // Ground
-  ctx.fillStyle = '#314b46';
-  ctx.fillRect(0, 215, W, 35);
-
-  ctx.fillStyle = '#45614c';
-  ctx.fillRect(0, 226, W, 24);
-
-  // Tiny grass details
-  for (let x = 5; x < W; x += 15) {
-    pixel(x, 220 + (x % 3), '#7b9b68', 3);
-  }
-
-  // Little glowing lights
-  pixel(60, 200, '#ffe49d', 3);
-  pixel(420, 203, '#ffe49d', 3);
-  pixel(305, 212, '#ffe49d', 3);
-}
-
-function createFlowers() {
-  flowers = [
-    {x: 42, y: 222, scale: 1.3, color: '#f5a6c7', bloom: 0},
-    {x: 95, y: 232, scale: 1.0, color: '#ffd18c', bloom: 0},
-    {x: 155, y: 225, scale: 1.4, color: '#c4adff', bloom: 0},
-    {x: 220, y: 234, scale: 1.0, color: '#fff0e0', bloom: 0},
-    {x: 275, y: 225, scale: 1.3, color: '#f5a6c7', bloom: 0},
-    {x: 345, y: 232, scale: 1.1, color: '#ffd18c', bloom: 0},
-    {x: 420, y: 222, scale: 1.4, color: '#c4adff', bloom: 0}
-  ];
-}
-
-function createButterflies() {
-  butterflies = [];
-
-  const colors = ['#ffb5d3', '#d2bdff', '#fff0c9', '#ff9ebd'];
-
-  for (let i = 0; i < 9; i++) {
-    butterflies.push({
-      x: Math.random() * W,
-      y: 80 + Math.random() * 105,
-      speed: .3 + Math.random() * .7,
-      wave: Math.random() * 6,
-      wing: Math.random() * 6,
-      color: colors[i % colors.length]
-    });
-  }
-}
-
-function createPetals() {
-  petals = [];
-
-  for (let i = 0; i < 35; i++) {
-    petals.push({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      speed: .3 + Math.random() * .7,
-      drift: Math.random() * 2,
-      color: ['#f5a6c7', '#ffd6e6', '#e5c7ff'][i % 3]
-    });
-  }
-}
-
-function drawPetals() {
-  petals.forEach(p => {
-    pixel(p.x, p.y, p.color, 3);
-
-    p.y += p.speed;
-    p.x += Math.sin(p.y / 15) * .5;
-
-    if (p.y > H) {
-      p.y = -5;
-      p.x = Math.random() * W;
-    }
-  });
-}
-
-function animateGarden() {
-  if (!gardenStarted) return;
-
-  drawBackground();
-
-  // Bloom flowers gradually
-  flowers.forEach((f, i) => {
-    f.bloom = Math.min(1, f.bloom + .009 + i * .0005);
-    drawFlower(f);
-  });
-
-  // Move butterflies
-  butterflies.forEach(b => {
-    b.wing += .22;
-    b.x += b.speed;
-    b.y += Math.sin(b.wave) * .5;
-    b.wave += .035;
-
-    if (b.x > W + 15) {
-      b.x = -15;
-      b.y = 70 + Math.random() * 115;
-    }
-
-    drawButterfly(b);
-  });
-
-  drawPetals();
-
-  animationFrame = requestAnimationFrame(animateGarden);
-}
-
-function startGarden() {
-  if (gardenStarted) return;
-
-  gardenStarted = true;
-  createFlowers();
-  createButterflies();
-  createPetals();
-  animateGarden();
-}
-
-/* REPLAY */
-
-document.getElementById('replayBtn').addEventListener('click', () => {
-  cancelAnimationFrame(animationFrame);
-  gardenStarted = false;
-  opened = false;
-
-  reveal.classList.remove('visible');
-  intro.style.display = 'block';
-
-  setTimeout(() => {
-    intro.classList.remove('hide');
-    envelope.classList.remove('open');
-    openBtn.textContent = 'OPEN YOUR CARD ✦';
-  }, 50);
-});
-</script>
-
-</body>
-</html>
+.envelope:after{
+ content:"";position:absolute;bottom:0;left:0;
+ border-left:110px solid #df86ba;
+ border-right:110px solid #df86ba;
+ border-top:70px solid transparent;
+... (260 lines left)
