@@ -4,23 +4,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ayoush's Magical Birthday ♡</title>
+<title>Ayoush's Birthday Castle ♡</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Tajawal:wght@400;500;700;800&display=swap');
 
 *{box-sizing:border-box}
 
-:root{
- --pink:#ffb9df;
- --purple:#b58ad7;
- --deep:#100e29;
- --gold:#ffe5a4;
-}
-
 body{
  margin:0;
- background:#100e29;
+ background:#17132d;
  color:white;
  font-family:'Tajawal',sans-serif;
  overflow:hidden;
@@ -31,269 +24,65 @@ body{
  min-height:100vh;
  overflow:auto;
  position:relative;
- isolation:isolate;
  text-align:center;
- padding:24px 12px 55px;
- background:
-  linear-gradient(to bottom,
-   #100e29 0%,
-   #25234e 36%,
-   #493b70 65%,
-   #172b49 100%);
+ isolation:isolate;
+ padding:22px 12px 50px;
+ background:#17132d;
 }
 
-/* ===== CASTLE WORLD ===== */
-
-.sky{
+/* REAL PIXEL CASTLE BACKGROUND */
+.pixel-background{
  position:fixed;
  inset:0;
  z-index:-3;
  overflow:hidden;
- pointer-events:none;
+ background:
+  linear-gradient(to bottom,#15152f 0%,#292b57 48%,#555078 75%,#202b42 100%);
 }
 
-.moon{
+.pixel-background svg{
+ width:100%;
+ height:100%;
  position:absolute;
- width:95px;
- height:95px;
- border-radius:50%;
- top:8%;
- right:14%;
- background:#fff0c6;
- box-shadow:
-  0 0 20px #ffe5a4,
-  0 0 60px #f4c9ff,
-  0 0 120px #c9a7ff;
- animation:moonGlow 4s ease-in-out infinite alternate;
+ inset:0;
+ image-rendering:pixelated;
 }
 
-@keyframes moonGlow{
- to{box-shadow:0 0 35px #ffe5a4,0 0 90px #f4c9ff,0 0 150px #c9a7ff}
-}
-
-.moon:after{
+/* Dark overlay for readable text */
+.pixel-background:after{
  content:"";
  position:absolute;
- width:18px;height:18px;
- border-radius:50%;
- background:#ead9ac;
- top:22px;left:24px;
- box-shadow:25px 24px 0 -5px #ead9ac;
- opacity:.55;
+ inset:0;
+ background:linear-gradient(
+  to bottom,
+  rgba(15,12,34,.12),
+  rgba(15,12,34,.30) 55%,
+  rgba(15,12,34,.65)
+ );
 }
 
 .stars{
- position:absolute;
- inset:0;
- background-image:
-  radial-gradient(#fff 1px,transparent 2px),
-  radial-gradient(#f9c8ff 1px,transparent 2px),
-  radial-gradient(#ffe5a4 1px,transparent 2px);
- background-size:47px 53px,79px 83px,113px 107px;
- background-position:0 0,25px 35px,50px 12px;
- animation:starTwinkle 3s steps(2) infinite alternate;
-}
-
-@keyframes starTwinkle{to{opacity:.35}}
-
-.shooting-star{
- position:absolute;
- width:85px;height:2px;
- top:17%;left:-100px;
- background:linear-gradient(90deg,transparent,#fff,#ffe5a4);
- transform:rotate(-25deg);
- animation:shoot 9s linear infinite;
-}
-@keyframes shoot{
- 0%,65%{left:-100px;top:17%;opacity:0}
- 68%{opacity:1}
- 78%{left:110%;top:55%;opacity:0}
- 100%{left:110%;opacity:0}
-}
-
-/* distant mountains */
-.mountains{
- position:absolute;
- bottom:17%;
- width:100%;
- height:38%;
- background:#29274e;
- clip-path:polygon(0 65%,15% 22%,27% 58%,42% 8%,59% 65%,75% 19%,90% 57%,100% 30%,100% 100%,0 100%);
- opacity:.8;
-}
-
-.mountains.back{
- bottom:19%;
- background:#3e3865;
- transform:scaleX(-1);
- opacity:.7;
-}
-
-/* castle silhouette */
-.castle{
- position:absolute;
- bottom:16%;
- left:50%;
- transform:translateX(-50%);
- width:300px;
- height:260px;
- filter:drop-shadow(0 0 15px #e9aaff);
-}
-
-.castle-wall{
- position:absolute;
- bottom:0;left:55px;
- width:190px;height:150px;
- background:#655184;
- border:5px solid #b89acb;
- box-shadow:inset 0 0 0 5px #493c6c;
-}
-
-.castle-wall:before{
- content:"";
- position:absolute;
- top:-40px;left:70px;
- width:50px;height:40px;
- background:#655184;
- border:4px solid #b89acb;
- border-bottom:0;
-}
-
-.castle-tower{
- position:absolute;
- bottom:0;
- width:65px;height:205px;
- background:#796094;
- border:5px solid #d0a9d8;
-}
-
-.castle-tower.left{left:22px}
-.castle-tower.right{right:22px;height:185px}
-
-.castle-tower:before{
- content:"";
- position:absolute;
- left:-5px;top:-44px;
- width:65px;height:45px;
- background:#e6a8d5;
- clip-path:polygon(50% 0,100% 100%,0 100%);
-}
-
-.castle-tower:after{
- content:"";
- position:absolute;
- width:13px;height:35px;
- background:#ffe5a4;
- left:21px;top:45px;
- box-shadow:0 0 12px #ffe5a4;
-}
-
-.castle-main-roof{
- position:absolute;
- left:105px;top:8px;
- width:90px;height:85px;
- background:#d48ac7;
- clip-path:polygon(50% 0,100% 100%,0 100%);
- filter:drop-shadow(0 0 8px #ffb9df);
-}
-
-.castle-flag{
- position:absolute;
- top:0;left:147px;
- width:3px;height:65px;
- background:#ffe5a4;
-}
-.castle-flag:after{
- content:"";
- position:absolute;top:0;left:3px;
- width:30px;height:19px;
- background:#ff9dce;
- clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%);
-}
-
-.castle-door{
- position:absolute;
- bottom:0;left:128px;
- width:44px;height:62px;
- border-radius:25px 25px 0 0;
- background:#30213f;
- border:4px solid #d7a5d4;
-}
-
-.castle-window{
- position:absolute;
- width:17px;height:27px;
- background:#ffe6a7;
- border-radius:12px 12px 0 0;
- box-shadow:0 0 18px #ffe6a7;
-}
-.w1{left:78px;top:85px}
-.w2{right:78px;top:85px}
-.w3{left:144px;top:115px}
-
-/* glowing lake */
-.lake{
- position:absolute;
- bottom:0;left:0;
- width:100%;height:18%;
- background:linear-gradient(#273b64,#101b3c);
- border-top:3px solid #9e8cc9;
-}
-.lake:before{
- content:"";
- position:absolute;
- top:12px;left:20%;
- width:60%;height:3px;
- background:#f3c7ef;
- box-shadow:
-  0 22px 0 #9f8ac8,
-  0 44px 0 #6d79a9,
-  70px 60px 0 #d7a5d4,
-  -90px 74px 0 #d7a5d4;
- opacity:.6;
-}
-
-/* floating island */
-.island{
- position:absolute;
- bottom:13%;
- left:50%;
- transform:translateX(-50%);
- width:390px;height:35px;
- background:#302c53;
- border-radius:50%;
- box-shadow:0 12px 22px #11102a;
-}
-
-/* fireflies */
-.firefly{
  position:fixed;
- width:5px;height:5px;
- background:#ffe5a4;
- border-radius:50%;
- box-shadow:0 0 10px 4px #ffe5a4;
- z-index:-1;
- animation:firefly 4s ease-in-out infinite alternate;
+ inset:0;
+ z-index:-2;
+ pointer-events:none;
+ background-image:
+  radial-gradient(#fff 1px,transparent 1.5px),
+  radial-gradient(#ffd9f2 1px,transparent 1.5px);
+ background-size:53px 57px,87px 91px;
+ background-position:0 0,30px 20px;
+ animation:twinkle 3s steps(2) infinite alternate;
 }
-@keyframes firefly{
- to{transform:translate(30px,-50px);opacity:.25}
-}
-
-/* ===== PAGE CONTENT ===== */
-
-.content{
- position:relative;
- z-index:2;
-}
+@keyframes twinkle{to{opacity:.3}}
 
 .topline{
  font-family:'Press Start 2P',monospace;
  font-size:8px;
- color:#e9c5ff;
+ color:#f5c9ef;
  letter-spacing:2px;
  margin:8px;
  direction:ltr;
- text-shadow:0 0 10px #d8a5ff;
+ text-shadow:2px 2px #39244d;
 }
 
 h1{
@@ -301,15 +90,16 @@ h1{
  color:#ffd1ec;
  font-size:clamp(17px,4vw,29px);
  line-height:1.8;
- text-shadow:4px 4px #744b85,0 0 18px #ffb9df;
+ text-shadow:4px 4px #744b85,0 0 14px #ffb9df;
  margin:18px 0 8px;
  direction:ltr;
 }
 
 .subtitle{
  font-size:17px;
- color:#f2dfff;
+ color:#fff0fa;
  line-height:2;
+ text-shadow:2px 2px #34264f;
 }
 
 .level{
@@ -317,14 +107,13 @@ h1{
  margin:18px auto 8px;
  padding:13px 15px;
  border:3px solid #f9c5e7;
- background:#302449dd;
+ background:#302449ed;
  color:#ffe1f3;
  box-shadow:5px 5px #100e29;
  font-family:'Press Start 2P',monospace;
  font-size:9px;
  direction:ltr;
 }
-
 .level span{color:#ffcf70}
 
 .intro{
@@ -332,8 +121,8 @@ h1{
  margin:12px auto 15px;
  font-size:15px;
  line-height:2.2;
- color:#f3e5ff;
- text-shadow:0 2px 5px #17112d;
+ color:#fff0fa;
+ text-shadow:2px 2px #20182e;
 }
 
 .decor{
@@ -344,7 +133,7 @@ h1{
  margin:12px auto;
 }
 
-/* envelope */
+/* ENVELOPE */
 #envelope-area{
  cursor:pointer;
  position:relative;
@@ -353,7 +142,8 @@ h1{
 
 .envelope{
  position:relative;
- width:230px;height:150px;
+ width:230px;
+ height:150px;
  margin:20px auto;
  background:#f0a5cf;
  border:5px solid #ffe1f2;
@@ -364,7 +154,9 @@ h1{
 
 .envelope:before{
  content:"";
- position:absolute;top:0;left:0;
+ position:absolute;
+ top:0;
+ left:0;
  border-left:110px solid transparent;
  border-right:110px solid transparent;
  border-top:82px solid #ffd0e9;
@@ -372,17 +164,22 @@ h1{
 
 .envelope:after{
  content:"";
- position:absolute;bottom:0;left:0;
+ position:absolute;
+ bottom:0;
+ left:0;
  border-left:110px solid #df86ba;
  border-right:110px solid #df86ba;
  border-top:70px solid transparent;
 }
 
 .seal{
- position:absolute;z-index:3;
- left:50%;top:49%;
+ position:absolute;
+ z-index:3;
+ left:50%;
+ top:49%;
  transform:translate(-50%,-50%);
- color:white;font-size:31px;
+ color:white;
+ font-size:31px;
  text-shadow:3px 3px #9e508f;
 }
 
@@ -408,7 +205,7 @@ h1{
 
 .info div{
  border:2px solid #c4a0df;
- background:#302449e8;
+ background:#302449ed;
  padding:12px 15px;
  color:#f8c8e7;
  font-size:13px;
@@ -442,7 +239,6 @@ h1{
  direction:ltr;
 }
 
-/* floating particles */
 .particle,.butterfly{
  position:fixed;
  z-index:8;
@@ -462,8 +258,7 @@ h1{
 }
 @keyframes fly{to{transform:translate(100px,-50px) scaleX(-1)}}
 
-/* ===== BIRTHDAY LETTER ===== */
-
+/* BIRTHDAY LETTER */
 #card{
  display:none;
  position:relative;
@@ -491,7 +286,6 @@ h1{
  line-height:2;
  color:#a34e91;
 }
-
 #card h3{font-size:18px}
 #card p{font-size:16px;line-height:2.5}
 .line{color:#c77eae;letter-spacing:3px;direction:ltr}
@@ -510,7 +304,6 @@ h1{
 
 .music-box h3{color:#ffe1f3}
 .music-box p{font-size:13px;color:#d9b8e8}
-
 .music-box iframe{
  width:100%;
  height:190px;
@@ -534,8 +327,6 @@ h1{
  .intro{font-size:13px}
  #card p{font-size:14px}
  .envelope{max-width:90vw}
- .castle{transform:translateX(-50%) scale(.8);transform-origin:bottom center}
- .moon{width:70px;height:70px}
  #card .music-box iframe{height:170px}
 }
 </style>
@@ -545,160 +336,299 @@ h1{
 
 <div id="scene">
 
- <!-- THE NEW CASTLE BACKGROUND -->
- <div class="sky">
-  <div class="stars"></div>
-  <div class="moon"></div>
-  <div class="shooting-star"></div>
+<!-- PIXEL ART CASTLE WORLD -->
+<div class="pixel-background">
+<svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice"
+ xmlns="http://www.w3.org/2000/svg">
 
-  <div class="mountains back"></div>
-  <div class="mountains"></div>
+ <defs>
+  <pattern id="pixelStars" width="100" height="90" patternUnits="userSpaceOnUse">
+   <rect x="12" y="14" width="3" height="3" fill="#fff4d4"/>
+   <rect x="65" y="48" width="2" height="2" fill="#f8c8f0"/>
+   <rect x="82" y="8" width="3" height="3" fill="#fff"/>
+  </pattern>
+ </defs>
 
-  <div class="castle">
-   <div class="castle-wall"></div>
-   <div class="castle-tower left"></div>
-   <div class="castle-tower right"></div>
-   <div class="castle-main-roof"></div>
-   <div class="castle-flag"></div>
-   <div class="castle-door"></div>
-   <div class="castle-window w1"></div>
-   <div class="castle-window w2"></div>
-   <div class="castle-window w3"></div>
-  </div>
+ <!-- SKY -->
+ <rect width="1000" height="700" fill="#202044"/>
+ <rect width="1000" height="480" fill="url(#pixelStars)"/>
 
-  <div class="island"></div>
-  <div class="lake"></div>
+ <!-- MOON -->
+ <rect x="760" y="90" width="100" height="100" fill="#f8e5b4"/>
+ <rect x="780" y="70" width="60" height="20" fill="#f8e5b4"/>
+ <rect x="780" y="190" width="60" height="20" fill="#f8e5b4"/>
+ <rect x="740" y="110" width="20" height="60" fill="#f8e5b4"/>
+ <rect x="860" y="110" width="20" height="60" fill="#f8e5b4"/>
+ <rect x="790" y="110" width="18" height="18" fill="#d6c49f"/>
+ <rect x="825" y="155" width="15" height="15" fill="#d6c49f"/>
+
+ <!-- DISTANT MOUNTAINS -->
+ <path d="M0 400 L140 250 L270 400 L400 260 L550 410 L720 250 L900 410 L1000 330 V700 H0Z"
+ fill="#3a3967"/>
+
+ <path d="M0 460 L180 330 L310 470 L490 310 L680 470 L850 320 L1000 450 V700 H0Z"
+ fill="#51436e"/>
+
+ <!-- CASTLE HILL -->
+ <path d="M100 500 L180 440 L290 420 L400 380 L610 380 L730 420 L850 470 L940 540 V700 H100Z"
+ fill="#343252"/>
+
+ <!-- CASTLE SHADOW -->
+ <rect x="270" y="320" width="460" height="190" fill="#191b39"/>
+
+ <!-- MAIN CASTLE WALL -->
+ <rect x="310" y="320" width="380" height="210" fill="#a18ab5"/>
+ <rect x="330" y="340" width="340" height="190" fill="#77658f"/>
+
+ <!-- WALL BRICK PIXELS -->
+ <g fill="#bda0c8">
+  <rect x="340" y="370" width="35" height="10"/>
+  <rect x="410" y="410" width="45" height="9"/>
+  <rect x="510" y="365" width="38" height="10"/>
+  <rect x="600" y="420" width="40" height="10"/>
+  <rect x="365" y="470" width="35" height="9"/>
+  <rect x="540" y="475" width="45" height="9"/>
+ </g>
+
+ <!-- LEFT TOWER -->
+ <rect x="260" y="230" width="105" height="300" fill="#b59ac9"/>
+ <rect x="275" y="250" width="75" height="280" fill="#8b75a8"/>
+ <path d="M245 235 L312 130 L380 235Z" fill="#d28dc8"/>
+ <rect x="245" y="225" width="135" height="15" fill="#f0b1db"/>
+
+ <!-- RIGHT TOWER -->
+ <rect x="635" y="245" width="105" height="285" fill="#b59ac9"/>
+ <rect x="650" y="265" width="75" height="265" fill="#8b75a8"/>
+ <path d="M620 250 L687 145 L755 250Z" fill="#d28dc8"/>
+ <rect x="620" y="240" width="135" height="15" fill="#f0b1db"/>
+
+ <!-- CENTER TOWER -->
+ <rect x="425" y="210" width="150" height="320" fill="#c3a8d1"/>
+ <rect x="445" y="230" width="110" height="300" fill="#947ba9"/>
+ <path d="M405 215 L500 65 L595 215Z" fill="#e09acb"/>
+ <rect x="405" y="205" width="190" height="15" fill="#ffd0e8"/>
+
+ <!-- ROOF PIXEL DETAILS -->
+ <g fill="#a65eaa">
+  <rect x="430" y="185" width="140" height="12"/>
+  <rect x="275" y="220" width="75" height="10"/>
+  <rect x="650" y="235" width="75" height="10"/>
+ </g>
+
+ <!-- FLAGS -->
+ <rect x="498" y="35" width="5" height="40" fill="#ffe6a8"/>
+ <path d="M503 38 H550 L535 55 H503Z" fill="#ff9dcc"/>
+ <rect x="310" y="115" width="4" height="35" fill="#ffe6a8"/>
+ <path d="M314 118 H350 L338 135 H314Z" fill="#ff9dcc"/>
+ <rect x="685" y="130" width="4" height="35" fill="#ffe6a8"/>
+ <path d="M689 133 H725 L713 150 H689Z" fill="#ff9dcc"/>
+
+ <!-- WINDOWS -->
+ <g fill="#ffe9a8">
+  <rect x="292" y="285" width="20" height="38"/>
+  <rect x="660" y="300" width="20" height="38"/>
+  <rect x="475" y="280" width="22" height="38"/>
+  <rect x="520" y="280" width="22" height="38"/>
+  <rect x="390" y="385" width="22" height="38"/>
+  <rect x="590" y="385" width="22" height="38"/>
+ </g>
+ <g fill="#fff4cf">
+  <rect x="299" y="290" width="6" height="27"/>
+  <rect x="667" y="305" width="6" height="27"/>
+  <rect x="483" y="285" width="6" height="28"/>
+  <rect x="528" y="285" width="6" height="28"/>
+ </g>
+
+ <!-- MAIN GATE -->
+ <rect x="455" y="425" width="90" height="105" fill="#392b50"/>
+ <path d="M455 470 V460 A45 45 0 0 1 545 460 V470Z" fill="#392b50"/>
+ <rect x="470" y="465" width="60" height="65" fill="#513b60"/>
+ <rect x="490" y="485" width="8" height="8" fill="#ffe5a4"/>
+
+ <!-- BRIDGE -->
+ <rect x="420" y="525" width="160" height="18" fill="#bd9cba"/>
+ <rect x="450" y="543" width="100" height="12" fill="#a17ba7"/>
+
+ <!-- FOREGROUND TREES -->
+ <g fill="#294b49">
+  <rect x="80" y="420" width="25" height="130"/>
+  <rect x="45" y="390" width="95" height="55"/>
+  <rect x="840" y="430" width="25" height="120"/>
+  <rect x="805" y="390" width="95" height="55"/>
+  <rect x="170" y="480" width="20" height="90"/>
+  <rect x="145" y="450" width="75" height="45"/>
+  <rect x="760" y="475" width="20" height="90"/>
+  <rect x="735" y="445" width="75" height="45"/>
+ </g>
+
+ <g fill="#42705b">
+  <rect x="55" y="385" width="75" height="40"/>
+  <rect x="815" y="385" width="75" height="40"/>
+  <rect x="150" y="445" width="65" height="35"/>
+  <rect x="740" y="440" width="65" height="35"/>
+ </g>
+
+ <!-- FLOWER PIXELS -->
+ <g fill="#ffb8df">
+  <rect x="115" y="550" width="8" height="8"/>
+  <rect x="130" y="560" width="8" height="8"/>
+  <rect x="850" y="550" width="8" height="8"/>
+  <rect x="870" y="565" width="8" height="8"/>
+  <rect x="210" y="570" width="8" height="8"/>
+  <rect x="760" y="570" width="8" height="8"/>
+ </g>
+
+ <!-- LAKE -->
+ <rect x="0" y="590" width="1000" height="110" fill="#202e52"/>
+ <g fill="#7b85b4">
+  <rect x="70" y="615" width="120" height="5"/>
+  <rect x="280" y="640" width="95" height="5"/>
+  <rect x="590" y="610" width="130" height="5"/>
+  <rect x="790" y="650" width="120" height="5"/>
+ </g>
+ <g fill="#d8a6d9">
+  <rect x="220" y="625" width="55" height="4"/>
+  <rect x="490" y="655" width="75" height="4"/>
+  <rect x="730" y="625" width="45" height="4"/>
+ </g>
+
+ <!-- WATER REFLECTION -->
+ <rect x="460" y="580" width="80" height="5" fill="#e9c3ef"/>
+ <rect x="445" y="595" width="110" height="5" fill="#a78bc5"/>
+ <rect x="475" y="610" width="50" height="5" fill="#e9c3ef"/>
+
+</svg>
+</div>
+
+<div class="stars"></div>
+
+<div id="main">
+
+ <div class="topline">✦ A MAGICAL WORLD FOR YOU ✦</div>
+ <div style="font-size:25px;margin-top:15px">✧ 🦋 ✧</div>
+
+ <h1>AYOUSH'S<br>BIRTHDAY</h1>
+
+ <div class="subtitle" dir="rtl">
+  يا هلا بعيد ميلادك يا عيوش ♡
  </div>
 
- <div id="main" class="content">
-
-  <div class="topline">✦ WELCOME TO A MAGICAL WORLD ✦</div>
-
-  <div style="font-size:25px;margin-top:15px">✧ 🦋 ✧</div>
-
-  <h1>AYOUSH'S<br>BIRTHDAY</h1>
-
-  <div class="subtitle" dir="rtl">
-   يا هلا بعيد ميلادك يا عيوش ♡
-  </div>
-
-  <div class="level">
-   ★ LEVEL <span>17</span> UNLOCKED ★
-  </div>
-
-  <div class="intro" dir="rtl">
-   اليوم مو يوم عادي، اليوم يوم ميلاد أحلى عيوش!<br>
-   سويت لك هالعالم الصغير عشان يكون لك ذكرى حلوة.<br>
-   وفيه رسالة تنتظرك داخل القصر... 💗
-  </div>
-
-  <div class="decor">
-   <span>✿</span><span>♡</span><span>✧</span><span>♡</span><span>✿</span>
-  </div>
-
-  <div id="envelope-area" onclick="openCard()">
-   <div style="font-size:15px;color:#ffcee9">
-    فيه رسالة سرية لك...
-   </div>
-
-   <div class="envelope">
-    <div class="seal">♥</div>
-   </div>
-
-   <div class="clickhint">
-    [ اضغطي عشان تفتحين الرسالة ]
-   </div>
-  </div>
-
-  <div class="info">
-   <div>🎂<br>17 سنة</div>
-   <div>💗<br>100% حب</div>
-   <div>🦋<br>مميزة</div>
-  </div>
-
-  <div class="garden">
-   <span>🌷</span><span>🌸</span><span>🌼</span>
-   <span>🌺</span><span>🌷</span><span>🌸</span>
-  </div>
-
-  <div class="footer">
-   MADE WITH LOVE ♡<br>
-   A LITTLE BIRTHDAY SURPRISE
-  </div>
-
+ <div class="level">
+  ★ LEVEL <span>17</span> UNLOCKED ★
  </div>
 
- <!-- SECRET BIRTHDAY LETTER -->
- <article id="card" dir="rtl">
+ <div class="intro" dir="rtl">
+  اليوم مو يوم عادي، اليوم يوم ميلاد أحلى عيوش!<br>
+  سويت لك هالعالم الصغير عشان يكون لك ذكرى حلوة.<br>
+  وفيه رسالة تنتظرك داخل القصر... 💗
+ </div>
 
-  <div style="font-size:30px">✿ ♡ ✿</div>
-  <div class="line">━━━━━━━━━━</div>
+ <div class="decor">
+  <span>✿</span><span>♡</span><span>✧</span><span>♡</span><span>✿</span>
+ </div>
 
-  <h2>كل عام وأنتِ بخير<br>يا عيوش! 💗</h2>
-  <h3>♡ صرتِ 17 ♡</h3>
-
-  <div class="line">━━━━━━━━━━</div>
-
-  <p>
-   يا عيوش، كل عام وأنتِ بخير،
-   وعقبال سنين كثيرة كلها فرح وضحكة.
-  </p>
-
-  <p>
-   أتمنى لك سنة حلوة مثل قلبك،
-   تتحقق فيها أمنياتك وتعيشين
-   أحلى اللحظات مع الناس اللي تحبينهم.
-  </p>
-
-  <p>
-   لا تفقدين ضحكتك أبد،
-   وخليك دايم كذا مميزة وعلى طبيعتك.
-   تستاهلين كل الأشياء الحلوة بالدنيا.
-  </p>
-
-  <p>
-   انبسطي بيومك، ترى اليوم يومك،
-   وعقبال الـ 100 سنة يا رب! 🥹
-  </p>
-
-  <div class="music-box">
-   <div style="font-size:25px">♫ ♡ ♪</div>
-   <h3>أغنية لك يا عيوش 🎶</h3>
-   <p>مهما صار — عبادي الجوهر</p>
-
-   <iframe
-    src="https://www.youtube.com/embed/-x7_KL_lsv4"
-    title="مهما صار - عبادي الجوهر"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen>
-   </iframe>
-
-   <p>هذي الأغنية لك، استمتعي فيها 💗</p>
+ <div id="envelope-area" onclick="openCard()">
+  <div style="font-size:15px;color:#ffcee9">
+   فيه رسالة سرية لك...
   </div>
 
-  <div style="font-size:30px">🌷 ♡ 🦋 ♡ 🌷</div>
-  <div class="line">━━━━━━━━━━</div>
+  <div class="envelope">
+   <div class="seal">♥</div>
+  </div>
 
-  <p class="signature">
-   بكل حب،<br><br>
-   من SFSQ ♡
-  </p>
+  <div class="clickhint">
+   [ اضغطي عشان تفتحين الرسالة ]
+  </div>
+ </div>
 
-  <div style="font-size:25px">✧ ♥ ✧</div>
+ <div class="info">
+  <div>🎂<br>17 سنة</div>
+  <div>💗<br>100% حب</div>
+  <div>🦋<br>مميزة</div>
+ </div>
 
-  <button id="back" onclick="closeCard()">
-   ارجعي للعالم السحري
-  </button>
+ <div class="garden">
+  <span>🌷</span><span>🌸</span><span>🌼</span>
+  <span>🌺</span><span>🌷</span><span>🌸</span>
+ </div>
 
- </article>
+ <div class="footer">
+  MADE WITH LOVE ♡<br>
+  A LITTLE BIRTHDAY SURPRISE
+ </div>
+
+</div>
+
+<!-- SECRET LETTER -->
+<article id="card" dir="rtl">
+
+ <div style="font-size:30px">✿ ♡ ✿</div>
+ <div class="line">━━━━━━━━━━</div>
+
+ <h2>كل عام وأنتِ بخير<br>يا عيوش! 💗</h2>
+ <h3>♡ صرتِ 17 ♡</h3>
+
+ <div class="line">━━━━━━━━━━</div>
+
+ <p>
+  يا عيوش، كل عام وأنتِ بخير،
+  وعقبال سنين كثيرة كلها فرح وضحكة.
+ </p>
+
+ <p>
+  أتمنى لك سنة حلوة مثل قلبك،
+  تتحقق فيها أمنياتك وتعيشين
+  أحلى اللحظات مع الناس اللي تحبينهم.
+ </p>
+
+ <p>
+  لا تفقدين ضحكتك أبد،
+  وخليك دايم كذا مميزة وعلى طبيعتك.
+  تستاهلين كل الأشياء الحلوة بالدنيا.
+ </p>
+
+ <p>
+  انبسطي بيومك، ترى اليوم يومك،
+  وعقبال الـ 100 سنة يا رب! 🥹
+ </p>
+
+ <div class="music-box">
+  <div style="font-size:25px">♫ ♡ ♪</div>
+  <h3>أغنية لك يا عيوش 🎶</h3>
+  <p>مهما صار — عبادي الجوهر</p>
+
+  <iframe
+   src="https://www.youtube.com/embed/-x7_KL_lsv4"
+   title="مهما صار - عبادي الجوهر"
+   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+   referrerpolicy="strict-origin-when-cross-origin"
+   allowfullscreen>
+  </iframe>
+
+  <p>هذي الأغنية لك، استمتعي فيها 💗</p>
+ </div>
+
+ <div style="font-size:30px">🌷 ♡ 🦋 ♡ 🌷</div>
+ <div class="line">━━━━━━━━━━</div>
+
+ <p class="signature">
+  بكل حب،<br><br>
+  من SFSQ ♡
+ </p>
+
+ <div style="font-size:25px">✧ ♥ ✧</div>
+
+ <button id="back" onclick="closeCard()">
+  ارجعي للقصر السحري
+ </button>
+
+</article>
 
 </div>
 
 <script>
 let opened=false;
 
-/* floating stars, petals and hearts */
 function particle(symbol){
  const p=document.createElement("div");
  p.className="particle";
@@ -712,7 +642,6 @@ function particle(symbol){
  setTimeout(()=>p.remove(),11000);
 }
 
-/* butterflies */
 function butterfly(){
  const b=document.createElement("div");
  b.className="butterfly";
@@ -724,17 +653,7 @@ function butterfly(){
  setTimeout(()=>b.remove(),12000);
 }
 
-/* glowing fireflies */
-for(let i=0;i<18;i++){
- const f=document.createElement("div");
- f.className="firefly";
- f.style.left=Math.random()*100+"vw";
- f.style.top=Math.random()*100+"vh";
- f.style.animationDelay=Math.random()*4+"s";
- document.body.appendChild(f);
-}
-
-for(let i=0;i<7;i++){
+for(let i=0;i<8;i++){
  setTimeout(butterfly,i*500);
 }
 
@@ -756,7 +675,6 @@ function openCard(){
 
   const card=document.getElementById("card");
   card.style.display="block";
-
   document.getElementById("scene").scrollTop=0;
 
   for(let i=0;i<35;i++){
@@ -768,7 +686,6 @@ function openCard(){
   for(let i=0;i<10;i++){
    setTimeout(butterfly,i*250);
   }
-
  },650);
 }
 
