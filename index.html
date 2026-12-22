@@ -3,386 +3,747 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Little Star Express — Ayoush</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ayoush ♡</title>
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Quicksand:wght@400;500;600;700&display=swap');
 
 :root {
-  --night:#10152b;
-  --panel:#1c2745;
-  --pink:#ff9fc7;
-  --blue:#9cecff;
-  --gold:#ffdf8a;
-  --white:#fff2dc;
+  --night: #10172a;
+  --pink: #f5a8c8;
+  --cream: #fff4df;
+  --lavender: #c5b4ff;
 }
-* {box-sizing:border-box}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
 body {
-  margin:0;
-  background:var(--night);
-  color:var(--white);
-  font-family:'VT323',monospace;
-  font-size:23px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse at 50% 100%, #3b294b 0%, transparent 55%),
+    linear-gradient(160deg, #10172a, #1b1d37 60%, #30213d);
+  color: var(--cream);
+  font-family: 'Quicksand', sans-serif;
 }
-button {font:inherit;cursor:pointer}
-.shell {max-width:1000px;margin:auto;padding:20px}
-header {
-  display:flex;justify-content:space-between;
-  border-bottom:2px solid #425274;
-  padding:15px 0;gap:12px;
+
+button {
+  font: inherit;
 }
-.logo {font:9px 'Press Start 2P';color:var(--blue);line-height:2}
-.status {color:#b7f3c4;font-size:18px}
-.hero {padding:45px 0 25px}
-.eyebrow {font:9px 'Press Start 2P';color:var(--pink);line-height:2}
-h1 {
-  font:clamp(25px,5vw,43px)/1.5 'Press Start 2P';
-  text-shadow:4px 4px #874d82;
-  margin:18px 0;
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
 }
-h1 span {color:var(--pink)}
-.intro {font-size:27px;line-height:1.35;color:#d3dcef}
-.button {
-  background:var(--pink);color:#29142b;
-  border:0;border-bottom:5px solid #a44f86;
-  padding:14px 18px;
-  font:10px 'Press Start 2P';
-  line-height:1.8;
-  box-shadow:4px 4px #080d1b;
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #fff4df;
+  opacity: .65;
+  animation: twinkle 3s infinite ease-in-out;
 }
-.button:hover {filter:brightness(1.12);transform:translateY(-2px)}
-.frame {
-  border:4px solid #7183a6;
-  background:#17203b;
-  box-shadow:8px 8px #080d1b;
+
+@keyframes twinkle {
+  0%, 100% { opacity: .2; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1.5); }
 }
-canvas {width:100%;display:block;image-rendering:pixelated;cursor:pointer}
-.hud {
-  display:flex;justify-content:space-between;
-  padding:10px;background:#202c4c;
-  font-size:18px;gap:8px;
+
+.scene {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 18px;
 }
-.hud b {color:var(--gold);font-weight:normal}
-.panel {
-  margin:30px 0;padding:22px;
-  border:2px solid #52658b;
-  background:linear-gradient(145deg,#1d2949,#151d36);
-  box-shadow:5px 5px #080d1b;
+
+.intro {
+  width: min(100%, 650px);
+  text-align: center;
+  transition: opacity .8s, transform .8s;
 }
-h2 {font:10px/2 'Press Start 2P';color:var(--blue)}
-.panel p {font-size:26px;line-height:1.4;color:#d9e1f5}
-.stops {display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stop {
-  background:#253252;color:var(--white);
-  border:2px solid #60759d;
-  padding:14px;text-align:left;
-  min-height:120px;
+
+.small-label {
+  color: #eab6d1;
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
 }
-.stop:hover {border-color:var(--pink);background:#30395d}
-.stop strong {display:block;color:var(--gold);font-size:19px;font-weight:normal}
-.stop small {display:block;margin-top:12px;font-size:17px;color:#aebbd7}
-.note {
-  display:none;
-  margin-top:16px;padding:18px;
-  background:#302447;border:2px dashed var(--pink);
-  font-size:25px;line-height:1.4;
+
+.intro h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(36px, 7vw, 65px);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0 0 13px;
 }
-.letter {white-space:pre-line;color:#fff0e5!important}
-.gift {display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.gift-icon {font-size:65px;cursor:pointer}
-footer {text-align:center;color:#a0aac6;padding:35px 0;font-size:18px}
-footer span {color:var(--pink)}
-@media(max-width:650px) {
-  .shell {padding:14px}
-  .stops {grid-template-columns:1fr}
-  .panel {padding:16px}
-  .logo {font-size:7px}
-  .hero {padding-top:30px}
+
+.intro p {
+  color: #d6c9dd;
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin-bottom: 42px;
+}
+
+.envelope-area {
+  position: relative;
+  width: 290px;
+  height: 205px;
+  margin: 0 auto 34px;
+  perspective: 900px;
+  cursor: pointer;
+}
+
+.envelope {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 165px;
+  background: #d78eaf;
+  border-radius: 5px;
+  box-shadow: 0 20px 50px #080b18a8;
+}
+
+.envelope::before,
+.envelope::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.envelope::before {
+  left: 0;
+  border-width: 82px 145px;
+  border-color: transparent transparent #e7a5c1 #e7a5c1;
+}
+
+.envelope::after {
+  right: 0;
+  border-width: 82px 145px;
+  border-color: transparent #c87e9f #c87e9f transparent;
+}
+
+.envelope-flap {
+  position: absolute;
+  z-index: 5;
+  top: 40px;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 145px solid transparent;
+  border-right: 145px solid transparent;
+  border-top: 100px solid #f0b6ce;
+  transform-origin: top;
+  transition: transform 1s ease;
+}
+
+.letter {
+  position: absolute;
+  z-index: 2;
+  width: 240px;
+  height: 145px;
+  left: 25px;
+  bottom: 15px;
+  border-radius: 4px;
+  background: #fff2df;
+  color: #77475f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  transition: transform 1.2s ease;
+}
+
+.letter span:first-child {
+  font-family: 'DM Serif Display', serif;
+  font-size: 27px;
+}
+
+.letter span:last-child {
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 8px;
+}
+
+.seal {
+  position: absolute;
+  z-index: 8;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  left: 50%;
+  top: 112px;
+  transform: translateX(-50%);
+  background: #a94e76;
+  color: #ffe6ef;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  box-shadow: 0 4px 10px #55243d55;
+  transition: opacity .4s;
+}
+
+.envelope-area.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-area.open .letter {
+  transform: translateY(-125px);
+}
+
+.envelope-area.open .seal {
+  opacity: 0;
+}
+
+.open-button {
+  border: 1px solid #f0b6ce;
+  background: #f0b6ce;
+  color: #382137;
+  padding: 15px 29px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  cursor: pointer;
+  box-shadow: 0 7px 25px #e69abb33;
+  transition: .3s;
+}
+
+.open-button:hover {
+  background: #ffe0eb;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 35px #e69abb55;
+}
+
+.hint {
+  font-size: 11px;
+  color: #a99bb6;
+  margin-top: 19px;
+  letter-spacing: 1px;
+}
+
+.intro.hide {
+  opacity: 0;
+  transform: translateY(-25px) scale(.96);
+  pointer-events: none;
+}
+
+/* THE REVEAL */
+
+#reveal {
+  display: none;
+  width: min(100%, 900px);
+  text-align: center;
+  animation: revealIn 1.3s ease forwards;
+}
+
+#reveal.visible {
+  display: block;
+}
+
+@keyframes revealIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal-label {
+  font-size: 11px;
+  color: #efb4d0;
+  letter-spacing: 5px;
+  margin-bottom: 15px;
+}
+
+#reveal h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(43px, 8vw, 82px);
+  font-weight: 400;
+  line-height: 1.05;
+  margin: 0;
+  color: #ffe7ee;
+  text-shadow: 0 0 35px #ef9ecb45;
+}
+
+#reveal h2 em {
+  color: #f5a8c8;
+  font-style: normal;
+}
+
+.subtitle {
+  color: #d9c8df;
+  letter-spacing: 2px;
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+.garden-frame {
+  position: relative;
+  width: min(100%, 760px);
+  margin: 35px auto 25px;
+  border: 1px solid #d9a7c355;
+  background: #171d32;
+  box-shadow: 0 20px 65px #080b1880;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.message {
+  max-width: 580px;
+  margin: 28px auto 0;
+  padding: 0 15px;
+  color: #e6d9e8;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.message strong {
+  color: #f6b5d0;
+}
+
+.signature {
+  margin-top: 25px;
+  font-family: 'DM Serif Display', serif;
+  font-size: 23px;
+  color: #f3b8d0;
+}
+
+.signature small {
+  display: block;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #a99bb6;
+  margin-top: 9px;
+}
+
+.replay {
+  margin-top: 27px;
+  padding: 11px 19px;
+  background: transparent;
+  border: 1px solid #a98aa9;
+  color: #e8d8e8;
+  font-size: 10px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.replay:hover {
+  background: #ffffff13;
+  border-color: #f5a8c8;
+}
+
+@media(max-width: 500px) {
+  .envelope-area {
+    transform: scale(.88);
+    margin-top: -5px;
+    margin-bottom: 15px;
+  }
+
+  .message {
+    font-size: 13px;
+  }
+
+  .garden-frame {
+    margin-top: 25px;
+  }
 }
 </style>
 </head>
 
 <body>
-<div class="shell">
 
-<header>
-  <div class="logo">✦ THE LITTLE STAR EXPRESS ✦</div>
-  <div class="status">● SAVE SLOT: AYOUSH</div>
-</header>
+<div id="stars"></div>
 
-<section class="hero">
-  <div class="eyebrow">A ONE-OF-A-KIND PIXEL JOURNEY</div>
-  <h1>ALL ABOARD,<br><span>AYOUSH.</span></h1>
-  <p class="intro">
-    A little train is travelling through a world made of
-    starlight. Three stops, secret postcards, and one
-    special birthday surprise. This adventure belongs to you.
-  </p>
-  <button class="button" onclick="startJourney()">START THE JOURNEY ▶</button>
-</section>
+<main class="scene">
 
-<div class="frame">
-  <canvas id="world" width="384" height="240"></canvas>
-  <div class="hud">
-    <span>ROUTE: <b>AYOUSH LINE ♡</b></span>
-    <span>STARS: <b id="stars">0 / 3</b></span>
-  </div>
-</div>
+  <section class="intro" id="intro">
+    <div class="small-label">A little something for you</div>
 
-<p style="color:#aebbd7;font-size:19px">
-  ✦ Tap the landscape to discover its secrets.
-</p>
+    <h1>Someone has a<br>special surprise...</h1>
+    <p>A little envelope. A little magic. A lot of love.</p>
 
-<section class="panel" id="route">
-  <h2>01 / YOUR THREE STOPS</h2>
-  <p>Choose a destination. Each stop has a little postcard waiting for you.</p>
-
-  <div class="stops">
-    <button class="stop" onclick="visit(0)">
-      <strong>01 · FLOWER MEADOW</strong>
-      🌷 A field of little wishes
-      <small id="state0">VISIT THIS STOP →</small>
-    </button>
-
-    <button class="stop" onclick="visit(1)">
-      <strong>02 · MOON PIER</strong>
-      ☾ A message from the moon
-      <small id="state1">VISIT THIS STOP →</small>
-    </button>
-
-    <button class="stop" onclick="visit(2)">
-      <strong>03 · STAR STATION</strong>
-      ✦ Your final destination
-      <small id="state2">VISIT THIS STOP →</small>
-    </button>
-  </div>
-
-  <div class="note" id="postcard"></div>
-</section>
-
-<section class="panel">
-  <h2>02 / A LETTER FROM SFSQ</h2>
-  <p class="letter">Dear Ayoush,
-
-I wanted to make something a little different for you.
-
-Not just a birthday message, but a tiny world you can explore and keep.
-
-I hope this new chapter brings you beautiful memories, genuine smiles, good people, and dreams that become real.
-
-When life gets difficult, remember how much beauty is still waiting for you.
-
-Keep your sparkle. Never stop being yourself.
-
-With love,
-
-SFSQ ♡</p>
-</section>
-
-<section class="panel" id="present">
-  <h2>03 / THE PRESENT CAR</h2>
-  <div class="gift">
-    <div class="gift-icon" onclick="openGift()">🎁</div>
-    <div>
-      <p>Your birthday gift is unlocked. It's time to open it!</p>
-      <button class="button" onclick="openGift()">OPEN YOUR PRESENT ✦</button>
+    <div class="envelope-area" id="envelope">
+      <div class="letter">
+        <span>For Ayoush ♡</span>
+        <span>OPEN ME</span>
+      </div>
+      <div class="envelope"></div>
+      <div class="envelope-flap"></div>
+      <div class="seal">♡</div>
     </div>
-  </div>
 
-  <div class="note" id="surprise">
-    ✨ YOU MADE IT, AYOUSH! ✨
-    <br><br>
-    HAPPY BIRTHDAY! ♡
-    <br><br>
-    I hope this year is gentle with your heart,
-    generous with surprises, and full of moments
-    worth remembering.
-    <br><br>
-    This little world was made just for you.
-    <br><br>
-    — SFSQ ♡
-  </div>
-</section>
+    <button class="open-button" id="openBtn">
+      OPEN YOUR CARD ✦
+    </button>
 
-<footer>
-  BUILT FROM TINY SQUARES & A VERY BIG WISH<br>
-  <span>MADE BY SFSQ · FOR AYOUSH</span>
-</footer>
-</div>
+    <div class="hint">Psst... this little surprise is just for you.</div>
+  </section>
+
+  <section id="reveal">
+
+    <div class="reveal-label">A DAY AS LOVELY AS YOU</div>
+
+    <h2>Happy Birthday,<br><em>Ayoush!</em></h2>
+
+    <div class="subtitle">A little garden made just for you ♡</div>
+
+    <div class="garden-frame">
+      <canvas id="garden" width="480" height="250"></canvas>
+    </div>
+
+    <div class="message">
+      I hope your birthday is filled with little moments that make
+      you smile, unexpected happiness, and all the beautiful things
+      you deserve.
+
+      <br><br>
+
+      Keep being your lovely self. Never stop dreaming, laughing,
+      and making the world a little brighter just by being in it.
+
+      <br><br>
+
+      And whenever life feels a little cloudy, I hope you remember
+      that there will always be flowers waiting to bloom again.
+
+      <br><br>
+
+      <strong>May this new chapter be your most beautiful one yet.</strong>
+      ♡
+    </div>
+
+    <div class="signature">
+      With love, SFSQ
+      <small>MADE WITH LOVE · JUST FOR YOU</small>
+    </div>
+
+    <button class="replay" id="replayBtn">↻ WATCH IT AGAIN</button>
+
+  </section>
+
+</main>
 
 <script>
-const canvas = document.getElementById("world");
-const ctx = canvas.getContext("2d");
-ctx.imageSmoothingEnabled = false;
+/* STARS */
 
-const colors = {
-  sky:"#182341", hill:"#31476a",
-  hill2:"#263b59", grass:"#315a58",
-  pink:"#ff9fc7", gold:"#ffdf8a",
-  mint:"#83c6a5", train:"#e9a6a9",
-  dark:"#4b456c", cream:"#fff1bd"
-};
+const starContainer = document.getElementById('stars');
 
-function rect(x,y,w,h,color) {
-  ctx.fillStyle=color;
-  ctx.fillRect(x,y,w,h);
+for (let i = 0; i < 85; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.animationDelay = Math.random() * 4 + 's';
+  star.style.animationDuration = (2 + Math.random() * 4) + 's';
+  starContainer.appendChild(star);
 }
 
-function drawWorld() {
-  const c=colors;
-  rect(0,0,384,240,c.sky);
+/* OPEN THE CARD */
 
-  // Stars
-  for(let i=0;i<65;i++) {
-    let x=(i*71+17)%384;
-    let y=(i*43+13)%125;
-    rect(x,y,2,2,i%4===0?c.cream:"#a9c9ed");
-  }
+const envelope = document.getElementById('envelope');
+const openBtn = document.getElementById('openBtn');
+const intro = document.getElementById('intro');
+const reveal = document.getElementById('reveal');
 
-  // Moon
-  rect(296,42,26,26,c.cream);
-  rect(290,48,34,14,c.cream);
-  rect(309,37,16,10,c.sky);
+let opened = false;
 
-  // Clouds
-  [[22,76],[143,54],[214,83]].forEach(([x,y])=>{
-    rect(x,y,26,5,"#35496b");
-    rect(x+7,y-4,15,4,"#35496b");
-  });
+function openCard() {
+  if (opened) return;
+  opened = true;
 
-  // Mountains
-  rect(0,130,384,38,c.hill2);
-  rect(20,116,55,25,c.hill);
-  rect(42,105,28,20,c.hill);
-  rect(125,122,58,30,c.hill);
-  rect(151,108,30,18,c.hill);
-  rect(270,118,70,28,c.hill);
-  rect(294,105,24,17,c.hill);
+  envelope.classList.add('open');
+  openBtn.textContent = 'OPENING YOUR SURPRISE...';
 
-  // Little houses
-  for(let x=15;x<370;x+=43) {
-    rect(x,145,19,24,"#554d72");
-    rect(x+5,138,10,9,"#796184");
-    rect(x+5,151,4,5,c.gold);
-    rect(x+13,151,4,5,c.gold);
-  }
+  setTimeout(() => {
+    intro.classList.add('hide');
+  }, 1100);
 
-  // Grass
-  rect(0,168,384,72,c.grass);
-  rect(0,183,384,57,"#284a4d");
-
-  for(let x=0;x<384;x+=12) {
-    rect(x,178+(x%4),4,3,c.mint);
-    rect(x+6,207+(x%5),3,2,"#659d83");
-  }
-
-  // Railway
-  rect(0,198,384,6,"#805d78");
-  rect(0,216,384,6,"#805d78");
-  for(let x=0;x<384;x+=22) {
-    rect(x,194,8,28,"#b58a9b");
-  }
-
-  // Train body
-  rect(116,146,130,37,c.dark);
-  rect(108,140,123,35,c.train);
-  rect(117,133,95,10,"#f6c0bd");
-
-  // Train windows
-  [126,155,184].forEach(x=>{
-    rect(x,146,22,16,"#6a6284");
-    rect(x+3,149,5,5,"#a5d9e9");
-  });
-
-  // Engine front
-  rect(217,151,17,24,"#a55e86");
-  rect(226,157,5,7,c.gold);
-
-  // Wheels
-  rect(115,176,18,9,"#242b47");
-  rect(204,176,18,9,"#242b47");
-  rect(127,181,9,9,"#e5d5df");
-  rect(216,181,9,9,"#e5d5df");
-
-  // Smoke
-  rect(103,128,8,7,"#a7b8d3");
-  rect(94,119,8,7,"#8099bd");
-  rect(84,111,7,6,"#a7b8d3");
-
-  // Flowers
-  for(let x=18;x<90;x+=24) {
-    rect(x,181,3,10,c.mint);
-    rect(x-4,177,4,4,c.pink);
-    rect(x+3,177,4,4,c.pink);
-    rect(x,173,3,4,c.gold);
-  }
-
-  for(let x=278;x<370;x+=23) {
-    rect(x,181,3,10,c.mint);
-    rect(x-4,177,4,4,c.gold);
-    rect(x+3,177,4,4,c.gold);
-    rect(x,173,3,4,c.pink);
-  }
+  setTimeout(() => {
+    intro.style.display = 'none';
+    reveal.classList.add('visible');
+    startGarden();
+  }, 1900);
 }
 
-drawWorld();
+openBtn.addEventListener('click', openCard);
+envelope.addEventListener('click', openCard);
 
-// Twinkling stars
-let twinkle=0;
-function animate() {
-  twinkle++;
-  if(twinkle%35===0) {
-    let x=Math.floor(Math.random()*384);
-    let y=Math.floor(Math.random()*110);
-    rect(x,y,3,3,"#ffffff");
-    setTimeout(drawWorld,220);
-  }
-  requestAnimationFrame(animate);
-}
-animate();
+/* PIXEL ART GARDEN */
 
-const messages = [
-  "🌷 FLOWER MEADOW POSTCARD\n\nI hope you always find little reasons to smile, even on ordinary days. May good things keep finding you.",
-  "☾ MOON PIER POSTCARD\n\nOn the nights when everything feels difficult, remember that there is still so much beauty waiting for you. You deserve happiness.",
-  "✦ STAR STATION POSTCARD\n\nNever make yourself smaller to fit anywhere. Keep dreaming, keep laughing, and keep being wonderfully you."
+const canvas = document.getElementById('garden');
+const ctx = canvas.getContext('2d');
+
+const W = canvas.width;
+const H = canvas.height;
+
+let animationFrame;
+let butterflies = [];
+let petals = [];
+let flowers = [];
+let gardenStarted = false;
+
+const flowerColors = [
+  '#f6a6c6',
+  '#ffd18c',
+  '#c4adff',
+  '#f5e5ec',
+  '#ff8fae'
 ];
 
-let visited=new Set();
+function pixel(x, y, color, size = 4) {
+  ctx.fillStyle = color;
+  ctx.fillRect(Math.round(x), Math.round(y), size, size);
+}
 
-function visit(i) {
-  visited.add(i);
-  document.getElementById("stars").textContent=visited.size+" / 3";
-  document.getElementById("state"+i).textContent="VISITED ✓";
+function drawFlower(f) {
+  const {x, y, scale, color, bloom} = f;
+  const s = scale;
 
-  const box=document.getElementById("postcard");
-  box.style.display="block";
-  box.textContent=messages[i];
+  const stemHeight = 35 * bloom;
 
-  if(visited.size===3) {
-    box.textContent+="\n\n★ ALL THREE POSTCARDS COLLECTED! ★";
+  // Stem
+  ctx.fillStyle = '#648b70';
+  ctx.fillRect(x - 2*s, y - stemHeight, 4*s, stemHeight);
+
+  // Leaves
+  pixel(x - 8*s, y - stemHeight/2, '#78a67a', 6*s);
+  pixel(x + 3*s, y - stemHeight/2 - 5*s, '#78a67a', 6*s);
+
+  // Flower petals
+  const centerY = y - stemHeight - 7*s;
+
+  const petals = [
+    [-5,-10], [0,-15], [5,-10],
+    [-10,-5], [10,-5],
+    [-5,0], [5,0]
+  ];
+
+  for (const [px, py] of petals) {
+    pixel(
+      x + px*s,
+      centerY + py*s,
+      color,
+      7*s
+    );
+  }
+
+  // Center
+  pixel(x - 3*s, centerY - 4*s, '#ffdf83', 7*s);
+  pixel(x - 3*s, centerY + 2*s, '#ffdf83', 4*s);
+}
+
+function drawButterfly(b) {
+  const wing = Math.sin(b.wing) * 3;
+  const x = b.x;
+  const y = b.y;
+
+  // Left wings
+  pixel(x - 8, y - 5 - wing, b.color, 7);
+  pixel(x - 12, y - 1, b.color, 5);
+  pixel(x - 6, y + 3 + wing, b.color, 5);
+
+  // Right wings
+  pixel(x + 3, y - 5 + wing, b.color, 7);
+  pixel(x + 8, y - 1, b.color, 5);
+  pixel(x + 2, y + 3 - wing, b.color, 5);
+
+  // Body and antennae
+  pixel(x - 1, y - 3, '#47324f', 4);
+  pixel(x - 4, y - 9, '#f4d5e8', 2);
+  pixel(x + 2, y - 9, '#f4d5e8', 2);
+}
+
+function drawBackground() {
+  // Evening sky
+  ctx.fillStyle = '#202944';
+  ctx.fillRect(0, 0, W, H);
+
+  // Soft distant hills
+  ctx.fillStyle = '#303750';
+  ctx.fillRect(0, 175, W, 75);
+
+  ctx.fillStyle = '#39435a';
+  ctx.fillRect(0, 190, 100, 60);
+  ctx.fillRect(120, 181, 100, 69);
+  ctx.fillRect(310, 185, 170, 65);
+
+  // Moon
+  ctx.fillStyle = '#ffe5b5';
+  ctx.fillRect(370, 32, 22, 22);
+  ctx.fillRect(366, 38, 30, 10);
+  ctx.fillStyle = '#202944';
+  ctx.fillRect(382, 27, 14, 13);
+
+  // Stars
+  const skyStars = [
+    [40, 40], [90, 65], [155, 29], [225, 50],
+    [280, 30], [330, 75], [430, 85], [190, 90],
+    [55, 105], [250, 100]
+  ];
+
+  skyStars.forEach(([x,y]) => {
+    pixel(x, y, '#fff0c9', 3);
+  });
+
+  // Ground
+  ctx.fillStyle = '#314b46';
+  ctx.fillRect(0, 215, W, 35);
+
+  ctx.fillStyle = '#45614c';
+  ctx.fillRect(0, 226, W, 24);
+
+  // Tiny grass details
+  for (let x = 5; x < W; x += 15) {
+    pixel(x, 220 + (x % 3), '#7b9b68', 3);
+  }
+
+  // Little glowing lights
+  pixel(60, 200, '#ffe49d', 3);
+  pixel(420, 203, '#ffe49d', 3);
+  pixel(305, 212, '#ffe49d', 3);
+}
+
+function createFlowers() {
+  flowers = [
+    {x: 42, y: 222, scale: 1.3, color: '#f5a6c7', bloom: 0},
+    {x: 95, y: 232, scale: 1.0, color: '#ffd18c', bloom: 0},
+    {x: 155, y: 225, scale: 1.4, color: '#c4adff', bloom: 0},
+    {x: 220, y: 234, scale: 1.0, color: '#fff0e0', bloom: 0},
+    {x: 275, y: 225, scale: 1.3, color: '#f5a6c7', bloom: 0},
+    {x: 345, y: 232, scale: 1.1, color: '#ffd18c', bloom: 0},
+    {x: 420, y: 222, scale: 1.4, color: '#c4adff', bloom: 0}
+  ];
+}
+
+function createButterflies() {
+  butterflies = [];
+
+  const colors = ['#ffb5d3', '#d2bdff', '#fff0c9', '#ff9ebd'];
+
+  for (let i = 0; i < 9; i++) {
+    butterflies.push({
+      x: Math.random() * W,
+      y: 80 + Math.random() * 105,
+      speed: .3 + Math.random() * .7,
+      wave: Math.random() * 6,
+      wing: Math.random() * 6,
+      color: colors[i % colors.length]
+    });
   }
 }
 
-function startJourney() {
-  document.getElementById("route").scrollIntoView({behavior:"smooth"});
+function createPetals() {
+  petals = [];
+
+  for (let i = 0; i < 35; i++) {
+    petals.push({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      speed: .3 + Math.random() * .7,
+      drift: Math.random() * 2,
+      color: ['#f5a6c7', '#ffd6e6', '#e5c7ff'][i % 3]
+    });
+  }
 }
 
-function openGift() {
-  const box=document.getElementById("surprise");
-  box.style.display="block";
-  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+function drawPetals() {
+  petals.forEach(p => {
+    pixel(p.x, p.y, p.color, 3);
+
+    p.y += p.speed;
+    p.x += Math.sin(p.y / 15) * .5;
+
+    if (p.y > H) {
+      p.y = -5;
+      p.x = Math.random() * W;
+    }
+  });
 }
 
-canvas.addEventListener("click",e=>{
-  const r=canvas.getBoundingClientRect();
-  const x=(e.clientX-r.left)/r.width*384;
-  const y=(e.clientY-r.top)/r.height*240;
+function animateGarden() {
+  if (!gardenStarted) return;
 
-  if(y<135 && x>260) visit(1);
-  else if(x<105 && y>145) visit(0);
-  else if(x>275 && y>145) visit(2);
-  else visit(Math.floor(Math.random()*3));
+  drawBackground();
+
+  // Bloom flowers gradually
+  flowers.forEach((f, i) => {
+    f.bloom = Math.min(1, f.bloom + .009 + i * .0005);
+    drawFlower(f);
+  });
+
+  // Move butterflies
+  butterflies.forEach(b => {
+    b.wing += .22;
+    b.x += b.speed;
+    b.y += Math.sin(b.wave) * .5;
+    b.wave += .035;
+
+    if (b.x > W + 15) {
+      b.x = -15;
+      b.y = 70 + Math.random() * 115;
+    }
+
+    drawButterfly(b);
+  });
+
+  drawPetals();
+
+  animationFrame = requestAnimationFrame(animateGarden);
+}
+
+function startGarden() {
+  if (gardenStarted) return;
+
+  gardenStarted = true;
+  createFlowers();
+  createButterflies();
+  createPetals();
+  animateGarden();
+}
+
+/* REPLAY */
+
+document.getElementById('replayBtn').addEventListener('click', () => {
+  cancelAnimationFrame(animationFrame);
+  gardenStarted = false;
+  opened = false;
+
+  reveal.classList.remove('visible');
+  intro.style.display = 'block';
+
+  setTimeout(() => {
+    intro.classList.remove('hide');
+    envelope.classList.remove('open');
+    openBtn.textContent = 'OPEN YOUR CARD ✦';
+  }, 50);
 });
 </script>
+
 </body>
 </html>
