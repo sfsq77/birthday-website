@@ -4,187 +4,576 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>عيد ميلاد عيوش ♡</title>
+<title>Ayoush's Magical Birthday ♡</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Tajawal:wght@400;500;700;800&display=swap');
 
 *{box-sizing:border-box}
+
 :root{
  --pink:#ffb9df;
- --light:#ffe8f5;
  --purple:#b58ad7;
+ --deep:#100e29;
+ --gold:#ffe5a4;
 }
+
 body{
- margin:0;background:#17142e;color:white;
+ margin:0;
+ background:#100e29;
+ color:white;
  font-family:'Tajawal',sans-serif;
- overflow:hidden;image-rendering:pixelated;
+ overflow:hidden;
 }
+
 #scene{
- min-height:100vh;height:100dvh;overflow:auto;
- position:relative;text-align:center;
+ height:100dvh;
+ min-height:100vh;
+ overflow:auto;
+ position:relative;
+ isolation:isolate;
+ text-align:center;
+ padding:24px 12px 55px;
  background:
- radial-gradient(ellipse at 50% 100%,#67446d 0%,transparent 55%),
- linear-gradient(#17142e,#292044 65%,#493657);
- padding:22px 12px 55px;
+  linear-gradient(to bottom,
+   #100e29 0%,
+   #25234e 36%,
+   #493b70 65%,
+   #172b49 100%);
 }
-.stars{
- position:fixed;inset:0;pointer-events:none;
- background-image:
- radial-gradient(#fff 1px,transparent 2px),
- radial-gradient(#ffb9df 1px,transparent 2px);
- background-size:43px 49px,79px 83px;
- background-position:0 0,20px 30px;
- animation:twinkle 2s steps(2) infinite alternate;
+
+/* ===== CASTLE WORLD ===== */
+
+.sky{
+ position:fixed;
+ inset:0;
+ z-index:-3;
+ overflow:hidden;
+ pointer-events:none;
 }
-@keyframes twinkle{to{opacity:.3}}
+
 .moon{
- position:absolute;right:9%;top:8%;font-size:40px;
- filter:drop-shadow(0 0 14px #ffe5a9);
- animation:moon 3s ease-in-out infinite;
+ position:absolute;
+ width:95px;
+ height:95px;
+ border-radius:50%;
+ top:8%;
+ right:14%;
+ background:#fff0c6;
+ box-shadow:
+  0 0 20px #ffe5a4,
+  0 0 60px #f4c9ff,
+  0 0 120px #c9a7ff;
+ animation:moonGlow 4s ease-in-out infinite alternate;
 }
-@keyframes moon{50%{transform:translateY(-8px)}}
+
+@keyframes moonGlow{
+ to{box-shadow:0 0 35px #ffe5a4,0 0 90px #f4c9ff,0 0 150px #c9a7ff}
+}
+
+.moon:after{
+ content:"";
+ position:absolute;
+ width:18px;height:18px;
+ border-radius:50%;
+ background:#ead9ac;
+ top:22px;left:24px;
+ box-shadow:25px 24px 0 -5px #ead9ac;
+ opacity:.55;
+}
+
+.stars{
+ position:absolute;
+ inset:0;
+ background-image:
+  radial-gradient(#fff 1px,transparent 2px),
+  radial-gradient(#f9c8ff 1px,transparent 2px),
+  radial-gradient(#ffe5a4 1px,transparent 2px);
+ background-size:47px 53px,79px 83px,113px 107px;
+ background-position:0 0,25px 35px,50px 12px;
+ animation:starTwinkle 3s steps(2) infinite alternate;
+}
+
+@keyframes starTwinkle{to{opacity:.35}}
+
+.shooting-star{
+ position:absolute;
+ width:85px;height:2px;
+ top:17%;left:-100px;
+ background:linear-gradient(90deg,transparent,#fff,#ffe5a4);
+ transform:rotate(-25deg);
+ animation:shoot 9s linear infinite;
+}
+@keyframes shoot{
+ 0%,65%{left:-100px;top:17%;opacity:0}
+ 68%{opacity:1}
+ 78%{left:110%;top:55%;opacity:0}
+ 100%{left:110%;opacity:0}
+}
+
+/* distant mountains */
+.mountains{
+ position:absolute;
+ bottom:17%;
+ width:100%;
+ height:38%;
+ background:#29274e;
+ clip-path:polygon(0 65%,15% 22%,27% 58%,42% 8%,59% 65%,75% 19%,90% 57%,100% 30%,100% 100%,0 100%);
+ opacity:.8;
+}
+
+.mountains.back{
+ bottom:19%;
+ background:#3e3865;
+ transform:scaleX(-1);
+ opacity:.7;
+}
+
+/* castle silhouette */
+.castle{
+ position:absolute;
+ bottom:16%;
+ left:50%;
+ transform:translateX(-50%);
+ width:300px;
+ height:260px;
+ filter:drop-shadow(0 0 15px #e9aaff);
+}
+
+.castle-wall{
+ position:absolute;
+ bottom:0;left:55px;
+ width:190px;height:150px;
+ background:#655184;
+ border:5px solid #b89acb;
+ box-shadow:inset 0 0 0 5px #493c6c;
+}
+
+.castle-wall:before{
+ content:"";
+ position:absolute;
+ top:-40px;left:70px;
+ width:50px;height:40px;
+ background:#655184;
+ border:4px solid #b89acb;
+ border-bottom:0;
+}
+
+.castle-tower{
+ position:absolute;
+ bottom:0;
+ width:65px;height:205px;
+ background:#796094;
+ border:5px solid #d0a9d8;
+}
+
+.castle-tower.left{left:22px}
+.castle-tower.right{right:22px;height:185px}
+
+.castle-tower:before{
+ content:"";
+ position:absolute;
+ left:-5px;top:-44px;
+ width:65px;height:45px;
+ background:#e6a8d5;
+ clip-path:polygon(50% 0,100% 100%,0 100%);
+}
+
+.castle-tower:after{
+ content:"";
+ position:absolute;
+ width:13px;height:35px;
+ background:#ffe5a4;
+ left:21px;top:45px;
+ box-shadow:0 0 12px #ffe5a4;
+}
+
+.castle-main-roof{
+ position:absolute;
+ left:105px;top:8px;
+ width:90px;height:85px;
+ background:#d48ac7;
+ clip-path:polygon(50% 0,100% 100%,0 100%);
+ filter:drop-shadow(0 0 8px #ffb9df);
+}
+
+.castle-flag{
+ position:absolute;
+ top:0;left:147px;
+ width:3px;height:65px;
+ background:#ffe5a4;
+}
+.castle-flag:after{
+ content:"";
+ position:absolute;top:0;left:3px;
+ width:30px;height:19px;
+ background:#ff9dce;
+ clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%);
+}
+
+.castle-door{
+ position:absolute;
+ bottom:0;left:128px;
+ width:44px;height:62px;
+ border-radius:25px 25px 0 0;
+ background:#30213f;
+ border:4px solid #d7a5d4;
+}
+
+.castle-window{
+ position:absolute;
+ width:17px;height:27px;
+ background:#ffe6a7;
+ border-radius:12px 12px 0 0;
+ box-shadow:0 0 18px #ffe6a7;
+}
+.w1{left:78px;top:85px}
+.w2{right:78px;top:85px}
+.w3{left:144px;top:115px}
+
+/* glowing lake */
+.lake{
+ position:absolute;
+ bottom:0;left:0;
+ width:100%;height:18%;
+ background:linear-gradient(#273b64,#101b3c);
+ border-top:3px solid #9e8cc9;
+}
+.lake:before{
+ content:"";
+ position:absolute;
+ top:12px;left:20%;
+ width:60%;height:3px;
+ background:#f3c7ef;
+ box-shadow:
+  0 22px 0 #9f8ac8,
+  0 44px 0 #6d79a9,
+  70px 60px 0 #d7a5d4,
+  -90px 74px 0 #d7a5d4;
+ opacity:.6;
+}
+
+/* floating island */
+.island{
+ position:absolute;
+ bottom:13%;
+ left:50%;
+ transform:translateX(-50%);
+ width:390px;height:35px;
+ background:#302c53;
+ border-radius:50%;
+ box-shadow:0 12px 22px #11102a;
+}
+
+/* fireflies */
+.firefly{
+ position:fixed;
+ width:5px;height:5px;
+ background:#ffe5a4;
+ border-radius:50%;
+ box-shadow:0 0 10px 4px #ffe5a4;
+ z-index:-1;
+ animation:firefly 4s ease-in-out infinite alternate;
+}
+@keyframes firefly{
+ to{transform:translate(30px,-50px);opacity:.25}
+}
+
+/* ===== PAGE CONTENT ===== */
+
+.content{
+ position:relative;
+ z-index:2;
+}
+
 .topline{
  font-family:'Press Start 2P',monospace;
- font-size:8px;color:#c8a6e8;letter-spacing:2px;margin:8px;
+ font-size:8px;
+ color:#e9c5ff;
+ letter-spacing:2px;
+ margin:8px;
  direction:ltr;
+ text-shadow:0 0 10px #d8a5ff;
 }
+
 h1{
  font-family:'Press Start 2P',monospace;
- color:var(--pink);font-size:clamp(17px,4vw,29px);
- line-height:1.8;text-shadow:4px 4px #744b85;
- margin:18px 0 8px;direction:ltr;
-}
-.subtitle{font-size:17px;color:#e8d4f3;line-height:2}
-.level{
- display:inline-block;margin:18px auto 8px;padding:13px 15px;
- border:3px solid #f9c5e7;background:#5b3d70;color:#ffe1f3;
- box-shadow:5px 5px #20152e;
- font-family:'Press Start 2P',monospace;font-size:9px;direction:ltr;
-}
-.level span{color:#ffcf70}
-.intro{
- max-width:450px;margin:12px auto 15px;
- font-size:15px;line-height:2.2;color:#ead6ef;
-}
-.decor{display:flex;justify-content:center;gap:24px;font-size:24px;margin:12px auto}
-.music-box{
- width:min(90%,370px);margin:20px auto;
- padding:15px;background:#302449;
- border:3px solid #f9c5e7;
- box-shadow:5px 5px #20152e;color:#ffe1f3;
-}
-.music-box h3{font-size:16px;line-height:1.8;margin:8px}
-.music-box p{font-size:13px;color:#d9b8e8}
-.music-box iframe{
- width:100%;height:190px;border:3px solid #f9c5e7;
- display:block;
-}
-#envelope-area{cursor:pointer;position:relative;z-index:5}
-.envelope{
- position:relative;width:230px;height:150px;
- margin:20px auto;background:#f0a5cf;
- border:5px solid #ffe1f2;
- box-shadow:8px 8px #965c9c;transition:transform .3s;
+ color:#ffd1ec;
+ font-size:clamp(17px,4vw,29px);
+ line-height:1.8;
+ text-shadow:4px 4px #744b85,0 0 18px #ffb9df;
+ margin:18px 0 8px;
  direction:ltr;
 }
+
+.subtitle{
+ font-size:17px;
+ color:#f2dfff;
+ line-height:2;
+}
+
+.level{
+ display:inline-block;
+ margin:18px auto 8px;
+ padding:13px 15px;
+ border:3px solid #f9c5e7;
+ background:#302449dd;
+ color:#ffe1f3;
+ box-shadow:5px 5px #100e29;
+ font-family:'Press Start 2P',monospace;
+ font-size:9px;
+ direction:ltr;
+}
+
+.level span{color:#ffcf70}
+
+.intro{
+ max-width:450px;
+ margin:12px auto 15px;
+ font-size:15px;
+ line-height:2.2;
+ color:#f3e5ff;
+ text-shadow:0 2px 5px #17112d;
+}
+
+.decor{
+ display:flex;
+ justify-content:center;
+ gap:24px;
+ font-size:24px;
+ margin:12px auto;
+}
+
+/* envelope */
+#envelope-area{
+ cursor:pointer;
+ position:relative;
+ z-index:5;
+}
+
+.envelope{
+ position:relative;
+ width:230px;height:150px;
+ margin:20px auto;
+ background:#f0a5cf;
+ border:5px solid #ffe1f2;
+ box-shadow:8px 8px #563b70;
+ transition:transform .3s;
+ direction:ltr;
+}
+
 .envelope:before{
- content:"";position:absolute;top:0;left:0;
+ content:"";
+ position:absolute;top:0;left:0;
  border-left:110px solid transparent;
  border-right:110px solid transparent;
  border-top:82px solid #ffd0e9;
 }
+
 .envelope:after{
- content:"";position:absolute;bottom:0;left:0;
+ content:"";
+ position:absolute;bottom:0;left:0;
  border-left:110px solid #df86ba;
  border-right:110px solid #df86ba;
  border-top:70px solid transparent;
 }
+
 .seal{
- position:absolute;z-index:3;left:50%;top:49%;
+ position:absolute;z-index:3;
+ left:50%;top:49%;
  transform:translate(-50%,-50%);
- color:white;font-size:31px;text-shadow:3px 3px #9e508f;
+ color:white;font-size:31px;
+ text-shadow:3px 3px #9e508f;
 }
-#envelope-area:hover .envelope{transform:translateY(-8px)}
+
+#envelope-area:hover .envelope{
+ transform:translateY(-8px);
+}
+
 .clickhint{
- color:#ffd2ed;font-size:14px;line-height:2.5;
+ color:#ffd2ed;
+ font-size:14px;
+ line-height:2.5;
  animation:blink 1s steps(2) infinite;
 }
 @keyframes blink{50%{opacity:.4}}
+
 .info{
- display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:18px auto;
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
+ margin:18px auto;
 }
+
 .info div{
- border:2px solid #9470b7;background:#302449;
- padding:12px 15px;color:#f8c8e7;font-size:13px;line-height:2;
+ border:2px solid #c4a0df;
+ background:#302449e8;
+ padding:12px 15px;
+ color:#f8c8e7;
+ font-size:13px;
+ line-height:2;
 }
+
 .garden{
- position:relative;height:90px;max-width:550px;margin:0 auto;
- display:flex;justify-content:space-around;align-items:end;
+ position:relative;
+ height:90px;
+ max-width:550px;
+ margin:0 auto;
+ display:flex;
+ justify-content:space-around;
+ align-items:end;
  border-bottom:5px solid #47704d;
  background:linear-gradient(transparent,#263f3b);
 }
-.garden span{font-size:25px;animation:bloom 1.7s steps(3) infinite alternate}
+
+.garden span{
+ font-size:25px;
+ animation:bloom 1.7s steps(3) infinite alternate;
+}
 @keyframes bloom{to{transform:translateY(-7px)}}
+
 .footer{
  font-family:'Press Start 2P',monospace;
- font-size:7px;color:#c5a4d6;line-height:2.5;margin-top:16px;direction:ltr;
+ font-size:7px;
+ color:#e0c5ef;
+ line-height:2.5;
+ margin-top:16px;
+ direction:ltr;
 }
-.particle,.butterfly{position:fixed;z-index:8;pointer-events:none}
+
+/* floating particles */
+.particle,.butterfly{
+ position:fixed;
+ z-index:8;
+ pointer-events:none;
+}
+
 .particle{animation:float linear forwards}
 @keyframes float{
  from{transform:translateY(0);opacity:0}
  15%{opacity:1}
  to{transform:translateY(-105vh) translateX(var(--drift));opacity:0}
 }
-.butterfly{font-size:22px;animation:fly 7s ease-in-out infinite alternate}
+
+.butterfly{
+ font-size:22px;
+ animation:fly 7s ease-in-out infinite alternate;
+}
 @keyframes fly{to{transform:translate(100px,-50px) scaleX(-1)}}
+
+/* ===== BIRTHDAY LETTER ===== */
+
 #card{
- display:none;position:relative;z-index:10;
- width:min(92%,510px);max-height:80vh;overflow:auto;
- margin:20px auto;background:#ffe3f2;color:#75436c;
- border:7px solid white;outline:5px solid #c77eae;
- box-shadow:10px 10px #17112c;padding:26px 20px;
+ display:none;
+ position:relative;
+ z-index:10;
+ width:min(92%,510px);
+ max-height:80vh;
+ overflow:auto;
+ margin:20px auto;
+ background:#ffe3f2;
+ color:#75436c;
+ border:7px solid white;
+ outline:5px solid #c77eae;
+ box-shadow:10px 10px #17112c;
+ padding:26px 20px;
  animation:appear .8s steps(6);
 }
+
 @keyframes appear{
  from{opacity:0;transform:scale(.3) translateY(80px)}
  to{opacity:1;transform:scale(1) translateY(0)}
 }
+
 #card h2{
- font-size:clamp(21px,5vw,28px);line-height:2;color:#a34e91;
+ font-size:clamp(21px,5vw,28px);
+ line-height:2;
+ color:#a34e91;
 }
+
 #card h3{font-size:18px}
 #card p{font-size:16px;line-height:2.5}
 .line{color:#c77eae;letter-spacing:3px;direction:ltr}
 .signature{color:#a34e91;margin-top:20px}
+
+.music-box{
+ width:100%;
+ max-width:370px;
+ margin:25px auto;
+ padding:15px;
+ background:#302449;
+ border:3px solid #c77eae;
+ box-shadow:5px 5px #874c82;
+ color:#ffe1f3;
+}
+
+.music-box h3{color:#ffe1f3}
+.music-box p{font-size:13px;color:#d9b8e8}
+
+.music-box iframe{
+ width:100%;
+ height:190px;
+ border:3px solid #f9c5e7;
+ display:block;
+}
+
 #back{
- font-family:'Tajawal',sans-serif;font-weight:800;font-size:14px;
- background:#d77eb5;color:white;border:3px solid white;
- padding:12px 18px;box-shadow:4px 4px #874c82;cursor:pointer;
+ font-family:'Tajawal',sans-serif;
+ font-weight:800;
+ font-size:14px;
+ background:#d77eb5;
+ color:white;
+ border:3px solid white;
+ padding:12px 18px;
+ box-shadow:4px 4px #874c82;
+ cursor:pointer;
 }
-@media(max-height:700px){
- #scene{padding-top:10px}
- .intro{margin:7px auto}
- .envelope{margin:12px auto;transform:scale(.85)}
- .garden{height:65px}
-}
+
 @media(max-width:480px){
  .intro{font-size:13px}
  #card p{font-size:14px}
  .envelope{max-width:90vw}
- .music-box iframe{height:170px}
+ .castle{transform:translateX(-50%) scale(.8);transform-origin:bottom center}
+ .moon{width:70px;height:70px}
+ #card .music-box iframe{height:170px}
 }
 </style>
 </head>
 
 <body>
-<div id="scene">
- <div class="stars"></div>
- <div class="moon">🌙</div>
 
- <div id="main">
-  <div class="topline">✦ A SPECIAL BIRTHDAY SURPRISE ✦</div>
+<div id="scene">
+
+ <!-- THE NEW CASTLE BACKGROUND -->
+ <div class="sky">
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <div class="shooting-star"></div>
+
+  <div class="mountains back"></div>
+  <div class="mountains"></div>
+
+  <div class="castle">
+   <div class="castle-wall"></div>
+   <div class="castle-tower left"></div>
+   <div class="castle-tower right"></div>
+   <div class="castle-main-roof"></div>
+   <div class="castle-flag"></div>
+   <div class="castle-door"></div>
+   <div class="castle-window w1"></div>
+   <div class="castle-window w2"></div>
+   <div class="castle-window w3"></div>
+  </div>
+
+  <div class="island"></div>
+  <div class="lake"></div>
+ </div>
+
+ <div id="main" class="content">
+
+  <div class="topline">✦ WELCOME TO A MAGICAL WORLD ✦</div>
+
   <div style="font-size:25px;margin-top:15px">✧ 🦋 ✧</div>
 
   <h1>AYOUSH'S<br>BIRTHDAY</h1>
@@ -193,36 +582,32 @@ h1{
    يا هلا بعيد ميلادك يا عيوش ♡
   </div>
 
-  <div class="level">★ LEVEL <span>17</span> UNLOCKED ★</div>
+  <div class="level">
+   ★ LEVEL <span>17</span> UNLOCKED ★
+  </div>
 
   <div class="intro" dir="rtl">
    اليوم مو يوم عادي، اليوم يوم ميلاد أحلى عيوش!<br>
-   سويت لك هالمكان الصغير عشان يكون لك ذكرى حلوة.<br>
-   ويارب تعجبك المفاجأة 💗
+   سويت لك هالعالم الصغير عشان يكون لك ذكرى حلوة.<br>
+   وفيه رسالة تنتظرك داخل القصر... 💗
   </div>
 
   <div class="decor">
    <span>✿</span><span>♡</span><span>✧</span><span>♡</span><span>✿</span>
   </div>
 
-  <div class="music-box">
-   <div style="font-size:23px">♫ ♡ ♪</div>
-   <h3>أغنيتك الحلوة 🎶</h3>
-   <p>مهما صار — عبادي الجوهر</p>
-   <iframe
-    src="https://www.youtube.com/embed/-x7_KL_lsv4"
-    title="مهما صار - عبادي الجوهر"
-    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-    referrerpolicy="strict-origin-when-cross-origin"
-    allowfullscreen>
-   </iframe>
-   <p>اسمعيها وانبسطي يا عيوش 💗</p>
-  </div>
-
   <div id="envelope-area" onclick="openCard()">
-   <div style="font-size:15px;color:#ffcee9">فيه رسالة صغيرة لك...</div>
-   <div class="envelope"><div class="seal">♥</div></div>
-   <div class="clickhint">[ اضغطي عشان تفتحينها ]</div>
+   <div style="font-size:15px;color:#ffcee9">
+    فيه رسالة سرية لك...
+   </div>
+
+   <div class="envelope">
+    <div class="seal">♥</div>
+   </div>
+
+   <div class="clickhint">
+    [ اضغطي عشان تفتحين الرسالة ]
+   </div>
   </div>
 
   <div class="info">
@@ -240,9 +625,12 @@ h1{
    MADE WITH LOVE ♡<br>
    A LITTLE BIRTHDAY SURPRISE
   </div>
+
  </div>
 
+ <!-- SECRET BIRTHDAY LETTER -->
  <article id="card" dir="rtl">
+
   <div style="font-size:30px">✿ ♡ ✿</div>
   <div class="line">━━━━━━━━━━</div>
 
@@ -273,6 +661,22 @@ h1{
    وعقبال الـ 100 سنة يا رب! 🥹
   </p>
 
+  <div class="music-box">
+   <div style="font-size:25px">♫ ♡ ♪</div>
+   <h3>أغنية لك يا عيوش 🎶</h3>
+   <p>مهما صار — عبادي الجوهر</p>
+
+   <iframe
+    src="https://www.youtube.com/embed/-x7_KL_lsv4"
+    title="مهما صار - عبادي الجوهر"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+   </iframe>
+
+   <p>هذي الأغنية لك، استمتعي فيها 💗</p>
+  </div>
+
   <div style="font-size:30px">🌷 ♡ 🦋 ♡ 🌷</div>
   <div class="line">━━━━━━━━━━</div>
 
@@ -284,14 +688,17 @@ h1{
   <div style="font-size:25px">✧ ♥ ✧</div>
 
   <button id="back" onclick="closeCard()">
-   ارجعي للحديقة
+   ارجعي للعالم السحري
   </button>
+
  </article>
+
 </div>
 
 <script>
 let opened=false;
 
+/* floating stars, petals and hearts */
 function particle(symbol){
  const p=document.createElement("div");
  p.className="particle";
@@ -305,6 +712,7 @@ function particle(symbol){
  setTimeout(()=>p.remove(),11000);
 }
 
+/* butterflies */
 function butterfly(){
  const b=document.createElement("div");
  b.className="butterfly";
@@ -313,14 +721,25 @@ function butterfly(){
  b.style.top=(10+Math.random()*70)+"vh";
  b.style.animationDuration=(5+Math.random()*6)+"s";
  document.body.appendChild(b);
+ setTimeout(()=>b.remove(),12000);
 }
 
-for(let i=0;i<6;i++){
- setTimeout(butterfly,i*400);
+/* glowing fireflies */
+for(let i=0;i<18;i++){
+ const f=document.createElement("div");
+ f.className="firefly";
+ f.style.left=Math.random()*100+"vw";
+ f.style.top=Math.random()*100+"vh";
+ f.style.animationDelay=Math.random()*4+"s";
+ document.body.appendChild(f);
+}
+
+for(let i=0;i<7;i++){
+ setTimeout(butterfly,i*500);
 }
 
 setInterval(()=>{
- particle(["♥","♡","✧","✿","💗"][Math.floor(Math.random()*5)]);
+ particle(["♥","♡","✧","✿","💗","✨"][Math.floor(Math.random()*6)]);
 },850);
 
 function openCard(){
@@ -334,28 +753,37 @@ function openCard(){
 
  setTimeout(()=>{
   main.style.display="none";
+
   const card=document.getElementById("card");
   card.style.display="block";
+
   document.getElementById("scene").scrollTop=0;
 
-  for(let i=0;i<25;i++){
+  for(let i=0;i<35;i++){
    setTimeout(()=>{
-    particle(["♥","♡","✧","✿","💗"][i%5]);
+    particle(["♥","♡","✧","✿","💗","✨"][i%6]);
    },i*100);
   }
-  for(let i=0;i<8;i++)butterfly();
+
+  for(let i=0;i<10;i++){
+   setTimeout(butterfly,i*250);
+  }
+
  },650);
 }
 
 function closeCard(){
  document.getElementById("card").style.display="none";
+
  const main=document.getElementById("main");
  main.style.display="block";
  main.style.opacity="1";
  main.style.transform="scale(1)";
+
  document.getElementById("scene").scrollTop=0;
  opened=false;
 }
 </script>
+
 </body>
 </html>
