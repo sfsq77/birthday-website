@@ -4,14 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Secret Birthday Locker ♡</title>
+<title>A Surprise Is Waiting For You ♡</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -26,25 +24,19 @@ body {
   min-height: 100vh;
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 15% 20%, #fff0f7 0 4%, transparent 4.5%),
-    radial-gradient(circle at 80% 75%, #ffc0df 0 5%, transparent 5.5%),
-    linear-gradient(145deg, #ffe5f1, #ffc6e2);
+  background: linear-gradient(145deg,#ffe5f1,#ffc6e2);
 }
 
-/* PIXEL FLOWERS */
 .flower-field {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  overflow: hidden;
 }
 
 .flower {
   position: absolute;
   width: 34px;
   height: 34px;
-  image-rendering: pixelated;
   animation: sway 4s ease-in-out infinite;
 }
 
@@ -53,7 +45,6 @@ body {
   width: 10px;
   height: 10px;
   background: #ff75b8;
-  box-shadow: 0 0 0 1px #e95b9f;
 }
 
 .flower .p1 { top: 0; left: 12px; }
@@ -74,7 +65,7 @@ body {
 .flower:nth-child(3n) .petal { background: #ff9b9b; }
 
 @keyframes sway {
-  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  0%,100% { transform: rotate(-8deg) translateY(0); }
   50% { transform: rotate(8deg) translateY(-8px); }
 }
 
@@ -83,11 +74,7 @@ body {
   bottom: 0;
   width: 100%;
   height: 35px;
-  background: repeating-linear-gradient(
-    90deg,
-    #9cce86 0 12px,
-    #b8df9c 12px 24px
-  );
+  background: repeating-linear-gradient(90deg,#9cce86 0 12px,#b8df9c 12px 24px);
   border-top: 6px solid #83bb75;
 }
 
@@ -102,18 +89,18 @@ main {
 }
 
 .screen {
-  width: min(100%, 540px);
+  width: min(100%,540px);
   text-align: center;
   padding: 30px 22px;
-  background: rgba(255, 250, 253, .88);
-  border: 4px solid #fff;
+  background: rgba(255,250,253,.9);
+  border: 4px solid white;
   outline: 3px solid #e99ac4;
   box-shadow: 8px 8px 0 #d98ab5;
 }
 
 h1 {
-  font-family: 'Press Start 2P', cursive;
-  font-size: clamp(17px, 4vw, 25px);
+  font-family: 'Press Start 2P',cursive;
+  font-size: clamp(17px,4vw,25px);
   line-height: 1.8;
   color: #b84c87;
   margin: 10px 0;
@@ -128,12 +115,12 @@ h1 {
 .locker {
   width: 160px;
   height: 180px;
-  margin: 25px auto;
+  margin: 40px auto 30px;
   position: relative;
   background: #d77cac;
   border: 8px solid #a94d80;
   box-shadow: 8px 8px 0 #8d3c6b;
-  transition: transform .7s;
+  transition: transform .9s;
 }
 
 .locker::before {
@@ -159,7 +146,7 @@ h1 {
   content: "♡";
   font-family: 'Press Start 2P';
   font-size: 27px;
-  color: #fff3fa;
+  color: white;
   position: absolute;
   top: 55px;
   left: 50%;
@@ -180,50 +167,39 @@ h1 {
   transform: rotateY(65deg) translateX(-15px);
 }
 
-.date-label {
-  display: block;
-  font-weight: 700;
-  margin: 20px 0 10px;
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 8px;
+  margin: 25px 0;
 }
 
-input {
-  width: 100%;
-  max-width: 260px;
-  padding: 14px;
-  border: 3px solid #e59ac1;
-  background: #fff;
-  color: #874d70;
-  font-family: 'Quicksand', sans-serif;
-  font-size: 16px;
-  border-radius: 0;
-  outline: none;
+.time-box {
+  background: #ffe5f1;
+  border: 2px solid #e9a0c7;
+  padding: 12px 4px;
 }
 
-button {
+.time-box strong {
   display: block;
-  margin: 17px auto;
-  padding: 15px 22px;
-  border: 0;
-  background: #d66ca4;
-  color: white;
-  font-family: 'Press Start 2P', cursive;
+  font-family: 'Press Start 2P',cursive;
+  font-size: clamp(12px,3vw,19px);
+  color: #b84c87;
+  margin-bottom: 10px;
+}
+
+.time-box span {
   font-size: 10px;
-  line-height: 1.8;
-  cursor: pointer;
-  box-shadow: 5px 5px 0 #9e4778;
-  transition: .2s;
-}
-
-button:hover {
-  transform: translate(2px, 2px);
-  box-shadow: 3px 3px 0 #9e4778;
-}
-
-#error {
-  color: #d34c79;
   font-weight: 700;
-  min-height: 22px;
-  font-size: 14px;
+  color: #986180;
+}
+
+.small {
+  font-family: 'Press Start 2P',cursive;
+  font-size: 9px;
+  line-height: 2;
+  color: #b56a91;
+  margin-top: 20px;
 }
 
 #surprise {
@@ -244,12 +220,9 @@ button:hover {
   border: 2px dashed #e9a0c7;
   padding: 20px;
   margin-top: 20px;
-  border-radius: 5px;
 }
 
-.message p {
-  margin: 0 0 15px;
-}
+.message p { margin: 0 0 15px; }
 
 .signature {
   text-align: right;
@@ -257,40 +230,22 @@ button:hover {
   color: #b84c87;
 }
 
-.small {
-  font-family: 'Press Start 2P', cursive;
-  font-size: 9px;
-  line-height: 2;
-  color: #b56a91;
-  margin-top: 25px;
-}
-
 .floating {
   position: fixed;
   z-index: 5;
   pointer-events: none;
-  animation: fly 3.5s linear forwards;
+  animation: fly 4s linear forwards;
   font-size: 24px;
 }
 
 @keyframes fly {
-  from {
-    transform: translateY(0) rotate(0);
-    opacity: 1;
-  }
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
+  from { transform: translateY(0) rotate(0); opacity: 1; }
+  to { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
 }
 
-@media(max-width: 480px) {
-  .screen {
-    padding: 25px 15px;
-  }
-  .message {
-    font-size: 14px;
-  }
+@media(max-width:480px) {
+  .screen { padding: 25px 15px; }
+  .message { font-size: 14px; }
 }
 </style>
 </head>
@@ -306,31 +261,38 @@ button:hover {
 
       <div class="small">A LITTLE SECRET IS WAITING...</div>
 
-      <h1>SECRET<br>BIRTHDAY LOCKER</h1>
+      <h1>A SURPRISE<br>IS WAITING FOR YOU...</h1>
 
       <div class="subtitle">
-        Something special is locked inside. 🌸
+        Something special is waiting inside ♡
       </div>
 
       <div class="locker" id="locker">
         <div class="locker-door"></div>
       </div>
 
-      <label class="date-label" for="secretDate">
-        Enter the secret date 🔐
-      </label>
+      <div class="small">UNLOCKING IN</div>
 
-      <input type="date" id="secretDate">
-
-      <button onclick="unlockLocker()">
-        UNLOCK THE LOCKER ♡
-      </button>
-
-      <div id="error"></div>
-
-      <div class="small">
-        ONLY THE RIGHT DATE CAN OPEN IT
+      <div class="countdown">
+        <div class="time-box">
+          <strong id="days">00</strong>
+          <span>DAYS</span>
+        </div>
+        <div class="time-box">
+          <strong id="hours">00</strong>
+          <span>HOURS</span>
+        </div>
+        <div class="time-box">
+          <strong id="minutes">00</strong>
+          <span>MINS</span>
+        </div>
+        <div class="time-box">
+          <strong id="seconds">00</strong>
+          <span>SECS</span>
+        </div>
       </div>
+
+      <div class="small">PLEASE COME BACK WHEN THE TIME IS RIGHT ♡</div>
 
     </section>
 
@@ -345,10 +307,7 @@ button:hover {
       </div>
 
       <div class="message">
-
-        <p>
-          Okay first of all... you actually made it through the locker 😂
-        </p>
+        <p>Okay first of all... you actually made it through the locker 😂</p>
 
         <p>
           Happy birthday to my homegirl! 💗
@@ -362,19 +321,13 @@ button:hover {
         </p>
 
         <p>
-          Thanks for being a real one. Stay awesome and enjoy your day!!
-          🫶
+          Thanks for being a real one. Stay awesome and enjoy your day!! 🫶
         </p>
 
-        <div class="signature">
-          From your homeboy, SFSQ ♡
-        </div>
-
+        <div class="signature">From your homeboy, SFSQ ♡</div>
       </div>
 
-      <div class="small">
-        END OF SECRET FILE — HAVE THE BEST DAY
-      </div>
+      <div class="small">END OF SECRET FILE — HAVE THE BEST DAY</div>
 
     </section>
   </main>
@@ -382,20 +335,15 @@ button:hover {
 
 <script>
 
-/* CHANGE THIS TO YOUR SECRET UNLOCK DATE */
-const UNLOCK_DATE = "2027-02-23";
-
-/* CREATE PIXEL FLOWERS */
+/* PIXEL FLOWERS */
 const flowerField = document.getElementById("flowers");
 
 for (let i = 0; i < 35; i++) {
   const flower = document.createElement("div");
   flower.className = "flower";
-
   flower.style.left = Math.random() * 95 + "%";
   flower.style.top = Math.random() * 90 + "%";
   flower.style.animationDelay = Math.random() * 4 + "s";
-  flower.style.transform = "scale(" + (0.6 + Math.random() * 0.8) + ")";
 
   flower.innerHTML = `
     <span class="petal p1"></span>
@@ -408,53 +356,67 @@ for (let i = 0; i < 35; i++) {
   flowerField.appendChild(flower);
 }
 
-/* UNLOCK */
-function unlockLocker() {
-  const enteredDate = document.getElementById("secretDate").value;
-  const error = document.getElementById("error");
+/* MARCH 14, 2027 AT MIDNIGHT — MONTREAL TIME */
+const unlockTime = new Date("2027-03-14T00:00:00-04:00").getTime();
 
-  if (!enteredDate) {
-    error.textContent = "You forgot to enter the date! 🌷";
+let unlocked = false;
+
+function updateCountdown() {
+  const now = Date.now();
+  const distance = unlockTime - now;
+
+  if (distance <= 0) {
+    document.getElementById("days").textContent = "00";
+    document.getElementById("hours").textContent = "00";
+    document.getElementById("minutes").textContent = "00";
+    document.getElementById("seconds").textContent = "00";
+
+    if (!unlocked) {
+      unlocked = true;
+      openLocker();
+    }
     return;
   }
 
-  if (enteredDate !== UNLOCK_DATE) {
-    error.textContent = "Nope! That's not the secret date. Try again 💗";
-    return;
-  }
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((distance / (1000 * 60)) % 60);
+  const seconds = Math.floor((distance / 1000) % 60);
 
-  error.textContent = "";
+  document.getElementById("days").textContent = String(days).padStart(2,"0");
+  document.getElementById("hours").textContent = String(hours).padStart(2,"0");
+  document.getElementById("minutes").textContent = String(minutes).padStart(2,"0");
+  document.getElementById("seconds").textContent = String(seconds).padStart(2,"0");
+}
 
+function openLocker() {
   document.getElementById("locker").classList.add("open");
 
   setTimeout(() => {
     document.getElementById("lockedScreen").style.display = "none";
     document.getElementById("surprise").style.display = "block";
     celebrate();
-  }, 700);
+  }, 900);
 }
 
-/* FLOWERS AND BUTTERFLIES */
 function celebrate() {
-  const decorations = ["🌸", "🦋", "🌷", "💗", "🌼", "♡"];
+  const decorations = ["🌸","🦋","🌷","💗","🌼","♡"];
 
-  for (let i = 0; i < 45; i++) {
+  for (let i = 0; i < 50; i++) {
     setTimeout(() => {
       const item = document.createElement("div");
       item.className = "floating";
-      item.textContent = decorations[
-        Math.floor(Math.random() * decorations.length)
-      ];
-
+      item.textContent = decorations[Math.floor(Math.random() * decorations.length)];
       item.style.left = Math.random() * 100 + "vw";
       item.style.top = (70 + Math.random() * 30) + "vh";
-
       document.body.appendChild(item);
-
       setTimeout(() => item.remove(), 4000);
     }, i * 90);
   }
 }
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
 
 </script>
 </body>
