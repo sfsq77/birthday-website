@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,7 +9,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Quicksand:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -77,7 +78,11 @@ body {
   bottom: 0;
   width: 100%;
   height: 35px;
-  background: repeating-linear-gradient(90deg,#9cce86 0 12px,#b8df9c 12px 24px);
+  background: repeating-linear-gradient(
+    90deg,
+    #9cce86 0 12px,
+    #b8df9c 12px 24px
+  );
   border-top: 6px solid #83bb75;
 }
 
@@ -101,6 +106,8 @@ main {
   box-shadow: 8px 8px 0 #d98ab5;
 }
 
+/* HEADINGS */
+
 h1 {
   font-family: 'Press Start 2P', cursive;
   font-size: clamp(15px,4vw,23px);
@@ -115,12 +122,13 @@ h1 {
 }
 
 /* LOCKER */
+
 .locker-area {
   height: 240px;
   display: flex;
   justify-content: center;
   align-items: center;
-  perspective: 800px;
+  perspective: 900px;
 }
 
 .locker {
@@ -130,7 +138,16 @@ h1 {
   background: #d77cac;
   border: 8px solid #a94d80;
   box-shadow: 8px 8px 0 #8d3c6b;
-  transition: transform .8s;
+}
+
+.locker-door {
+  position: absolute;
+  inset: 0;
+  background: #ef9bc5;
+  border: 5px solid #ffd0e7;
+  transform-origin: left center;
+  transition: transform 1s cubic-bezier(.2,.8,.2,1);
+  z-index: 2;
 }
 
 .locker:before {
@@ -143,16 +160,6 @@ h1 {
   border: 12px solid #a94d80;
   border-bottom: none;
   border-radius: 45px 45px 0 0;
-}
-
-.locker-door {
-  position: absolute;
-  inset: 0;
-  background: #ef9bc5;
-  border: 5px solid #ffd0e7;
-  transform-origin: left center;
-  transition: transform 1s ease;
-  z-index: 2;
 }
 
 .locker-door:before {
@@ -180,7 +187,8 @@ h1 {
   transform: rotateY(-115deg);
 }
 
-/* CODE */
+/* CODE INPUT */
+
 input {
   width: 100%;
   max-width: 260px;
@@ -207,11 +215,17 @@ button {
   line-height: 1.8;
   cursor: pointer;
   box-shadow: 5px 5px 0 #9e4778;
+  transition: transform .2s, box-shadow .2s;
 }
 
 button:hover {
   transform: translate(2px,2px);
   box-shadow: 3px 3px 0 #9e4778;
+}
+
+button:active {
+  transform: translate(4px,4px);
+  box-shadow: 1px 1px 0 #9e4778;
 }
 
 #error {
@@ -228,15 +242,32 @@ button:hover {
   margin-top: 20px;
 }
 
-/* SURPRISE CARD */
+/* CARD */
+
 #surprise {
   display: none;
-  animation: cardAppear 1.2s ease both;
+  opacity: 0;
+  transform: translateY(20px) scale(.96);
+  transform-origin: center;
+}
+
+#surprise.show {
+  animation: cardAppear .85s cubic-bezier(.2,.8,.2,1) forwards;
 }
 
 @keyframes cardAppear {
-  from { opacity: 0; transform: scale(.75) translateY(30px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
+  0% {
+    opacity: 0;
+    transform: translateY(35px) scale(.92);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .message {
@@ -253,7 +284,9 @@ button:hover {
   margin-top: 20px;
 }
 
-.message p { margin: 0 0 16px; }
+.message p {
+  margin: 0 0 16px;
+}
 
 .signature {
   text-align: left;
@@ -262,7 +295,8 @@ button:hover {
   font-size: 18px;
 }
 
-/* BIG CELEBRATION */
+/* CELEBRATION */
+
 #celebration {
   position: fixed;
   inset: 0;
@@ -286,10 +320,13 @@ button:hover {
   }
   15% { opacity: 1; }
   100% {
-    transform: translate(
-      calc(-50% + var(--x)),
-      calc(-50% + var(--y))
-    ) scale(1.5) rotate(var(--rotation));
+    transform:
+      translate(
+        calc(-50% + var(--x)),
+        calc(-50% + var(--y))
+      )
+      scale(1.5)
+      rotate(var(--rotation));
     opacity: 0;
   }
 }
@@ -324,101 +361,130 @@ button:hover {
 }
 
 @media(max-width:480px) {
-  .screen { padding: 25px 15px; }
-  .message { font-size: 18px; }
+  .screen {
+    padding: 25px 15px;
+  }
+
+  .message {
+    font-size: 18px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <div id="world">
 
-<div class="flower-field" id="flowers"></div>
-<div class="pixel-grass"></div>
+  <div class="flower-field" id="flowers"></div>
+  <div class="pixel-grass"></div>
 
-<main>
+  <main>
 
-<section class="screen" id="lockedScreen">
+    <!-- LOCK SCREEN -->
 
-<div class="small">A LITTLE SECRET IS WAITING...</div>
+    <section class="screen" id="lockedScreen">
 
-<h1>A SURPRISE<br>IS WAITING FOR YOU...</h1>
+      <div class="small">A LITTLE SECRET IS WAITING...</div>
 
-<div class="subtitle">Something special is waiting inside ♡</div>
+      <h1>A SURPRISE<br>IS WAITING FOR YOU...</h1>
 
-<div class="locker-area">
-  <div class="locker" id="locker">
-    <div class="locker-door"></div>
-  </div>
-</div>
+      <div class="subtitle">
+        Something special is waiting inside ♡
+      </div>
 
-<div class="small">ENTER THE SECRET CODE</div>
-<br>
+      <div class="locker-area">
+        <div class="locker" id="locker">
+          <div class="locker-door"></div>
+        </div>
+      </div>
 
-<input
-  id="secretCode"
-  type="password"
-  inputmode="numeric"
-  maxlength="4"
-  placeholder="••••"
-  autocomplete="off"
->
+      <div class="small">ENTER THE SECRET CODE</div>
 
-<button onclick="unlockLocker()">UNLOCK ♡</button>
+      <br>
 
-<div id="error"></div>
+      <input
+        id="secretCode"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="••••"
+        autocomplete="off"
+        aria-label="Secret code"
+      >
 
-<div class="small">ONLY THE RIGHT CODE CAN OPEN IT</div>
+      <button id="unlockButton" onclick="unlockLocker()">
+        UNLOCK ♡
+      </button>
 
-</section>
+      <div id="error"></div>
 
-<section class="screen" id="surprise">
+      <div class="small">
+        ONLY THE RIGHT CODE CAN OPEN IT
+      </div>
 
-<div class="small">ACCESS GRANTED ♡</div>
+    </section>
 
-<h1>YOU MADE IT!</h1>
+    <!-- SURPRISE CARD -->
 
-<div style="font-size:45px;margin:15px">
-🌸 🦋 🌷
-</div>
+    <section class="screen" id="surprise">
 
-<div class="message">
+      <div class="small">ACCESS GRANTED ♡</div>
 
-<p>
-يا عيوش، كل عام وأنتِ بخير يا أحلى هوم قيرل! 💗
-</p>
+      <h1>YOU MADE IT!</h1>
 
-<p>
-أتمنى لك سنة مليانة ضحك ووناسة وذكريات حلوة،
-وتتحقق فيها كل الأشياء اللي تتمنينها.
-</p>
+      <div style="font-size:45px;margin:15px">
+        🌸 🦋 🌷
+      </div>
 
-<p>
-خليكِ دايم على طبيعتك، ولا تخلين أي أحد يغيّر
-حلاوة روحك أو يطفّي ضحكتك.
-</p>
+      <!-- ARABIC MESSAGE ONLY -->
 
-<p>
-تستاهلين كل شيء حلو، وإن شاء الله أيامك الجاية
-تكون أجمل من كل اللي تتخيلينه.
-</p>
+      <div class="message">
 
-<p>
-وشكرًا إنك إنسانة أصيلة، ومن الناس اللي الواحد
-يفرح إنه عرفهم. استمتعي بيومك يا أسطورة! 🫶
-</p>
+        <p>
+          يا عيوش، كل عام وأنتِ بخير يا أحلى هوم قيرل! 💗
+        </p>
 
-<div class="signature">
-من خويّك، SFSQ ♡
-</div>
+        <p>
+          أتمنى لك سنة مليانة ضحك ووناسة وذكريات حلوة،
+          وتتحقق فيها كل الأشياء اللي تتمنينها.
+        </p>
 
-</div>
+        <p>
+          خليكِ دايم على طبيعتك، ولا تخلين أي أحد يغيّر
+          حلاوة روحك أو يطفّي ضحكتك.
+        </p>
 
-<div class="small">A LITTLE SURPRISE JUST FOR YOU ♡</div>
+        <p>
+          تستاهلين كل شيء حلو، وإن شاء الله أيامك الجاية
+          تكون أجمل من كل اللي تتخيلينه.
+        </p>
 
-</section>
+        <p>
+          وشكرًا إنك إنسانة أصيلة، ومن الناس اللي الواحد
+          يفرح إنه عرفهم. استمتعي بيومك يا أسطورة! 🫶
+        </p>
 
-</main>
+        <div class="signature">
+          من خويّك، SFSQ ♡
+        </div>
+
+      </div>
+
+      <div class="small">
+        A LITTLE SURPRISE JUST FOR YOU ♡
+      </div>
+
+    </section>
+
+  </main>
 </div>
 
 <div id="celebration"></div>
@@ -431,12 +497,14 @@ const SECRET_CODE = "2122";
 /* PIXEL FLOWERS */
 const flowerField = document.getElementById("flowers");
 
-for(let i=0;i<40;i++){
+for (let i = 0; i < 40; i++) {
+
   const flower = document.createElement("div");
+
   flower.className = "flower";
-  flower.style.left = Math.random()*95+"%";
-  flower.style.top = Math.random()*90+"%";
-  flower.style.animationDelay = Math.random()*4+"s";
+  flower.style.left = Math.random() * 95 + "%";
+  flower.style.top = Math.random() * 90 + "%";
+  flower.style.animationDelay = Math.random() * 4 + "s";
 
   flower.innerHTML = `
     <span class="petal p1"></span>
@@ -449,100 +517,186 @@ for(let i=0;i<40;i++){
   flowerField.appendChild(flower);
 }
 
-/* UNLOCK */
+/* SMOOTH UNLOCK */
+
 let isUnlocked = false;
 
-function unlockLocker(){
+function unlockLocker() {
 
-  if(isUnlocked) return;
+  if (isUnlocked) return;
 
   const entered = document.getElementById("secretCode").value.trim();
   const error = document.getElementById("error");
 
-  if(entered !== SECRET_CODE){
+  if (entered !== SECRET_CODE) {
+
     error.textContent = "Wrong code! Try again ♡";
     document.getElementById("secretCode").value = "";
+
     return;
   }
 
   isUnlocked = true;
   error.textContent = "";
 
-  document.getElementById("locker").classList.add("open");
+  const locker = document.getElementById("locker");
+  const lockedScreen = document.getElementById("lockedScreen");
+  const surprise = document.getElementById("surprise");
 
+  document.getElementById("unlockButton").disabled = true;
+
+  // Open locker door
+  locker.classList.add("open");
+
+  // Start celebration
   bigCelebration();
 
-  setTimeout(()=>{
-    document.getElementById("lockedScreen").style.display = "none";
-    document.getElementById("surprise").style.display = "block";
-  },1100);
+  // Fade out the locker screen
+  setTimeout(() => {
+
+    lockedScreen.style.transition =
+      "opacity .45s ease, transform .45s ease";
+
+    lockedScreen.style.opacity = "0";
+    lockedScreen.style.transform =
+      "scale(.94) translateY(-15px)";
+
+  }, 350);
+
+  // Bring in the surprise smoothly
+  setTimeout(() => {
+
+    lockedScreen.style.display = "none";
+
+    surprise.style.display = "block";
+
+    requestAnimationFrame(() => {
+      surprise.classList.add("show");
+    });
+
+  }, 800);
 }
 
 /* ENTER KEY */
-document.getElementById("secretCode").addEventListener("keydown",e=>{
-  if(e.key === "Enter") unlockLocker();
-});
 
-/* SHORTCUT: CTRL + SHIFT + U */
-document.addEventListener("keydown",e=>{
-  if(e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "u"){
-    e.preventDefault();
-    document.getElementById("secretCode").focus();
+document.getElementById("secretCode").addEventListener("keydown", e => {
+
+  if (e.key === "Enter") {
+    unlockLocker();
   }
+
 });
 
-/* BIG FLOWER + BUTTERFLY BURST */
-function bigCelebration(){
+/* KEYBOARD SHORTCUT */
+
+document.addEventListener("keydown", e => {
+
+  if (
+    e.ctrlKey &&
+    e.shiftKey &&
+    e.key.toLowerCase() === "u"
+  ) {
+
+    e.preventDefault();
+
+    document.getElementById("secretCode").focus();
+
+  }
+
+});
+
+/* BIG CELEBRATION */
+
+function bigCelebration() {
 
   const layer = document.getElementById("celebration");
-  const icons = ["🌸","🦋","🌷","💗","🌼","✨","🌺","💖","🪻"];
 
-  // White flash
+  const icons = [
+    "🌸","🦋","🌷","💗","🌼",
+    "✨","🌺","💖","🪻"
+  ];
+
+  // Soft white flash
+
   const flash = document.createElement("div");
-  flash.className = "flash";
-  document.body.appendChild(flash);
-  setTimeout(()=>flash.remove(),900);
 
-  // Explosion from locker
-  for(let i=0;i<75;i++){
+  flash.className = "flash";
+
+  document.body.appendChild(flash);
+
+  setTimeout(() => flash.remove(), 900);
+
+  // Flower and butterfly explosion
+
+  for (let i = 0; i < 65; i++) {
 
     const piece = document.createElement("div");
+
     piece.className = "burst";
-    piece.textContent = icons[Math.floor(Math.random()*icons.length)];
 
-    const angle = Math.random()*Math.PI*2;
-    const distance = 120+Math.random()*350;
+    piece.textContent =
+      icons[Math.floor(Math.random() * icons.length)];
 
-    piece.style.setProperty("--x",Math.cos(angle)*distance+"px");
-    piece.style.setProperty("--y",Math.sin(angle)*distance+"px");
-    piece.style.setProperty("--rotation",(Math.random()*720-360)+"deg");
+    const angle = Math.random() * Math.PI * 2;
+
+    const distance = 150 + Math.random() * 300;
+
+    piece.style.setProperty(
+      "--x",
+      Math.cos(angle) * distance + "px"
+    );
+
+    piece.style.setProperty(
+      "--y",
+      Math.sin(angle) * distance + "px"
+    );
+
+    piece.style.setProperty(
+      "--rotation",
+      (Math.random() * 500 - 250) + "deg"
+    );
 
     layer.appendChild(piece);
 
-    setTimeout(()=>piece.remove(),2800);
+    setTimeout(() => piece.remove(), 3000);
   }
 
-  // Rain of flowers and butterflies
-  for(let i=0;i<100;i++){
+  // Falling decorations
 
-    setTimeout(()=>{
+  for (let i = 0; i < 75; i++) {
+
+    setTimeout(() => {
 
       const piece = document.createElement("div");
-      piece.className = "falling";
-      piece.textContent = icons[Math.floor(Math.random()*icons.length)];
 
-      piece.style.left = Math.random()*100+"vw";
-      piece.style.setProperty("--drift",(Math.random()*220-110)+"px");
-      piece.style.setProperty("--duration",(3+Math.random()*4)+"s");
+      piece.className = "falling";
+
+      piece.textContent =
+        icons[Math.floor(Math.random() * icons.length)];
+
+      piece.style.left = Math.random() * 100 + "vw";
+
+      piece.style.setProperty(
+        "--drift",
+        (Math.random() * 180 - 90) + "px"
+      );
+
+      piece.style.setProperty(
+        "--duration",
+        (4 + Math.random() * 3) + "s"
+      );
 
       document.body.appendChild(piece);
 
-      setTimeout(()=>piece.remove(),7500);
+      setTimeout(() => piece.remove(), 8000);
 
-    },i*35);
+    }, i * 45);
+
   }
+
 }
 
 </script>
+
 </body>
 </html>
