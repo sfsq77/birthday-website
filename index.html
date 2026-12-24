@@ -37,7 +37,6 @@ body {
     opacity: 0.95;
 }
 
-/* MAIN CONTENT */
 .container {
     position: relative;
     z-index: 2;
@@ -111,10 +110,6 @@ button:hover {
     margin-top: 12px;
 }
 
-.hidden {
-    display: none;
-}
-
 /* BIRTHDAY CARD */
 #cardScreen {
     display: none;
@@ -146,14 +141,13 @@ button:hover {
     }
 }
 
-/* HELLO KITTY APPEARS AFTER UNLOCK */
+/* HELLO KITTY */
 .kitty {
     display: block;
     width: 190px;
     max-width: 75%;
     height: auto;
     margin: 0 auto 12px;
-    border-radius: 12px;
     opacity: 0;
     transform: translateY(15px) scale(0.85);
 }
@@ -232,13 +226,13 @@ button:hover {
 <!-- CHERRY BLOSSOM IMAGE -->
 <img
     class="blossom"
-    src="cherry-blossom.webp"
+    src="./cherry-blossom.webp"
     alt=""
 >
 
 <div class="container">
 
-    <!-- SECRET CODE -->
+    <!-- SECRET UNLOCK -->
     <section id="unlockScreen">
         <h1>A Little Surprise ♡</h1>
         <p class="subtitle">Some things are worth unlocking.</p>
@@ -258,7 +252,6 @@ button:hover {
             >
 
             <button onclick="unlock()">Unlock ♡</button>
-
             <p class="error" id="error"></p>
         </div>
     </section>
@@ -269,7 +262,7 @@ button:hover {
 
             <img
                 class="kitty"
-                src="hello-kitty.webp"
+                src="./hello-kitty.webp"
                 alt="Hello Kitty"
             >
 
