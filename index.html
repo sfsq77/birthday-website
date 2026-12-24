@@ -103,35 +103,37 @@ h1 {
     margin-bottom: 25px;
 }
 
-.lock-icon {
-    font-size: 48px;
-    margin: 10px 0 15px;
-    animation: lockFloat 2.5s ease-in-out infinite;
+.countdown {
+    direction: ltr;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 25px 0;
 }
 
-@keyframes lockFloat {
-    50% { transform: translateY(-8px) rotate(5deg); }
-}
-
-.code-input {
-    width: 100%;
-    border: 2px solid #f3bfd6;
+.count-box {
+    background: rgba(255,255,255,.72);
+    border: 1px solid #f3c6da;
     border-radius: 16px;
-    padding: 15px;
-    font-family: 'Baloo 2', sans-serif;
-    font-size: 25px;
-    letter-spacing: 12px;
-    text-align: center;
-    color: #a6537c;
-    background: rgba(255,255,255,.8);
-    outline: none;
-    margin: 12px 0;
-    transition: .25s;
+    padding: 12px 8px;
+    min-width: 75px;
+    box-shadow: 0 5px 15px rgba(193,91,139,.08);
 }
 
-.code-input:focus {
-    border-color: #d77da6;
-    box-shadow: 0 0 0 4px rgba(215,125,166,.13);
+.count-number {
+    display: block;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: #c45f91;
+    line-height: 1.2;
+}
+
+.count-name {
+    display: block;
+    font-size: 10px;
+    color: #a76d89;
+    margin-top: 5px;
 }
 
 button {
@@ -156,11 +158,48 @@ button:hover {
     box-shadow: 0 7px 18px rgba(193, 91, 139, .23);
 }
 
-.error {
-    color: #c44e79;
+#preparingScreen {
+    display: none;
+}
+
+.preparing-icon {
+    font-size: 48px;
+    margin: 18px 0;
+    animation: lockFloat 2s ease-in-out infinite;
+}
+
+@keyframes lockFloat {
+    50% { transform: translateY(-8px) rotate(5deg); }
+}
+
+.loading-dots {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin: 24px 0 12px;
+    direction: ltr;
+}
+
+.loading-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #d77da6;
+    animation: dotPulse 1s infinite ease-in-out;
+}
+
+.loading-dots span:nth-child(2) { animation-delay: .15s; }
+.loading-dots span:nth-child(3) { animation-delay: .3s; }
+
+@keyframes dotPulse {
+    0%, 80%, 100% { transform: scale(.65); opacity: .45; }
+    40% { transform: scale(1.2); opacity: 1; }
+}
+
+.preparing-note {
     font-size: 13px;
-    min-height: 22px;
-    margin-top: 8px;
+    color: #bd83a0;
+    margin-top: 15px;
 }
 
 #birthday {
@@ -361,6 +400,8 @@ button:hover {
 @media(max-width: 420px) {
     .panel { padding: 27px 18px; }
     .message { font-size: 14px; }
+    .count-box { min-width: 64px; }
+    .count-number { font-size: 23px; }
 }
 </style>
 </head>
@@ -376,30 +417,58 @@ button:hover {
 
 <main class="container">
 
+    <!-- ENGLISH OPENING SCREEN -->
     <section class="panel" id="lockScreen">
         <div class="small-label">A LITTLE SURPRISE FOR YOU</div>
-        <div class="lock-icon">🔒</div>
-        <h1>عندنا لك مفاجأة!</h1>
-        <p class="subtitle">بس لازم تعرفين الرقم السري أول ♡</p>
+        <div class="preparing-icon">🎀</div>
+        <h1>Something special awaits!</h1>
+        <p class="subtitle">A little birthday magic, made just for you ♡</p>
 
-        <input
-            id="code"
-            class="code-input"
-            type="password"
-            inputmode="numeric"
-            maxlength="4"
-            placeholder="••••"
-            autocomplete="off"
-        >
+        <div class="countdown">
+            <div class="count-box">
+                <span class="count-number" id="days">00</span>
+                <span class="count-name">DAYS</span>
+            </div>
+            <div class="count-box">
+                <span class="count-number" id="hours">00</span>
+                <span class="count-name">HOURS</span>
+            </div>
+            <div class="count-box">
+                <span class="count-number" id="minutes">00</span>
+                <span class="count-name">MINUTES</span>
+            </div>
+            <div class="count-box">
+                <span class="count-number" id="seconds">00</span>
+                <span class="count-name">SECONDS</span>
+            </div>
+        </div>
 
-        <button class="unlock-btn" onclick="unlockCard()">
-            افتحي مفاجأتك 🎀
+        <p class="subtitle">Counting down to March 14 ♡</p>
+
+        <button class="unlock-btn" onclick="startSurprise()">
+            Open Your Surprise 🎀
         </button>
 
-        <div class="error" id="error"></div>
         <div class="footer">made with love ♡</div>
     </section>
 
+    <!-- PREPARING SURPRISE SCREEN -->
+    <section class="panel" id="preparingScreen">
+        <div class="small-label">JUST A MOMENT...</div>
+        <div class="preparing-icon">🌸</div>
+        <h1>Preparing your surprise...</h1>
+        <p class="subtitle">Adding a little magic and lots of love ♡</p>
+
+        <div class="loading-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <p class="preparing-note">Something lovely is waiting for you... 🎀</p>
+    </section>
+
+    <!-- BIRTHDAY CARD -->
     <section class="panel" id="birthday">
 
         <div class="small-label">يوم مميز لشخص مميز</div>
@@ -482,14 +551,43 @@ button:hover {
 </main>
 
 <script>
-const SECRET_CODE = "2122";
+/* COUNTDOWN TO MARCH 14, 2027 */
+function updateCountdown() {
+    const birthdayDate = new Date(2027, 2, 14, 0, 0, 0);
+    const now = new Date();
+    const difference = birthdayDate - now;
 
-function unlockCard() {
-    const input = document.getElementById("code");
-    const error = document.getElementById("error");
+    if (difference <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        return;
+    }
 
-    if (input.value === SECRET_CODE) {
-        document.getElementById("lockScreen").style.display = "none";
+    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((difference / (1000 * 60)) % 60);
+    const seconds = Math.floor((difference / 1000) % 60);
+
+    document.getElementById("days").textContent = String(days).padStart(2, "0");
+    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+    document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* OPEN THE SURPRISE */
+function startSurprise() {
+    document.getElementById("lockScreen").style.display = "none";
+
+    const preparing = document.getElementById("preparingScreen");
+    preparing.style.display = "block";
+
+    setTimeout(() => {
+        preparing.style.display = "none";
 
         const birthday = document.getElementById("birthday");
         birthday.classList.add("show");
@@ -500,19 +598,10 @@ function unlockCard() {
             document.getElementById("finalMessage").classList.add("show");
         }, 9000);
 
-    } else {
-        error.textContent = "مو هذا الرقم، جربي مرة ثانية ♡";
-        input.value = "";
-        input.focus();
-    }
+    }, 2800);
 }
 
-document.getElementById("code").addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        unlockCard();
-    }
-});
-
+/* CELEBRATION ANIMATION */
 function celebrate() {
     const decorations = ["💗", "🎀", "🦋", "🌸", "♡", "✧", "💕"];
 
