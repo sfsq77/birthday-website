@@ -136,17 +136,6 @@ h1 {
     margin-top: 5px;
 }
 
-button {
-    border: none;
-    cursor: pointer;
-    font-family: 'Cairo', sans-serif;
-    transition: transform .2s, box-shadow .2s;
-}
-
-button:hover {
-    transform: translateY(-2px);
-}
-
 .unlock-btn {
     width: 100%;
     padding: 14px;
@@ -156,6 +145,20 @@ button:hover {
     font-size: 16px;
     font-weight: 800;
     box-shadow: 0 7px 18px rgba(193, 91, 139, .23);
+    opacity: .85;
+    cursor: not-allowed;
+}
+
+.locked-label {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 5px 16px;
+    border-radius: 20px;
+    background: rgba(220, 139, 174, .15);
+    color: #b66b90;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
 }
 
 #preparingScreen {
@@ -443,11 +446,11 @@ button:hover {
             </div>
         </div>
 
-        <p class="subtitle">Counting down to March 14 ♡</p>
-
-        <button class="unlock-btn" onclick="startSurprise()">
-            Open Your Surprise 🎀
+        <button class="unlock-btn" disabled>
+            🔒 Open Your Surprise
         </button>
+
+        <div class="locked-label">🔒 LOCKED</div>
 
         <div class="footer">made with love ♡</div>
     </section>
@@ -551,7 +554,7 @@ button:hover {
 </main>
 
 <script>
-/* COUNTDOWN TO MARCH 14, 2027 */
+/* SECRET COUNTDOWN: MARCH 14, 2027 */
 function updateCountdown() {
     const birthdayDate = new Date(2027, 2, 14, 0, 0, 0);
     const now = new Date();
@@ -579,49 +582,7 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-/* OPEN THE SURPRISE */
-function startSurprise() {
-    document.getElementById("lockScreen").style.display = "none";
-
-    const preparing = document.getElementById("preparingScreen");
-    preparing.style.display = "block";
-
-    setTimeout(() => {
-        preparing.style.display = "none";
-
-        const birthday = document.getElementById("birthday");
-        birthday.classList.add("show");
-
-        celebrate();
-
-        setTimeout(() => {
-            document.getElementById("finalMessage").classList.add("show");
-        }, 9000);
-
-    }, 2800);
-}
-
-/* CELEBRATION ANIMATION */
-function celebrate() {
-    const decorations = ["💗", "🎀", "🦋", "🌸", "♡", "✧", "💕"];
-
-    for (let i = 0; i < 45; i++) {
-        setTimeout(() => {
-            const particle = document.createElement("div");
-            particle.className = "particle";
-            particle.textContent =
-                decorations[Math.floor(Math.random() * decorations.length)];
-
-            particle.style.left = Math.random() * 100 + "vw";
-            particle.style.fontSize = (15 + Math.random() * 22) + "px";
-            particle.style.animationDuration = (3 + Math.random() * 4) + "s";
-
-            document.body.appendChild(particle);
-
-            setTimeout(() => particle.remove(), 7500);
-        }, i * 90);
-    }
-}
+/* THE SURPRISE BUTTON STAYS LOCKED */
 </script>
 
 </body>
