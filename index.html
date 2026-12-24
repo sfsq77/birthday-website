@@ -16,15 +16,31 @@
 body {
     min-height: 100vh;
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
+    padding: 35px 18px;
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #ffd6e7, #f7a9c8, #fbd4e5);
+    background: #ffdae8;
     overflow-x: hidden;
-    padding: 20px;
 }
 
+/* CHERRY BLOSSOM CORNER */
+.blossom {
+    position: fixed;
+    top: -18px;
+    right: -35px;
+    width: min(440px, 75vw);
+    height: auto;
+    z-index: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    opacity: 0.95;
+}
+
+/* MAIN CONTENT */
 .container {
+    position: relative;
+    z-index: 2;
     width: 100%;
     max-width: 390px;
     text-align: center;
@@ -32,7 +48,7 @@ body {
 
 h1 {
     color: #a63e69;
-    font-size: 27px;
+    font-size: 28px;
     margin-bottom: 12px;
 }
 
@@ -43,12 +59,12 @@ h1 {
 }
 
 .panel {
-    background: rgba(255,255,255,0.72);
-    border: 1px solid rgba(255,255,255,0.9);
+    background: rgba(255,255,255,0.78);
+    border: 1px solid white;
     border-radius: 22px;
     padding: 30px 23px;
-    box-shadow: 0 15px 45px rgba(150, 50, 90, 0.12);
-    backdrop-filter: blur(12px);
+    box-shadow: 0 15px 45px rgba(150,50,90,0.12);
+    backdrop-filter: blur(10px);
 }
 
 input {
@@ -80,7 +96,7 @@ button {
     font-size: 15px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.2s;
+    transition: 0.25s;
 }
 
 button:hover {
@@ -99,13 +115,24 @@ button:hover {
     display: none;
 }
 
+/* BIRTHDAY CARD */
+#cardScreen {
+    display: none;
+}
+
+#cardScreen.visible {
+    display: block;
+}
+
 .card {
-    background: #fffafc;
-    border-radius: 18px;
-    padding: 28px 22px;
-    box-shadow: 0 15px 45px rgba(150,50,90,0.15);
+    position: relative;
+    background: #fffafd;
+    border-radius: 20px;
+    padding: 25px 22px 28px;
+    box-shadow: 0 15px 45px rgba(150,50,90,0.16);
     opacity: 0;
     transform: translateY(25px) scale(0.94);
+    overflow: hidden;
 }
 
 .card.show {
@@ -119,9 +146,32 @@ button:hover {
     }
 }
 
+/* HELLO KITTY APPEARS AFTER UNLOCK */
+.kitty {
+    display: block;
+    width: 190px;
+    max-width: 75%;
+    height: auto;
+    margin: 0 auto 12px;
+    border-radius: 12px;
+    opacity: 0;
+    transform: translateY(15px) scale(0.85);
+}
+
+.card.show .kitty {
+    animation: kittyArrive 0.8s 0.25s ease-out forwards;
+}
+
+@keyframes kittyArrive {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
 .card h2 {
     color: #c34e7e;
-    margin-bottom: 22px;
+    margin-bottom: 20px;
     font-size: 25px;
 }
 
@@ -142,12 +192,10 @@ button:hover {
     font-size: 16px;
 }
 
-#cardScreen {
-    display: none;
-}
-
-#cardScreen.visible {
-    display: block;
+.footer {
+    color: #98506e;
+    font-size: 11px;
+    margin-top: 22px;
 }
 
 #unlockScreen.fade {
@@ -161,18 +209,36 @@ button:hover {
     }
 }
 
-.footer {
-    color: #98506e;
-    font-size: 11px;
-    margin-top: 22px;
+@media (max-width: 480px) {
+    .blossom {
+        width: 310px;
+        right: -55px;
+        top: -5px;
+    }
+
+    .container {
+        margin-top: 65px;
+    }
+
+    .card {
+        padding: 22px 17px;
+    }
 }
 </style>
 </head>
 
 <body>
 
+<!-- CHERRY BLOSSOM IMAGE -->
+<img
+    class="blossom"
+    src="cherry-blossom.webp"
+    alt=""
+>
+
 <div class="container">
 
+    <!-- SECRET CODE -->
     <section id="unlockScreen">
         <h1>A Little Surprise ♡</h1>
         <p class="subtitle">Some things are worth unlocking.</p>
@@ -192,12 +258,21 @@ button:hover {
             >
 
             <button onclick="unlock()">Unlock ♡</button>
+
             <p class="error" id="error"></p>
         </div>
     </section>
 
+    <!-- BIRTHDAY CARD -->
     <section id="cardScreen">
         <div class="card" id="birthdayCard">
+
+            <img
+                class="kitty"
+                src="hello-kitty.webp"
+                alt="Hello Kitty"
+            >
+
             <h2>عيد ميلاد سعيد ♡</h2>
 
             <div class="message">
@@ -223,6 +298,7 @@ button:hover {
             <div class="signature">
                 من خويّك، SFSQ ♡
             </div>
+
         </div>
     </section>
 
@@ -238,6 +314,7 @@ function unlock() {
     const error = document.getElementById("error");
 
     if (input.value === SECRET_CODE) {
+
         const screen = document.getElementById("unlockScreen");
         screen.classList.add("fade");
 
@@ -249,6 +326,7 @@ function unlock() {
 
             document.getElementById("birthdayCard")
                 .classList.add("show");
+
         }, 350);
 
     } else {
@@ -265,7 +343,9 @@ document.getElementById("code").addEventListener("keydown", function(e) {
 document.addEventListener("keydown", function(e) {
     if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "u") {
         e.preventDefault();
+
         const input = document.getElementById("code");
+
         if (document.getElementById("unlockScreen").style.display !== "none") {
             input.focus();
         }
