@@ -26,8 +26,6 @@ body {
         linear-gradient(135deg, #ffe7f0, #ffc8df, #ffeaf3);
 }
 
-/* HELLO KITTY WORLD */
-
 .world {
     position: fixed;
     inset: 0;
@@ -93,8 +91,6 @@ body {
     top: -27px;
     right: 15px;
 }
-
-/* PAGE */
 
 .page {
     position: relative;
@@ -220,8 +216,6 @@ button:hover {
     margin-bottom: 20px;
 }
 
-/* CSS HELLO KITTY FACE */
-
 .kitty-face {
     position: relative;
     width: 120px;
@@ -346,7 +340,18 @@ button:hover {
 .signature {
     margin-top: 25px;
     color: #b56f90;
-    font-size: 16px;
+    font-size: 17px;
+}
+
+.music-button {
+    margin-top: 25px;
+}
+
+.music-status {
+    min-height: 18px;
+    margin-top: 12px;
+    font-size: 11px;
+    color: #b28a9e;
 }
 
 .footer {
@@ -355,8 +360,6 @@ button:hover {
     letter-spacing: 3px;
     color: #c18ba5;
 }
-
-/* CELEBRATION */
 
 .floating {
     position: fixed;
@@ -443,37 +446,49 @@ button:hover {
 
         <div class="message">
 
-            <p>يا عيوش، كل عام وأنتِ بخير يا أحلى هوم قيرل! 💗</p>
+            <p>يا عيوش، كل عام وأنتِ بخير يا قلبي! 💗</p>
 
             <p>
-                أتمنى لك سنة مليانة ضحك ووناسة وذكريات حلوة،
+                عسى سنتك الجديدة تكون مليانة ضحك وفرح وأيام حلوة،
                 وتتحقق فيها كل الأشياء اللي تتمنينها.
             </p>
 
             <p>
-                خليكِ دايم على طبيعتك، ولا تخلين أي أحد
-                يغيّر حلاوة روحك أو يطفّي ضحكتك.
+                لا تتغيرين أبد، خليكِ على طبيعتك الحلوة،
+                وعلى ضحكتك اللي تخلّي كل شيء ألطف.
             </p>
 
             <p>
-                تستاهلين كل شيء حلو، وإن شاء الله أيامك الجاية
-                تكون أجمل من كل اللي تتخيلينه.
+                تستاهلين كل خير، وأتمنى لك أيام تجي أحلى
+                من اللي تتخيلينها، وذكريات تضحكين كل ما تذكرتيها.
             </p>
 
             <p>
-                وشكرًا إنك إنسانة أصيلة، ومن الناس اللي الواحد
-                يفرح إنه عرفهم. استمتعي بيومك يا أسطورة! 🫶
+                ومهما قلت، ما يوفيك حقك. انبسطي بيومك،
+                وعيشيه على كيفك، لأن اليوم يومك! 🫶
             </p>
 
         </div>
 
-        <div class="signature">من خويّك، SFSQ ♡</div>
+        <div class="signature">SFSQ ♡</div>
+
+        <button class="music-button" id="musicButton" onclick="toggleMusic()">
+            ♫ Play your birthday song
+        </button>
+
+        <div class="music-status" id="musicStatus">
+            A little melody made for your special day ♡
+        </div>
 
         <div class="footer">YOU DESERVE ALL THE HAPPINESS</div>
 
     </section>
 
 </div>
+
+<audio id="birthdayMusic" loop preload="none">
+    <source src="./birthday-song.wave" type="audio/wav">
+</audio>
 
 <script>
 const world = document.getElementById("world");
@@ -510,6 +525,10 @@ for (let i = 0; i < 5; i++) {
     world.appendChild(cloud);
 }
 
+const music = document.getElementById("birthdayMusic");
+const musicButton = document.getElementById("musicButton");
+const musicStatus = document.getElementById("musicStatus");
+
 function unlockCard() {
     const code = document.getElementById("secretCode").value;
     const error = document.getElementById("error");
@@ -536,6 +555,31 @@ document.addEventListener("keydown", function(event) {
         event.preventDefault();
         document.getElementById("secretCode").focus();
     }
+});
+
+function toggleMusic() {
+    if (music.paused) {
+        music.volume = 0.5;
+
+        music.play().then(() => {
+            musicButton.textContent = "♫ Pause music";
+            musicStatus.textContent = "Playing your birthday melody ♡";
+        }).catch(() => {
+            musicStatus.textContent = "Couldn't load the song. Check birthday-song.wave ♡";
+        });
+    } else {
+        music.pause();
+        musicButton.textContent = "♫ Play your birthday song";
+        musicStatus.textContent = "Music paused ♡";
+    }
+}
+
+music.addEventListener("ended", () => {
+    musicButton.textContent = "♫ Play your birthday song";
+});
+
+music.addEventListener("error", () => {
+    musicStatus.textContent = "Couldn't load the song. Check birthday-song.wave ♡";
 });
 
 function celebration() {
