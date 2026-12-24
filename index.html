@@ -61,7 +61,6 @@ body {
     font-size: 11px;
     letter-spacing: 4px;
     color: #d17c9e;
-    text-transform: uppercase;
     margin-bottom: 14px;
 }
 
@@ -79,8 +78,8 @@ h1 {
 
 .lock-icon {
     font-size: 35px;
-    margin-bottom: 16px;
     display: block;
+    margin-bottom: 16px;
     animation: lockFloat 3s ease-in-out infinite;
 }
 
@@ -96,7 +95,6 @@ input {
     font-size: 20px;
     letter-spacing: 9px;
     color: #a94e75;
-    transition: .25s;
 }
 
 input:focus {
@@ -117,13 +115,12 @@ button {
     font-size: 14px;
     cursor: pointer;
     box-shadow: 0 7px 20px rgba(207,105,147,.25);
-    transition: transform .25s, box-shadow .25s;
+    transition: .25s;
     animation: buttonGlow 2.5s ease-in-out infinite;
 }
 
 button:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 25px rgba(207,105,147,.35);
 }
 
 .error {
@@ -134,7 +131,7 @@ button:hover {
 }
 
 .hidden {
-    display: none;
+    display: none !important;
 }
 
 .birthday-card {
@@ -165,7 +162,7 @@ button:hover {
     height: auto;
     object-fit: contain;
     margin: 0 auto 12px;
-    animation: kittyEnter 1.2s cubic-bezier(.2,.8,.2,1) both,
+    animation: kittyEnter 1.2s both,
                kittyFloat 3.5s ease-in-out 1.2s infinite;
 }
 
@@ -202,40 +199,32 @@ button:hover {
     letter-spacing: 1px;
 }
 
-/* Animations */
-
-@keyframes appear {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
+.music-control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: auto;
+    min-width: 175px;
+    padding: 12px 20px;
+    margin-top: 20px;
+    background: #ffe5ef;
+    color: #b0527a;
+    box-shadow: none;
+    animation: none;
+    border: 1px solid #f5c6d8;
 }
 
-@keyframes cardEnter {
-    0% { opacity: 0; transform: translateY(35px) scale(.94); }
-    70% { opacity: 1; transform: translateY(-4px) scale(1.01); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
+.music-control:hover {
+    background: #fbd5e4;
+    transform: translateY(-2px);
 }
 
-@keyframes kittyEnter {
-    from { opacity: 0; transform: translateY(30px) scale(.75) rotate(-8deg); }
-    to { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+.music-status {
+    font-size: 11px;
+    color: #bd8299;
+    margin-top: 9px;
 }
-
-@keyframes kittyFloat {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-7px); }
-}
-
-@keyframes lockFloat {
-    0%,100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
-}
-
-@keyframes buttonGlow {
-    0%,100% { box-shadow: 0 7px 20px rgba(207,105,147,.22); }
-    50% { box-shadow: 0 7px 27px rgba(207,105,147,.48); }
-}
-
-/* Floating hearts */
 
 .particle {
     position: fixed;
@@ -246,12 +235,18 @@ button:hover {
 }
 
 @keyframes floatUp {
-    0% { opacity: 0; transform: translateY(0) rotate(0); }
-    15% { opacity: 1; }
-    100% { opacity: 0; transform: translateY(-110vh) rotate(35deg); }
+    0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0);
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-110vh) rotate(35deg);
+    }
 }
-
-/* Sparkle glints */
 
 .sparkle {
     position: absolute;
@@ -261,20 +256,116 @@ button:hover {
     animation: sparkle 2.8s ease-in-out infinite;
 }
 
-.sparkle.one { top: 22px; left: 20px; }
-.sparkle.two { top: 95px; right: 18px; animation-delay: .8s; }
-.sparkle.three { bottom: 25px; left: 35px; animation-delay: 1.5s; }
-.sparkle.four { bottom: 90px; right: 24px; animation-delay: .4s; }
+.sparkle.one {
+    top: 22px;
+    left: 20px;
+}
+
+.sparkle.two {
+    top: 95px;
+    right: 18px;
+    animation-delay: .8s;
+}
+
+.sparkle.three {
+    bottom: 25px;
+    left: 35px;
+    animation-delay: 1.5s;
+}
+
+.sparkle.four {
+    bottom: 90px;
+    right: 24px;
+    animation-delay: .4s;
+}
 
 @keyframes sparkle {
-    0%,100% { opacity: .2; transform: scale(.7) rotate(0); }
-    50% { opacity: 1; transform: scale(1.25) rotate(25deg); }
+    0%,100% {
+        opacity: .2;
+        transform: scale(.7) rotate(0);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.25) rotate(25deg);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes cardEnter {
+    0% {
+        opacity: 0;
+        transform: translateY(35px) scale(.94);
+    }
+    70% {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.01);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes kittyEnter {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(.75) rotate(-8deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0);
+    }
+}
+
+@keyframes kittyFloat {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes lockFloat {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes buttonGlow {
+    0%,100% {
+        box-shadow: 0 7px 20px rgba(207,105,147,.22);
+    }
+    50% {
+        box-shadow: 0 7px 27px rgba(207,105,147,.48);
+    }
 }
 
 @media (max-width: 420px) {
-    .panel { padding: 32px 20px; }
-    .birthday-card { padding: 22px 17px; }
-    .message { font-size: 18px; }
+    .panel {
+        padding: 32px 20px;
+    }
+
+    .birthday-card {
+        padding: 22px 17px;
+    }
+
+    .message {
+        font-size: 18px;
+    }
 }
 </style>
 </head>
@@ -283,14 +374,25 @@ button:hover {
 
 <img class="blossom" src="./cherry-blossom.webp" alt="">
 
+<audio id="birthdayMusic" loop preload="auto">
+    <source src="./birthday-song.wav" type="audio/wav">
+</audio>
+
 <div class="container">
 
     <div class="panel" id="unlockPanel">
+
         <span class="lock-icon">🔒</span>
 
-        <div class="small-label">A PRIVATE LITTLE SURPRISE</div>
+        <div class="small-label">
+            A PRIVATE LITTLE SURPRISE
+        </div>
+
         <h1>A Little Surprise ♡</h1>
-        <div class="subtitle">Some things are worth unlocking.</div>
+
+        <div class="subtitle">
+            Some things are worth unlocking.
+        </div>
 
         <input
             id="code"
@@ -302,8 +404,12 @@ button:hover {
             aria-label="Secret code"
         >
 
-        <button onclick="unlock()">Unlock your surprise ♡</button>
+        <button onclick="unlock()">
+            Unlock your surprise ♡
+        </button>
+
         <div class="error" id="error"></div>
+
     </div>
 
     <div class="birthday-card hidden" id="birthdayCard">
@@ -313,7 +419,9 @@ button:hover {
         <span class="sparkle three">✧</span>
         <span class="sparkle four">✦</span>
 
-        <div class="ribbon">A DAY JUST FOR YOU ♡</div>
+        <div class="ribbon">
+            A DAY JUST FOR YOU ♡
+        </div>
 
         <img
             class="kitty"
@@ -321,41 +429,94 @@ button:hover {
             alt="Hello Kitty"
         >
 
-        <h2 class="birthday-title">عيد ميلاد سعيد! ♡</h2>
+        <h2 class="birthday-title">
+            عيد ميلاد سعيد! ♡
+        </h2>
 
         <div class="message">
-            <p>يا عيوش، كل عام وأنتِ بخير يا أحلى هوم قيرل! 💗</p>
 
-            <p>أتمنى لك سنة مليانة ضحك ووناسة وذكريات حلوة، وتتحقق فيها كل الأشياء اللي تتمنينها.</p>
+            <p>
+                يا عيوش، كل عام وأنتِ بخير يا أحلى هوم قيرل! 💗
+            </p>
 
-            <p>خليكِ دايم على طبيعتك، ولا تخلين أي أحد يغيّر حلاوة روحك أو يطفّي ضحكتك.</p>
+            <p>
+                أتمنى لك سنة مليانة ضحك ووناسة وذكريات حلوة، وتتحقق فيها كل الأشياء اللي تتمنينها.
+            </p>
 
-            <p>تستاهلين كل شيء حلو، وإن شاء الله أيامك الجاية تكون أجمل من كل اللي تتخيلينه.</p>
+            <p>
+                خليكِ دايم على طبيعتك، ولا تخلين أي أحد يغيّر حلاوة روحك أو يطفّي ضحكتك.
+            </p>
 
-            <p>وشكرًا إنك إنسانة أصيلة، ومن الناس اللي الواحد يفرح إنه عرفهم. استمتعي بيومك يا أسطورة! 🫶</p>
+            <p>
+                تستاهلين كل شيء حلو، وإن شاء الله أيامك الجاية تكون أجمل من كل اللي تتخيلينه.
+            </p>
+
+            <p>
+                وشكرًا إنك إنسانة أصيلة، ومن الناس اللي الواحد يفرح إنه عرفهم. استمتعي بيومك يا أسطورة! 🫶
+            </p>
+
         </div>
 
-        <div class="signature">من خويّك، SFSQ ♡</div>
+        <div class="signature">
+            من خويّك، SFSQ ♡
+        </div>
+
+        <button
+            class="music-control"
+            id="musicButton"
+            onclick="toggleMusic()"
+        >
+            ♫ Pause Music
+        </button>
+
+        <div class="music-status" id="musicStatus">
+            A little melody just for you ♡
+        </div>
+
     </div>
 
-    <div class="footer">A little surprise made with love ♡</div>
+    <div class="footer">
+        A little surprise made with love ♡
+    </div>
 
 </div>
 
 <script>
 const secretCode = "2122";
 
+const music = document.getElementById("birthdayMusic");
+const musicButton = document.getElementById("musicButton");
+const musicStatus = document.getElementById("musicStatus");
+
+let unlocked = false;
+
 function unlock() {
+
+    if (unlocked) return;
+
     const input = document.getElementById("code");
     const error = document.getElementById("error");
 
     if (input.value === secretCode) {
+
+        unlocked = true;
+
         document.getElementById("unlockPanel").classList.add("hidden");
 
         const card = document.getElementById("birthdayCard");
         card.classList.remove("hidden");
 
         createHearts(28);
+
+        music.volume = 0.5;
+
+        music.play().then(() => {
+            musicButton.textContent = "♫ Pause Music";
+            musicStatus.textContent = "Now playing your little birthday melody ♡";
+        }).catch(() => {
+            musicButton.textContent = "♫ Play Music";
+            musicStatus.textContent = "Tap play to hear your birthday melody ♡";
+        });
 
         setTimeout(() => {
             card.scrollIntoView({
@@ -365,51 +526,92 @@ function unlock() {
         }, 250);
 
     } else {
+
         error.textContent = "Hmm... that's not the right code. Try again ♡";
         input.value = "";
         input.focus();
+
+    }
+}
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        music.play().then(() => {
+            musicButton.textContent = "♫ Pause Music";
+            musicStatus.textContent = "Now playing your little birthday melody ♡";
+        }).catch(() => {
+            musicStatus.textContent = "Music could not load. Check the audio file ♡";
+        });
+
+    } else {
+
+        music.pause();
+        musicButton.textContent = "♫ Play Music";
+        musicStatus.textContent = "Music paused ♡";
+
     }
 }
 
 function createHearts(amount) {
+
     const symbols = ["♡", "♥", "✧", "💕", "✦"];
 
     for (let i = 0; i < amount; i++) {
+
         setTimeout(() => {
+
             const heart = document.createElement("span");
 
             heart.className = "particle";
-            heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+            heart.textContent =
+                symbols[Math.floor(Math.random() * symbols.length)];
 
             heart.style.left = Math.random() * 100 + "vw";
-            heart.style.fontSize = (13 + Math.random() * 17) + "px";
-            heart.style.color = ["#e68bad", "#f2a9c4", "#d875a0"][Math.floor(Math.random() * 3)];
+
+            heart.style.fontSize =
+                (13 + Math.random() * 17) + "px";
+
+            heart.style.color =
+                ["#e68bad", "#f2a9c4", "#d875a0"][
+                    Math.floor(Math.random() * 3)
+                ];
 
             document.body.appendChild(heart);
 
             setTimeout(() => heart.remove(), 4200);
+
         }, i * 100);
+
     }
 }
 
-// Enter key unlocks the surprise
 document.getElementById("code").addEventListener("keydown", function(event) {
+
     if (event.key === "Enter") {
         unlock();
     }
+
 });
 
-// Ctrl + Shift + U focuses the code box
 document.addEventListener("keydown", function(event) {
-    if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "u") {
+
+    if (
+        event.ctrlKey &&
+        event.shiftKey &&
+        event.key.toLowerCase() === "u"
+    ) {
+
         event.preventDefault();
 
-        const input = document.getElementById("code");
-
-        if (!document.getElementById("unlockPanel").classList.contains("hidden")) {
-            input.focus();
+        if (!unlocked) {
+            document.getElementById("code").focus();
         }
+
     }
+
 });
 </script>
 
