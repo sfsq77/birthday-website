@@ -336,23 +336,6 @@ button:hover {
     direction: ltr;
 }
 
-.music-btn {
-    margin-top: 22px;
-    padding: 12px 20px;
-    border-radius: 30px;
-    color: white;
-    font-weight: 700;
-    font-size: 14px;
-    background: linear-gradient(135deg, #e994ba, #cf75a1);
-    box-shadow: 0 6px 16px rgba(193, 91, 139, .2);
-}
-
-.music-note {
-    font-size: 12px;
-    color: #b47b96;
-    margin-top: 9px;
-}
-
 .footer {
     margin-top: 20px;
     color: #bd83a0;
@@ -468,7 +451,8 @@ button:hover {
                 وأبيك تعرفين إني موجود دايم إذا احتجتِ أي شيء،
                 سواء تبين أحد يسمع لك، أو تتكلمين،
                 أو حتى تحتاجين أحد يكون جنبك.
-                لا تترددين أبد، أنا هنا لك، ومهما صار تقدرين تعتمدين علي. ♡
+                لا تترددين أبد، أنا هنا لك،
+                ومهما صار تقدرين تعتمدين علي. ♡
             </p>
 
             <p>
@@ -490,18 +474,6 @@ button:hover {
         </div>
 
         <div class="signature">SFSQ ♡</div>
-
-        <button class="music-btn" id="musicButton" onclick="toggleMusic()">
-            ♫ شغّلي أغنيتك
-        </button>
-
-        <p class="music-note" id="musicNote">
-            اضغطي هنا عشان تسمعين لحنك الخاص ♡
-        </p>
-
-        <audio id="birthdayMusic" loop preload="none">
-            <source src="./ayoush-original-birthday-music.wav" type="audio/wav">
-        </audio>
 
         <div class="footer">a little birthday magic ♡</div>
 
@@ -539,35 +511,6 @@ document.getElementById("code").addEventListener("keydown", function(event) {
     if (event.key === "Enter") {
         unlockCard();
     }
-});
-
-const music = document.getElementById("birthdayMusic");
-const musicButton = document.getElementById("musicButton");
-const musicNote = document.getElementById("musicNote");
-
-let musicPlaying = false;
-
-async function toggleMusic() {
-    if (!musicPlaying) {
-        try {
-            await music.play();
-            musicPlaying = true;
-            musicButton.textContent = "Ⅱ وقّفي الأغنية";
-            musicNote.textContent = "استمتعي بلحنك يا عيوش ♡";
-        } catch (error) {
-            musicNote.textContent = "ما قدرنا نشغّل الأغنية، تأكدي من ملف الموسيقى ♡";
-            console.error("Music error:", error);
-        }
-    } else {
-        music.pause();
-        musicPlaying = false;
-        musicButton.textContent = "♫ شغّلي أغنيتك";
-        musicNote.textContent = "اضغطي هنا عشان تسمعين لحنك الخاص ♡";
-    }
-}
-
-music.addEventListener("error", function() {
-    musicNote.textContent = "ما قدرنا نشغّل الأغنية، تأكدي من ملف الموسيقى ♡";
 });
 
 function celebrate() {
