@@ -4,730 +4,273 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Little Pixel World</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>A Little Surprise ♡</title>
 
 <style>
-*{box-sizing:border-box}
-
-:root{
-  --pink:#ff91c8;
-  --light:#ffd9ed;
-  --purple:#9c75db;
-  --dark:#211b39;
-  --night:#17162d;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-body{
-  margin:0;
-  min-height:100vh;
-  background:var(--night);
-  color:white;
-  font-family:'Press Start 2P',monospace;
-  overflow-x:hidden;
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #f7a9c8, #fbd4e5);
+    overflow-x: hidden;
+    padding: 20px;
 }
 
-button,input{font:inherit}
-
-.world{
-  position:relative;
-  min-height:100vh;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at 50% 110%,#754a91 0%,transparent 48%),
-    linear-gradient(#17162d,#292044 65%,#49335f);
+.container {
+    width: 100%;
+    max-width: 390px;
+    text-align: center;
 }
 
-.stars{
-  position:absolute;
-  inset:0;
-  pointer-events:none;
+h1 {
+    color: #a63e69;
+    font-size: 27px;
+    margin-bottom: 12px;
 }
 
-.star{
-  position:absolute;
-  width:3px;
-  height:3px;
-  background:#fff4c8;
-  box-shadow:0 0 8px #fff4c8;
-  animation:twinkle 2s infinite alternate;
+.subtitle {
+    color: #98506e;
+    font-size: 14px;
+    margin-bottom: 30px;
 }
 
-@keyframes twinkle{
-  from{opacity:.25;transform:scale(.7)}
-  to{opacity:1;transform:scale(1.5)}
+.panel {
+    background: rgba(255,255,255,0.72);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 22px;
+    padding: 30px 23px;
+    box-shadow: 0 15px 45px rgba(150, 50, 90, 0.12);
+    backdrop-filter: blur(12px);
 }
 
-.moon{
-  position:absolute;
-  width:75px;
-  height:75px;
-  right:12%;
-  top:9%;
-  background:#ffe6bd;
-  border-radius:50%;
-  box-shadow:0 0 35px #ffe6bd66,0 0 100px #f5c7e355;
+input {
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #efb2ca;
+    border-radius: 12px;
+    background: white;
+    text-align: center;
+    font-size: 23px;
+    letter-spacing: 9px;
+    color: #a63e69;
+    outline: none;
+    margin: 18px 0;
 }
 
-.moon:after{
-  content:"";
-  position:absolute;
-  width:68px;
-  height:68px;
-  background:#27203f;
-  border-radius:50%;
-  left:22px;
-  top:-12px;
+input:focus {
+    border-color: #d85d91;
+    box-shadow: 0 0 0 3px rgba(216,93,145,0.12);
 }
 
-.hill{
-  position:absolute;
-  bottom:0;
-  width:100%;
-  height:160px;
-  background:#30294b;
-  clip-path:polygon(0 45%,20% 12%,42% 45%,65% 10%,100% 43%,100% 100%,0 100%);
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #d9578d;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-.hill.second{
-  height:105px;
-  background:#443258;
-  clip-path:polygon(0 40%,24% 10%,52% 45%,76% 15%,100% 35%,100% 100%,0 100%);
+button:hover {
+    background: #bd4277;
+    transform: translateY(-2px);
 }
 
-.scene{
-  min-height:100vh;
-  position:relative;
-  z-index:2;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:35px 15px 100px;
+.error {
+    color: #c43d65;
+    font-size: 13px;
+    min-height: 18px;
+    margin-top: 12px;
 }
 
-.panel{
-  width:min(100%,510px);
-  padding:28px 20px;
-  text-align:center;
-  background:#24203d;
-  border:4px solid #a88bdb;
-  outline:3px solid #584776;
-  box-shadow:0 0 35px #b17be744,8px 8px 0 #100f20;
+.hidden {
+    display: none;
 }
 
-.eyebrow{
-  color:#d7b7ff;
-  font-size:9px;
-  line-height:2;
+.card {
+    background: #fffafc;
+    border-radius: 18px;
+    padding: 28px 22px;
+    box-shadow: 0 15px 45px rgba(150,50,90,0.15);
+    opacity: 0;
+    transform: translateY(25px) scale(0.94);
 }
 
-h1{
-  font-size:clamp(15px,4vw,23px);
-  line-height:2;
-  color:#ffb8dc;
-  margin:22px 0 12px;
-  text-shadow:3px 3px #8b4d9d;
+.card.show {
+    animation: reveal 0.8s cubic-bezier(.2,.8,.2,1) forwards;
 }
 
-.description{
-  color:#d5c5e7;
-  font-size:10px;
-  line-height:2.3;
+@keyframes reveal {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
 }
 
-.arcade{
-  position:relative;
-  width:205px;
-  height:265px;
-  margin:30px auto 25px;
-  padding:15px;
-  background:#d77db5;
-  border:7px solid #874d94;
-  box-shadow:8px 8px 0 #120f26;
-  border-radius:12px 12px 4px 4px;
+.card h2 {
+    color: #c34e7e;
+    margin-bottom: 22px;
+    font-size: 25px;
 }
 
-.arcade:before{
-  content:"PIXEL CLUB";
-  position:absolute;
-  top:8px;
-  left:0;
-  width:100%;
-  color:#fff2d8;
-  font-size:9px;
+.message {
+    direction: rtl;
+    text-align: right;
+    color: #704357;
+    font-size: 16px;
+    line-height: 2.1;
 }
 
-.game-screen{
-  position:absolute;
-  top:40px;
-  left:13px;
-  right:13px;
-  height:130px;
-  background:#17172e;
-  border:5px solid #f7c3df;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  overflow:hidden;
+.signature {
+    direction: rtl;
+    color: #c34e7e;
+    text-align: center;
+    margin-top: 25px;
+    font-weight: bold;
+    font-size: 16px;
 }
 
-.screen-title{
-  color:#ffb9dc;
-  font-size:10px;
-  text-align:center;
-  line-height:2;
+#cardScreen {
+    display: none;
 }
 
-.pixel-heart{
-  color:#ff8fc9;
-  font-size:30px;
-  animation:heartBeat 1.2s infinite;
+#cardScreen.visible {
+    display: block;
 }
 
-@keyframes heartBeat{
-  50%{transform:scale(1.2)}
+#unlockScreen.fade {
+    animation: fadeAway 0.35s forwards;
 }
 
-.arcade-controls{
-  position:absolute;
-  bottom:17px;
-  left:20px;
-  right:20px;
-  height:50px;
-  display:flex;
-  align-items:center;
-  justify-content:space-around;
+@keyframes fadeAway {
+    to {
+        opacity: 0;
+        transform: scale(0.96);
+    }
 }
 
-.joystick{
-  width:20px;
-  height:20px;
-  border-radius:50%;
-  background:#392e60;
-  box-shadow:0 5px #211b39;
+.footer {
+    color: #98506e;
+    font-size: 11px;
+    margin-top: 22px;
 }
-
-.arcade-button{
-  width:18px;
-  height:18px;
-  background:#fff0b9;
-  border-radius:50%;
-  box-shadow:0 4px #8e537f;
-}
-
-.pixel-button{
-  border:0;
-  padding:15px 20px;
-  background:#ff9bca;
-  color:#382342;
-  font-size:10px;
-  line-height:1.8;
-  box-shadow:5px 5px #a44f89;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.pixel-button:hover{
-  transform:translate(2px,2px);
-  box-shadow:3px 3px #a44f89;
-}
-
-.code-screen{
-  display:none;
-  animation:fadeUp .5s ease both;
-}
-
-.code-input{
-  width:190px;
-  max-width:100%;
-  margin:20px auto 10px;
-  display:block;
-  padding:15px 10px;
-  background:#17172e;
-  color:#ffb8dc;
-  border:2px solid #bd8bce;
-  text-align:center;
-  font-size:22px;
-  letter-spacing:10px;
-  outline:none;
-}
-
-.error{
-  color:#ff9cae;
-  font-size:9px;
-  min-height:24px;
-  line-height:2;
-}
-
-#gameWorld{
-  display:none;
-  animation:fadeUp .9s ease both;
-}
-
-@keyframes fadeUp{
-  from{opacity:0;transform:translateY(20px)}
-  to{opacity:1;transform:translateY(0)}
-}
-
-.garden{
-  position:relative;
-  height:245px;
-  margin:24px 0;
-  overflow:hidden;
-  border:3px solid #9673b9;
-  background:
-    radial-gradient(circle at 70% 30%,#f9c6d8 0 2px,transparent 3px),
-    linear-gradient(#252342 0%,#40315d 70%,#33503f 70%);
-}
-
-.garden-moon{
-  position:absolute;
-  top:25px;
-  right:35px;
-  width:40px;
-  height:40px;
-  border-radius:50%;
-  background:#ffe6b6;
-  box-shadow:0 0 25px #ffe6b6;
-}
-
-.pixel-tree{
-  position:absolute;
-  bottom:36px;
-  left:35px;
-  width:16px;
-  height:90px;
-  background:#745044;
-}
-
-.pixel-tree:before{
-  content:"";
-  position:absolute;
-  width:65px;
-  height:65px;
-  left:-25px;
-  top:-35px;
-  background:#9b65a6;
-  box-shadow:
-    12px -12px #bb7caf,
-    -12px 12px #80558e;
-}
-
-.pixel-flower{
-  position:absolute;
-  bottom:34px;
-  font-size:24px;
-  animation:flowerFloat 3s ease-in-out infinite;
-}
-
-@keyframes flowerFloat{
-  50%{transform:translateY(-10px)}
-}
-
-.firefly{
-  position:absolute;
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  background:#fff3a5;
-  box-shadow:0 0 12px #fff3a5;
-  animation:twinkle 1s infinite alternate;
-}
-
-.letter-wrap{
-  display:none;
-  margin-top:20px;
-  animation:letterAppear 1s cubic-bezier(.2,.8,.2,1) both;
-}
-
-@keyframes letterAppear{
-  0%{opacity:0;transform:translateY(40px) rotateX(15deg) scale(.9)}
-  100%{opacity:1;transform:translateY(0) rotateX(0) scale(1)}
-}
-
-.letter{
-  background:#fff0e5;
-  color:#65405a;
-  padding:25px 20px;
-  border:5px solid #d9a5c4;
-  box-shadow:7px 7px 0 #8b578c;
-  font-family:'Tajawal',sans-serif;
-  direction:rtl;
-  text-align:right;
-  line-height:2.1;
-  font-size:19px;
-}
-
-.letter p{
-  margin:0 0 15px;
-}
-
-.letter-sign{
-  text-align:left;
-  color:#a84f8b;
-  font-weight:800;
-}
-
-.letter-heading{
-  color:#a84f8b;
-  font-size:22px;
-  text-align:center;
-  font-weight:800;
-  margin-bottom:15px;
-}
-
-#particles{
-  position:fixed;
-  inset:0;
-  overflow:hidden;
-  z-index:20;
-  pointer-events:none;
-}
-
-.particle{
-  position:absolute;
-  top:50%;
-  left:50%;
-  font-size:25px;
-  animation:explode 2.5s cubic-bezier(.1,.7,.2,1) forwards;
-}
-
-@keyframes explode{
-  0%{
-    opacity:0;
-    transform:translate(-50%,-50%) scale(.2) rotate(0);
-  }
-  15%{opacity:1}
-  100%{
-    opacity:0;
-    transform:translate(var(--x),var(--y)) scale(1.4) rotate(400deg);
-  }
-}
-
-@media(max-width:480px){
-  .panel{padding:25px 13px}
-  .letter{font-size:18px;padding:18px}
-  .moon{width:55px;height:55px}
-}
-
 </style>
 </head>
 
 <body>
 
-<div class="world">
+<div class="container">
 
-<div class="stars" id="stars"></div>
-<div class="moon"></div>
-<div class="hill"></div>
-<div class="hill second"></div>
+    <section id="unlockScreen">
+        <h1>A Little Surprise ♡</h1>
+        <p class="subtitle">Some things are worth unlocking.</p>
 
-<main class="scene">
+        <div class="panel">
+            <p style="color:#98506e;font-size:14px;">
+                Enter the secret code
+            </p>
 
-<section class="panel" id="startPanel">
+            <input
+                id="code"
+                type="password"
+                maxlength="4"
+                inputmode="numeric"
+                placeholder="••••"
+                autocomplete="off"
+            >
 
-<div class="eyebrow">INSERT COIN · PLAYER 01</div>
+            <button onclick="unlock()">Unlock ♡</button>
+            <p class="error" id="error"></p>
+        </div>
+    </section>
 
-<h1>THE LITTLE<br>PIXEL WORLD</h1>
+    <section id="cardScreen">
+        <div class="card" id="birthdayCard">
+            <h2>عيد ميلاد سعيد ♡</h2>
 
-<div class="description">
-A tiny world has something waiting for you...
-</div>
+            <div class="message">
+                يا عيوش، كل عام وأنتِ بخير يا أحلى هوم قيرل! 💗
 
-<div class="arcade">
+                <br><br>
 
-<div class="game-screen">
-<div class="screen-title">PRESS START</div>
-<div class="pixel-heart">♥</div>
-<div style="font-size:8px;color:#d9c6ec">NEW GAME?</div>
-</div>
+                أتمنى لك سنة مليانة ضحك ووناسة وذكريات حلوة، وتتحقق فيها كل الأشياء اللي تتمنينها.
 
-<div class="arcade-controls">
-<div class="joystick"></div>
-<div class="arcade-button"></div>
-<div class="arcade-button"></div>
-</div>
+                <br><br>
 
-</div>
+                خليكِ دايم على طبيعتك، ولا تخلين أي أحد يغيّر حلاوة روحك أو يطفّي ضحكتك.
 
-<button class="pixel-button" onclick="startGame()">
-START GAME ▶
-</button>
+                <br><br>
 
-<div class="eyebrow" style="margin-top:25px">
-A SMALL WORLD · A BIG SURPRISE
-</div>
+                تستاهلين كل شيء حلو، وإن شاء الله أيامك الجاية تكون أجمل من كل اللي تتخيلينه.
 
-</section>
+                <br><br>
 
-<section class="panel code-screen" id="codePanel">
+                وشكرًا إنك إنسانة أصيلة، ومن الناس اللي الواحد يفرح إنه عرفهم. استمتعي بيومك يا أسطورة! 🫶
+            </div>
 
-<div class="eyebrow">LEVEL 01 · SECRET ACCESS</div>
+            <div class="signature">
+                من خويّك، SFSQ ♡
+            </div>
+        </div>
+    </section>
 
-<h1>ONE LITTLE<br>SECRET...</h1>
-
-<div class="description">
-Enter the magic number to continue.
-</div>
-
-<div style="font-size:40px;margin:25px">🔐</div>
-
-<input
-class="code-input"
-id="code"
-type="password"
-maxlength="4"
-inputmode="numeric"
-placeholder="••••"
-autocomplete="off"
->
-
-<button class="pixel-button" onclick="checkCode()">
-UNLOCK WORLD
-</button>
-
-<div class="error" id="error"></div>
-
-</section>
-
-<section class="panel" id="gameWorld">
-
-<div class="eyebrow">LEVEL COMPLETE · WELCOME</div>
-
-<h1>WELCOME TO<br>YOUR LITTLE WORLD</h1>
-
-<div class="description">
-Take a little look around...
-</div>
-
-<div class="garden" id="garden">
-
-<div class="garden-moon"></div>
-<div class="pixel-tree"></div>
-
-<div class="pixel-flower" style="left:25%;animation-delay:.2s">🌸</div>
-<div class="pixel-flower" style="left:48%;animation-delay:1s">🌷</div>
-<div class="pixel-flower" style="left:75%;animation-delay:.5s">🌼</div>
+    <p class="footer">A little surprise made with love ♡</p>
 
 </div>
-
-<button class="pixel-button" id="letterButton" onclick="openLetter()">
-OPEN YOUR LITTLE LETTER ♡
-</button>
-
-<div class="letter-wrap" id="letterWrap">
-
-<div class="letter">
-
-<div class="letter-heading">رسالة صغيرة لكِ ♡</div>
-
-<p>
-يا عيوش، كل عام وأنتِ بخير يا أحلى هوم قيرل! 💗
-</p>
-
-<p>
-أتمنى لك سنة مليانة ضحك ووناسة وذكريات حلوة،
-وتتحقق فيها كل الأشياء اللي تتمنينها.
-</p>
-
-<p>
-خليكِ دايم على طبيعتك، ولا تخلين أي أحد يغيّر
-حلاوة روحك أو يطفّي ضحكتك.
-</p>
-
-<p>
-تستاهلين كل شيء حلو، وإن شاء الله أيامك الجاية
-تكون أجمل من كل اللي تتخيلينه.
-</p>
-
-<p>
-وشكرًا إنك إنسانة أصيلة، ومن الناس اللي الواحد
-يفرح إنه عرفهم. استمتعي بيومك يا أسطورة! 🫶
-</p>
-
-<div class="letter-sign">
-من خويّك، SFSQ ♡
-</div>
-
-</div>
-</div>
-
-<div class="eyebrow" style="margin-top:22px">
-THANKS FOR PLAYING ♡
-</div>
-
-</section>
-
-</main>
-</div>
-
-<div id="particles"></div>
 
 <script>
+const SECRET_CODE = "2122";
 
-/* BACKGROUND STARS */
+function unlock() {
+    const input = document.getElementById("code");
+    const error = document.getElementById("error");
 
-const stars = document.getElementById("stars");
+    if (input.value === SECRET_CODE) {
+        const screen = document.getElementById("unlockScreen");
+        screen.classList.add("fade");
 
-for(let i=0;i<85;i++){
-  const star=document.createElement("div");
-  star.className="star";
-  star.style.left=Math.random()*100+"%";
-  star.style.top=Math.random()*100+"%";
-  star.style.animationDelay=Math.random()*3+"s";
-  stars.appendChild(star);
-}
+        setTimeout(() => {
+            screen.style.display = "none";
 
-/* SECRET CODE */
+            const cardScreen = document.getElementById("cardScreen");
+            cardScreen.classList.add("visible");
 
-const SECRET_CODE="2122";
+            document.getElementById("birthdayCard")
+                .classList.add("show");
+        }, 350);
 
-/* START GAME */
-
-function startGame(){
-
-  document.getElementById("startPanel").style.display="none";
-
-  const codePanel=document.getElementById("codePanel");
-
-  codePanel.style.display="block";
-
-  document.getElementById("code").focus();
-}
-
-/* CHECK CODE */
-
-function checkCode(){
-
-  const input=document.getElementById("code");
-  const error=document.getElementById("error");
-
-  if(input.value.trim()!==SECRET_CODE){
-
-    error.textContent="NOT QUITE... TRY AGAIN";
-    input.value="";
-    input.focus();
-
-    return;
-  }
-
-  error.textContent="";
-
-  pixelExplosion();
-
-  const codePanel=document.getElementById("codePanel");
-
-  codePanel.style.transition="opacity .4s ease, transform .4s ease";
-  codePanel.style.opacity="0";
-  codePanel.style.transform="scale(.9)";
-
-  setTimeout(()=>{
-
-    codePanel.style.display="none";
-
-    const gameWorld=document.getElementById("gameWorld");
-    gameWorld.style.display="block";
-
-    createFireflies();
-
-  },450);
-}
-
-/* ENTER TO SUBMIT */
-
-document.getElementById("code").addEventListener("keydown",e=>{
-  if(e.key==="Enter")checkCode();
-});
-
-/* SECRET SHORTCUT */
-
-document.addEventListener("keydown",e=>{
-  if(e.ctrlKey && e.shiftKey && e.key.toLowerCase()==="u"){
-    e.preventDefault();
-
-    const codePanel=document.getElementById("codePanel");
-
-    if(codePanel.style.display==="block"){
-      document.getElementById("code").focus();
+    } else {
+        error.textContent = "Wrong code. Try again ♡";
+        input.value = "";
+        input.focus();
     }
-  }
+}
+
+document.getElementById("code").addEventListener("keydown", function(e) {
+    if (e.key === "Enter") unlock();
 });
 
-/* PIXEL EXPLOSION */
-
-function pixelExplosion(){
-
-  const layer=document.getElementById("particles");
-
-  const decorations=["🌸","🦋","✨","💗","🌷","⭐","🌼","✦"];
-
-  for(let i=0;i<65;i++){
-
-    const particle=document.createElement("div");
-
-    particle.className="particle";
-
-    particle.textContent=
-      decorations[Math.floor(Math.random()*decorations.length)];
-
-    const angle=Math.random()*Math.PI*2;
-    const distance=120+Math.random()*380;
-
-    particle.style.setProperty(
-      "--x",
-      Math.cos(angle)*distance+"px"
-    );
-
-    particle.style.setProperty(
-      "--y",
-      Math.sin(angle)*distance+"px"
-    );
-
-    layer.appendChild(particle);
-
-    setTimeout(()=>particle.remove(),2700);
-  }
-}
-
-/* FIREFLIES */
-
-function createFireflies(){
-
-  const garden=document.getElementById("garden");
-
-  for(let i=0;i<24;i++){
-
-    const firefly=document.createElement("div");
-
-    firefly.className="firefly";
-
-    firefly.style.left=Math.random()*95+"%";
-    firefly.style.top=Math.random()*90+"%";
-    firefly.style.animationDelay=Math.random()*2+"s";
-
-    garden.appendChild(firefly);
-  }
-}
-
-/* OPEN LETTER */
-
-function openLetter(){
-
-  const button=document.getElementById("letterButton");
-  const letter=document.getElementById("letterWrap");
-
-  button.style.display="none";
-
-  pixelExplosion();
-
-  setTimeout(()=>{
-    letter.style.display="block";
-  },180);
-}
-
+document.addEventListener("keydown", function(e) {
+    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "u") {
+        e.preventDefault();
+        const input = document.getElementById("code");
+        if (document.getElementById("unlockScreen").style.display !== "none") {
+            input.focus();
+        }
+    }
+});
 </script>
 
 </body>
