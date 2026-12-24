@@ -4,45 +4,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Surprise ♡</title>
+<title>عيد ميلاد عيوش ♡</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
 
 <style>
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
 }
 
 body {
     min-height: 100vh;
     background: #ffdae8;
-    color: #75475d;
     font-family: 'Quicksand', sans-serif;
+    color: #75475d;
     overflow-x: hidden;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    background:
-        radial-gradient(circle at 15% 20%, #fff4f8 0 2px, transparent 3px),
-        radial-gradient(circle at 80% 70%, #fff4f8 0 2px, transparent 3px);
-    background-size: 45px 45px;
-    opacity: .55;
-    pointer-events: none;
 }
 
 .blossom {
     position: fixed;
-    top: -25px;
-    right: -35px;
+    top: -20px;
+    right: -30px;
     width: 230px;
     max-width: 48vw;
-    z-index: 0;
     pointer-events: none;
     animation: blossomFloat 5s ease-in-out infinite;
 }
@@ -52,38 +38,36 @@ body::before {
 }
 
 .page {
-    position: relative;
-    z-index: 2;
     min-height: 100vh;
     display: flex;
-    justify-content: center;
     align-items: center;
-    padding: 30px 16px;
+    justify-content: center;
+    padding: 25px 15px;
+    position: relative;
+    z-index: 2;
 }
 
-.panel {
-    width: min(440px, 100%);
+.panel, #birthday {
+    width: min(550px, 100%);
     padding: 35px 25px;
-    background: rgba(255, 248, 251, .85);
-    border: 1px solid rgba(255,255,255,.9);
+    background: rgba(255, 248, 251, .9);
+    border: 1px solid white;
     border-radius: 25px;
-    box-shadow: 0 15px 50px rgba(167, 94, 125, .13);
+    box-shadow: 0 15px 55px rgba(167, 94, 125, .15);
     text-align: center;
-    backdrop-filter: blur(12px);
 }
 
 .small-label {
     font-size: 11px;
     letter-spacing: 4px;
-    text-transform: uppercase;
     color: #c17b9b;
     margin-bottom: 15px;
 }
 
 h1 {
-    font-size: 29px;
     color: #a9577b;
-    margin-bottom: 10px;
+    font-size: 29px;
+    margin-bottom: 12px;
 }
 
 .subtitle {
@@ -93,7 +77,7 @@ h1 {
 }
 
 .lock {
-    font-size: 42px;
+    font-size: 45px;
     margin: 12px 0 18px;
 }
 
@@ -103,18 +87,12 @@ input {
     border: 1px solid #efc2d5;
     border-radius: 13px;
     outline: none;
-    background: #fff;
+    background: white;
     color: #92516f;
     text-align: center;
     letter-spacing: 9px;
     font-size: 22px;
-    font-family: inherit;
     margin-bottom: 15px;
-}
-
-input:focus {
-    border-color: #cf85a7;
-    box-shadow: 0 0 0 3px #f8dce8;
 }
 
 button {
@@ -144,13 +122,6 @@ button:hover {
 
 #birthday {
     display: none;
-    width: min(560px, 100%);
-    padding: 35px 26px;
-    background: rgba(255, 248, 251, .92);
-    border: 1px solid white;
-    border-radius: 27px;
-    box-shadow: 0 20px 65px rgba(167, 94, 125, .17);
-    text-align: center;
     animation: cardOpen 1s ease both;
 }
 
@@ -171,11 +142,10 @@ button:hover {
 }
 
 .kitty {
-    display: block;
     width: 135px;
-    height: auto;
     max-height: 160px;
     object-fit: contain;
+    display: block;
     margin: 0 auto 15px;
     animation: kittyFloat 3s ease-in-out infinite;
 }
@@ -196,7 +166,6 @@ button:hover {
     font-size: 21px;
     line-height: 2;
     color: #75475d;
-    text-align: center;
 }
 
 .message p {
@@ -209,16 +178,22 @@ button:hover {
     font-size: 17px;
 }
 
-.music-button {
+.music-link {
+    display: inline-block;
     margin-top: 25px;
+    padding: 12px 22px;
+    border-radius: 30px;
     background: #b96e91;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .25s;
 }
 
-.music-status {
-    font-size: 11px;
-    color: #aa8195;
-    margin-top: 12px;
-    min-height: 18px;
+.music-link:hover {
+    background: #a9577b;
+    transform: translateY(-2px);
 }
 
 .footer {
@@ -264,7 +239,7 @@ button:hover {
 <div class="page">
 
     <main class="panel" id="lockPanel">
-        <div class="small-label">A little something for you</div>
+        <div class="small-label">A LITTLE SOMETHING FOR YOU</div>
         <div class="lock">🔐</div>
         <h1>Someone has a surprise ♡</h1>
         <p class="subtitle">A tiny secret is waiting to be opened.</p>
@@ -324,13 +299,14 @@ button:hover {
 
         <div class="signature">من خويّك، SFSQ ♡</div>
 
-        <button class="music-button" id="musicButton" onclick="toggleMusic()">
-            ♫ Play Music
-        </button>
-
-        <div class="music-status" id="musicStatus">
-            A little melody for your day ♡
-        </div>
+        <a
+            class="music-link"
+            href="./birthday-song.wave"
+            target="_blank"
+            rel="noopener"
+        >
+            ♫ Listen to the birthday song
+        </a>
 
         <div class="footer">YOU DESERVE ALL THE HAPPINESS</div>
 
@@ -338,15 +314,7 @@ button:hover {
 
 </div>
 
-<audio id="birthdayMusic" loop preload="auto">
-    <source src="./birthday-song.wave" type="audio/wav">
-</audio>
-
 <script>
-const music = document.getElementById("birthdayMusic");
-const musicButton = document.getElementById("musicButton");
-const musicStatus = document.getElementById("musicStatus");
-
 function unlockCard() {
     const code = document.getElementById("secretCode").value;
     const error = document.getElementById("error");
@@ -362,7 +330,6 @@ function unlockCard() {
     window.scrollTo({ top: 0, behavior: "smooth" });
 
     createCelebration();
-    playMusic();
 }
 
 document.getElementById("secretCode").addEventListener("keydown", function(event) {
@@ -376,36 +343,6 @@ document.addEventListener("keydown", function(event) {
         event.preventDefault();
         document.getElementById("secretCode").focus();
     }
-});
-
-function playMusic() {
-    music.volume = 0.5;
-
-    music.play().then(() => {
-        musicButton.textContent = "♫ Pause Music";
-        musicStatus.textContent = "Playing your little birthday melody ♡";
-    }).catch(() => {
-        musicButton.textContent = "♫ Play Music";
-        musicStatus.textContent = "Tap the button to play your music ♡";
-    });
-}
-
-function toggleMusic() {
-    if (music.paused) {
-        playMusic();
-    } else {
-        music.pause();
-        musicButton.textContent = "♫ Play Music";
-        musicStatus.textContent = "Music paused ♡";
-    }
-}
-
-music.addEventListener("error", () => {
-    musicStatus.textContent = "Could not find birthday-song.wave. Check the file name ♡";
-});
-
-music.addEventListener("canplay", () => {
-    musicStatus.textContent = "Your birthday melody is ready ♡";
 });
 
 function createCelebration() {
