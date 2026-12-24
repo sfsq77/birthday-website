@@ -86,7 +86,7 @@ body::before {
 .small-label {
     font-family: 'Baloo 2', sans-serif;
     font-size: 13px;
-    letter-spacing: 3px;
+    letter-spacing: 2px;
     color: #c47a9e;
     margin-bottom: 12px;
 }
@@ -309,7 +309,23 @@ button:hover {
 }
 
 .message p {
-    margin: 12px 0;
+    margin: 13px 0;
+}
+
+.final-message {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 1.3s ease, transform 1.3s ease;
+    margin-top: 24px;
+    padding: 17px 12px;
+    border-top: 1px solid #edbfd3;
+    color: #bd638e;
+    font-weight: 700;
+}
+
+.final-message.show {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .signature {
@@ -403,7 +419,7 @@ button:hover {
 
     <section class="panel" id="birthday">
 
-        <div class="small-label">A SPECIAL DAY FOR SOMEONE SPECIAL</div>
+        <div class="small-label">يوم مميز لشخص مميز</div>
 
         <div class="kitty-area">
             <div class="kitty-head">
@@ -423,41 +439,68 @@ button:hover {
         <h1 class="birthday-title">كل عام وأنتِ بخير يا عيوش! 🎂</h1>
 
         <div class="message">
-            <p>يا عيوش، كل عام وأنتِ بخير يا قلبي! 💗</p>
 
             <p>
-                عسى سنتك الجديدة تكون مليانة ضحك وفرح وأيام حلوة،
-                وتتحقق فيها كل الأشياء اللي تتمنينها.
+                يا عيوش، كل عام وأنتِ بخير يا قلبي! 💗
+                أتمنى لك يوم يشبهك، حلو ومليان فرح وضحكات.
             </p>
 
             <p>
-                لا تتغيرين أبد، خليكِ على طبيعتك الحلوة،
-                وعلى ضحكتك اللي تخلّي كل شيء ألطف.
+                أتمنى تكون سنتك الجديدة بداية لأشياء أجمل،
+                وتكون مليانة لحظات حلوة وذكريات ما تنسينها،
+                وتتحقق فيها كل الأمنيات اللي ببالك، وحدة ورا الثانية.
             </p>
 
             <p>
-                تستاهلين كل خير، وأتمنى لك أيام تجي أحلى من اللي تتخيلينها،
-                وذكريات تضحكين كل ما تذكرتيها.
+                وأتمنى ما تفقدين أبد الأشياء اللي تميزك،
+                عفويتك، وضحكتك، وروحك الحلوة.
+                خليك دايم على طبيعتك، لأنك كذا أحلى.
             </p>
 
             <p>
-                ومهما قلت، ما يوفيك حقك. انبسطي بيومك،
-                وعيشيه على كيفك، لأن اليوم يومك! 🫶
+                وحتى لو مرت عليك أيام صعبة،
+                أتمنى تلقين دايم شيء يفرّح قلبك،
+                وتتذكرين إن الأيام الحلوة جاية بإذن الله.
+                تستاهلين كل خير وكل فرحة بالدنيا.
             </p>
+
+            <p>
+                وأبيك تعرفين إني موجود دايم إذا احتجتِ أي شيء،
+                سواء تبين أحد يسمع لك، أو تتكلمين،
+                أو حتى تحتاجين أحد يكون جنبك.
+                لا تترددين أبد، أنا هنا لك، ومهما صار تقدرين تعتمدين علي. ♡
+            </p>
+
+            <p>
+                شكرًا لأنك أنتِ، وأتمنى من قلبي إن هالسنة
+                تكون من أجمل سنوات عمرك،
+                وتعيشين فيها أشياء تسعدك قد ما تستاهلين وأكثر.
+            </p>
+
+            <p>
+                كل عام وأنتِ بخير يا عيوش،
+                وعسى أيامك كلها سعادة وراحة بال. 🦋
+            </p>
+
+        </div>
+
+        <div class="final-message" id="finalMessage">
+            وبالمناسبة... أتمنى هالمفاجأة تصير ذكرى حلوة
+            تبتسمين كل ما تذكرتيها. ♡
         </div>
 
         <div class="signature">SFSQ ♡</div>
 
         <button class="music-btn" id="musicButton" onclick="toggleMusic()">
-            ♫ Play your birthday song
+            ♫ شغّلي أغنيتك
         </button>
 
         <p class="music-note" id="musicNote">
-            اضغطي لتشغيل الأغنية ♡
+            اضغطي هنا عشان تسمعين لحنك الخاص ♡
         </p>
 
         <audio id="birthdayMusic" loop preload="none">
-            <source src="./birthday-song.wav" type="audio/wav">
+            <source src="./ayoush-original-birthday-music.wav" type="audio/wav">
         </audio>
 
         <div class="footer">a little birthday magic ♡</div>
@@ -480,6 +523,11 @@ function unlockCard() {
         birthday.classList.add("show");
 
         celebrate();
+
+        setTimeout(() => {
+            document.getElementById("finalMessage").classList.add("show");
+        }, 9000);
+
     } else {
         error.textContent = "مو هذا الرقم، جربي مرة ثانية ♡";
         input.value = "";
@@ -504,22 +552,22 @@ async function toggleMusic() {
         try {
             await music.play();
             musicPlaying = true;
-            musicButton.textContent = "Ⅱ Pause your birthday song";
-            musicNote.textContent = "Enjoy your little birthday song ♡";
+            musicButton.textContent = "Ⅱ وقّفي الأغنية";
+            musicNote.textContent = "استمتعي بلحنك يا عيوش ♡";
         } catch (error) {
-            musicNote.textContent = "Couldn't load the song. Check birthday-song.wav ♡";
+            musicNote.textContent = "ما قدرنا نشغّل الأغنية، تأكدي من ملف الموسيقى ♡";
             console.error("Music error:", error);
         }
     } else {
         music.pause();
         musicPlaying = false;
-        musicButton.textContent = "♫ Play your birthday song";
-        musicNote.textContent = "اضغطي لتشغيل الأغنية ♡";
+        musicButton.textContent = "♫ شغّلي أغنيتك";
+        musicNote.textContent = "اضغطي هنا عشان تسمعين لحنك الخاص ♡";
     }
 }
 
 music.addEventListener("error", function() {
-    musicNote.textContent = "Couldn't load the song. Check birthday-song.wav ♡";
+    musicNote.textContent = "ما قدرنا نشغّل الأغنية، تأكدي من ملف الموسيقى ♡";
 });
 
 function celebrate() {
