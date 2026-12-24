@@ -24,24 +24,33 @@ body {
     overflow-x: hidden;
 }
 
-/* CHERRY BLOSSOM CORNER */
+/* BLOSSOMS IN THE CORNERS */
 .blossom {
     position: fixed;
-    top: -18px;
-    right: -35px;
-    width: min(440px, 75vw);
+    top: -25px;
+    width: min(330px, 55vw);
     height: auto;
     z-index: 0;
     pointer-events: none;
-    mix-blend-mode: screen;
+    mix-blend-mode: multiply;
     opacity: 0.95;
+}
+
+.blossom.left {
+    left: -75px;
+    transform: rotate(-25deg);
+}
+
+.blossom.right {
+    right: -65px;
+    transform: scaleX(-1) rotate(-20deg);
 }
 
 .container {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 390px;
+    max-width: 410px;
     text-align: center;
 }
 
@@ -58,7 +67,7 @@ h1 {
 }
 
 .panel {
-    background: rgba(255,255,255,0.78);
+    background: rgba(255,255,255,0.82);
     border: 1px solid white;
     border-radius: 22px;
     padding: 30px 23px;
@@ -82,7 +91,6 @@ input {
 
 input:focus {
     border-color: #d85d91;
-    box-shadow: 0 0 0 3px rgba(216,93,145,0.12);
 }
 
 button {
@@ -110,7 +118,7 @@ button:hover {
     margin-top: 12px;
 }
 
-/* BIRTHDAY CARD */
+/* CARD */
 #cardScreen {
     display: none;
 }
@@ -122,8 +130,8 @@ button:hover {
 .card {
     position: relative;
     background: #fffafd;
-    border-radius: 20px;
-    padding: 25px 22px 28px;
+    border-radius: 22px;
+    padding: 30px 22px;
     box-shadow: 0 15px 45px rgba(150,50,90,0.16);
     opacity: 0;
     transform: translateY(25px) scale(0.94);
@@ -141,40 +149,94 @@ button:hover {
     }
 }
 
-/* HELLO KITTY */
-.kitty {
-    display: block;
-    width: 190px;
-    max-width: 75%;
-    height: auto;
-    margin: 0 auto 12px;
+/* CARD TOP */
+.card-top {
+    position: relative;
+    min-height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.card-top h2 {
+    color: #c34e7e;
+    font-size: 24px;
+    padding-right: 95px;
+    text-align: center;
+}
+
+/* MAIN HELLO KITTY - TOP RIGHT */
+.main-kitty {
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    object-fit: contain;
+    right: -5px;
+    top: -15px;
+    mix-blend-mode: multiply;
     opacity: 0;
-    transform: translateY(15px) scale(0.85);
+    transform: scale(.7) rotate(8deg);
 }
 
-.card.show .kitty {
-    animation: kittyArrive 0.8s 0.25s ease-out forwards;
+.card.show .main-kitty {
+    animation: kittyPop .8s .3s ease-out forwards;
 }
 
-@keyframes kittyArrive {
+@keyframes kittyPop {
     to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: scale(1) rotate(0);
     }
 }
 
-.card h2 {
-    color: #c34e7e;
-    margin-bottom: 20px;
-    font-size: 25px;
+/* SMALL HELLO KITTY DECORATIONS */
+.kitty-decoration {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    opacity: 0;
+    pointer-events: none;
 }
 
+.kitty-one {
+    left: -10px;
+    top: 135px;
+    transform: rotate(-12deg) scale(.6);
+}
+
+.kitty-two {
+    right: -8px;
+    bottom: 100px;
+    transform: rotate(12deg) scale(.6);
+}
+
+.card.show .kitty-one {
+    animation: decorationPop .7s .7s forwards;
+}
+
+.card.show .kitty-two {
+    animation: decorationPop .7s 1s forwards;
+}
+
+@keyframes decorationPop {
+    to {
+        opacity: .9;
+        transform: rotate(0) scale(1);
+    }
+}
+
+/* MESSAGE */
 .message {
     direction: rtl;
     text-align: right;
     color: #704357;
     font-size: 16px;
     line-height: 2.1;
+    position: relative;
+    z-index: 1;
 }
 
 .signature {
@@ -193,29 +255,44 @@ button:hover {
 }
 
 #unlockScreen.fade {
-    animation: fadeAway 0.35s forwards;
+    animation: fadeAway .35s forwards;
 }
 
 @keyframes fadeAway {
     to {
         opacity: 0;
-        transform: scale(0.96);
+        transform: scale(.96);
     }
 }
 
 @media (max-width: 480px) {
     .blossom {
-        width: 310px;
-        right: -55px;
-        top: -5px;
+        width: 230px;
+    }
+
+    .blossom.left {
+        left: -65px;
+    }
+
+    .blossom.right {
+        right: -65px;
     }
 
     .container {
-        margin-top: 65px;
+        margin-top: 55px;
     }
 
     .card {
-        padding: 22px 17px;
+        padding: 24px 17px;
+    }
+
+    .main-kitty {
+        width: 100px;
+        height: 100px;
+    }
+
+    .card-top h2 {
+        font-size: 21px;
     }
 }
 </style>
@@ -223,21 +300,23 @@ button:hover {
 
 <body>
 
-<!-- CHERRY BLOSSOM IMAGE -->
-<img
-    class="blossom"
-    src="./cherry-blossom.webp"
-    alt=""
->
+<!-- BLOSSOMS -->
+<img class="blossom left"
+src="./cherry-blossom.webp" alt="">
+
+<img class="blossom right"
+src="./cherry-blossom.webp" alt="">
 
 <div class="container">
 
-    <!-- SECRET UNLOCK -->
+    <!-- SECRET CODE -->
     <section id="unlockScreen">
+
         <h1>A Little Surprise ♡</h1>
         <p class="subtitle">Some things are worth unlocking.</p>
 
         <div class="panel">
+
             <p style="color:#98506e;font-size:14px;">
                 Enter the secret code
             </p>
@@ -252,23 +331,44 @@ button:hover {
             >
 
             <button onclick="unlock()">Unlock ♡</button>
+
             <p class="error" id="error"></p>
+
         </div>
     </section>
 
-    <!-- BIRTHDAY CARD -->
+    <!-- BIRTHDAY MESSAGE -->
     <section id="cardScreen">
+
         <div class="card" id="birthdayCard">
 
+            <div class="card-top">
+
+                <h2>عيد ميلاد سعيد ♡</h2>
+
+                <img
+                    class="main-kitty"
+                    src="./hello-kitty.webp"
+                    alt="Hello Kitty"
+                >
+
+            </div>
+
+            <!-- EXTRA HELLO KITTY DECORATIONS -->
             <img
-                class="kitty"
+                class="kitty-decoration kitty-one"
                 src="./hello-kitty.webp"
-                alt="Hello Kitty"
+                alt=""
             >
 
-            <h2>عيد ميلاد سعيد ♡</h2>
+            <img
+                class="kitty-decoration kitty-two"
+                src="./hello-kitty.webp"
+                alt=""
+            >
 
             <div class="message">
+
                 يا عيوش، كل عام وأنتِ بخير يا أحلى هوم قيرل! 💗
 
                 <br><br>
@@ -286,6 +386,7 @@ button:hover {
                 <br><br>
 
                 وشكرًا إنك إنسانة أصيلة، ومن الناس اللي الواحد يفرح إنه عرفهم. استمتعي بيومك يا أسطورة! 🫶
+
             </div>
 
             <div class="signature">
@@ -303,19 +404,22 @@ button:hover {
 const SECRET_CODE = "2122";
 
 function unlock() {
+
     const input = document.getElementById("code");
     const error = document.getElementById("error");
 
     if (input.value === SECRET_CODE) {
 
         const screen = document.getElementById("unlockScreen");
+
         screen.classList.add("fade");
 
         setTimeout(() => {
+
             screen.style.display = "none";
 
-            const cardScreen = document.getElementById("cardScreen");
-            cardScreen.classList.add("visible");
+            document.getElementById("cardScreen")
+                .classList.add("visible");
 
             document.getElementById("birthdayCard")
                 .classList.add("show");
@@ -323,23 +427,34 @@ function unlock() {
         }, 350);
 
     } else {
+
         error.textContent = "Wrong code. Try again ♡";
         input.value = "";
         input.focus();
+
     }
 }
 
-document.getElementById("code").addEventListener("keydown", function(e) {
+document.getElementById("code")
+.addEventListener("keydown", function(e) {
     if (e.key === "Enter") unlock();
 });
 
 document.addEventListener("keydown", function(e) {
-    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "u") {
+
+    if (
+        e.ctrlKey &&
+        e.shiftKey &&
+        e.key.toLowerCase() === "u"
+    ) {
         e.preventDefault();
 
         const input = document.getElementById("code");
 
-        if (document.getElementById("unlockScreen").style.display !== "none") {
+        if (
+            document.getElementById("unlockScreen")
+            .style.display !== "none"
+        ) {
             input.focus();
         }
     }
