@@ -1,451 +1,428 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Ayoush ♡</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>عيد ميلاد عيوش ♡</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap');
+
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 body {
     min-height: 100vh;
-    font-family: 'Quicksand', sans-serif;
-    color: #965c79;
     overflow-x: hidden;
+    font-family: 'Cairo', sans-serif;
     background:
-        radial-gradient(circle at 15% 15%, #fff9fc 0 3%, transparent 25%),
-        radial-gradient(circle at 85% 75%, #f7aeca 0 3%, transparent 30%),
-        linear-gradient(135deg, #ffe7f0, #ffc8df, #ffeaf3);
+        radial-gradient(ellipse at 15% 15%, #fff5fa 0%, transparent 35%),
+        radial-gradient(ellipse at 85% 80%, #ffc3df 0%, transparent 40%),
+        linear-gradient(135deg, #ffd8e9, #ffb9d8, #ffe6f1);
+    color: #874b68;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    position: relative;
 }
 
-.world {
+body::before {
+    content: "";
     position: fixed;
     inset: 0;
-    overflow: hidden;
+    pointer-events: none;
+    opacity: .22;
+    background-image: radial-gradient(#fff 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+}
+
+.decoration {
+    position: fixed;
     pointer-events: none;
     z-index: 0;
+    animation: float 5s ease-in-out infinite;
 }
 
-.world-item {
-    position: absolute;
-    animation: drift 7s ease-in-out infinite;
-    opacity: .75;
-    user-select: none;
-}
+.d1 { top: 8%; left: 7%; font-size: 35px; }
+.d2 { top: 18%; right: 8%; font-size: 28px; animation-delay: 1s; }
+.d3 { bottom: 12%; left: 12%; font-size: 32px; animation-delay: 2s; }
+.d4 { bottom: 17%; right: 9%; font-size: 38px; animation-delay: .5s; }
+.d5 { top: 48%; left: 3%; font-size: 22px; animation-delay: 1.5s; }
+.d6 { top: 65%; right: 4%; font-size: 24px; animation-delay: 2.5s; }
 
-@keyframes drift {
+@keyframes float {
     0%, 100% { transform: translateY(0) rotate(-5deg); }
-    50% { transform: translateY(-18px) rotate(6deg); }
+    50% { transform: translateY(-18px) rotate(7deg); }
 }
 
-.bow {
-    color: #ed8caf;
-    font-size: 55px;
-}
-
-.heart {
-    color: #f18eb6;
-    font-size: 30px;
-}
-
-.star {
-    color: #fff;
-    font-size: 28px;
-    text-shadow: 0 0 12px white;
-}
-
-.cloud {
-    width: 110px;
-    height: 40px;
-    background: rgba(255,255,255,.55);
-    border-radius: 50px;
-    filter: blur(1px);
-}
-
-.cloud::before,
-.cloud::after {
-    content: "";
-    position: absolute;
-    background: inherit;
-    border-radius: 50%;
-}
-
-.cloud::before {
-    width: 45px;
-    height: 45px;
-    top: -20px;
-    left: 18px;
-}
-
-.cloud::after {
-    width: 55px;
-    height: 55px;
-    top: -27px;
-    right: 15px;
-}
-
-.page {
+.container {
+    width: 100%;
+    max-width: 470px;
     position: relative;
     z-index: 2;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 30px 16px;
 }
 
-.panel,
-#birthday {
-    width: min(540px, 100%);
-    background: rgba(255, 250, 253, .78);
-    border: 2px solid rgba(255,255,255,.9);
+.panel {
+    background: rgba(255, 255, 255, .65);
+    border: 2px solid rgba(255,255,255,.8);
     border-radius: 30px;
-    padding: 38px 28px;
+    padding: 32px 24px;
     text-align: center;
-    box-shadow: 0 20px 70px rgba(194, 105, 147, .18);
-    backdrop-filter: blur(16px);
+    box-shadow: 0 20px 60px rgba(173, 75, 119, .15);
+    backdrop-filter: blur(14px);
+    animation: appear .9s ease both;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(25px) scale(.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .small-label {
-    color: #d28aa9;
-    font-size: 10px;
-    letter-spacing: 5px;
-    margin-bottom: 20px;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: #c47a9e;
+    margin-bottom: 12px;
 }
 
-.lock {
+h1 {
+    font-size: clamp(27px, 7vw, 37px);
+    color: #bd638e;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #a76d89;
+    margin-bottom: 25px;
+}
+
+.lock-icon {
     font-size: 48px;
-    margin-bottom: 18px;
-    animation: lockFloat 3s ease-in-out infinite;
+    margin: 10px 0 15px;
+    animation: lockFloat 2.5s ease-in-out infinite;
 }
 
 @keyframes lockFloat {
     50% { transform: translateY(-8px) rotate(5deg); }
 }
 
-h1 {
-    color: #b96e91;
-    font-size: 28px;
-    margin-bottom: 12px;
-}
-
-.subtitle {
-    color: #b28a9e;
-    font-size: 13px;
-    margin-bottom: 25px;
-}
-
-input {
+.code-input {
     width: 100%;
-    max-width: 280px;
-    padding: 16px;
-    background: white;
-    border: 1px solid #f1c4d8;
-    border-radius: 15px;
-    text-align: center;
-    font-family: inherit;
-    font-size: 22px;
+    border: 2px solid #f3bfd6;
+    border-radius: 16px;
+    padding: 15px;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 25px;
     letter-spacing: 12px;
-    color: #b96e91;
+    text-align: center;
+    color: #a6537c;
+    background: rgba(255,255,255,.8);
     outline: none;
+    margin: 12px 0;
+    transition: .25s;
 }
 
-input:focus {
-    border-color: #d98cac;
-    box-shadow: 0 0 0 4px #fbe5ef;
+.code-input:focus {
+    border-color: #d77da6;
+    box-shadow: 0 0 0 4px rgba(215,125,166,.13);
 }
 
 button {
     border: none;
-    background: linear-gradient(135deg, #ed9cbd, #c7799e);
-    color: white;
-    padding: 14px 28px;
-    border-radius: 40px;
-    font-family: inherit;
-    font-weight: 700;
     cursor: pointer;
-    margin-top: 20px;
-    transition: .3s;
-    box-shadow: 0 8px 20px rgba(190, 112, 149, .2);
+    font-family: 'Cairo', sans-serif;
+    transition: transform .2s, box-shadow .2s;
 }
 
 button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 25px rgba(190, 112, 149, .3);
+    transform: translateY(-2px);
+}
+
+.unlock-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #e994ba, #cf75a1);
+    color: white;
+    font-size: 16px;
+    font-weight: 800;
+    box-shadow: 0 7px 18px rgba(193, 91, 139, .23);
 }
 
 .error {
-    min-height: 20px;
-    color: #c15e81;
-    font-size: 12px;
-    margin-top: 13px;
+    color: #c44e79;
+    font-size: 13px;
+    min-height: 22px;
+    margin-top: 8px;
 }
 
 #birthday {
     display: none;
-    animation: reveal 1.2s cubic-bezier(.2,.8,.2,1) both;
 }
 
-@keyframes reveal {
-    from {
-        opacity: 0;
-        transform: translateY(45px) scale(.9);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
+#birthday.show {
+    display: block;
+    animation: cardOpen 1.1s cubic-bezier(.2,.8,.2,1) both;
 }
 
-.ribbon {
-    display: inline-block;
-    background: #fbe0ec;
-    color: #b96e91;
-    padding: 9px 20px;
-    border-radius: 40px;
-    font-size: 10px;
-    letter-spacing: 4px;
-    margin-bottom: 20px;
+@keyframes cardOpen {
+    0% { opacity: 0; transform: translateY(35px) scale(.85) rotateX(12deg); }
+    65% { opacity: 1; transform: translateY(-7px) scale(1.02); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.kitty-face {
+.kitty-area {
     position: relative;
-    width: 120px;
-    height: 94px;
-    background: #fff;
-    border: 3px solid #79565e;
-    border-radius: 48% 48% 43% 43%;
-    margin: 10px auto 25px;
+    width: 145px;
+    height: 125px;
+    margin: 0 auto 12px;
     animation: kittyFloat 3s ease-in-out infinite;
-    box-shadow: 0 8px 20px rgba(180, 105, 140, .12);
 }
 
 @keyframes kittyFloat {
-    50% { transform: translateY(-9px); }
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.kitty-head {
+    position: absolute;
+    width: 108px;
+    height: 88px;
+    background: #fff;
+    border: 3px solid #e8a8c4;
+    border-radius: 47% 47% 43% 43%;
+    top: 26px;
+    left: 18px;
+    box-shadow: 0 5px 12px rgba(180, 96, 133, .12);
 }
 
 .ear {
     position: absolute;
-    top: -15px;
-    width: 37px;
-    height: 37px;
+    width: 35px;
+    height: 35px;
     background: white;
-    border: 3px solid #79565e;
+    border: 3px solid #e8a8c4;
+    top: -12px;
     transform: rotate(45deg);
+    border-radius: 5px 14px 3px 5px;
     z-index: -1;
 }
 
-.ear.left { left: 3px; }
-.ear.right { right: 3px; }
+.ear.left { left: 5px; }
+.ear.right { right: 5px; }
 
 .eye {
     position: absolute;
     top: 38px;
     width: 7px;
-    height: 12px;
-    background: #44333a;
+    height: 11px;
+    background: #493b42;
     border-radius: 50%;
 }
 
-.eye.left { left: 29px; }
-.eye.right { right: 29px; }
+.eye.left { left: 27px; }
+.eye.right { right: 27px; }
 
 .nose {
     position: absolute;
     top: 49px;
-    left: 50%;
-    transform: translateX(-50%);
+    left: 48px;
     width: 10px;
     height: 7px;
-    background: #f4c34d;
+    background: #f3bd55;
     border-radius: 50%;
 }
 
 .whisker {
     position: absolute;
-    width: 23px;
+    width: 19px;
     height: 2px;
-    background: #79565e;
+    background: #777;
     top: 55px;
 }
 
-.w1 { left: -14px; transform: rotate(10deg); }
-.w2 { left: -14px; top: 65px; transform: rotate(-10deg); }
-.w3 { right: -14px; transform: rotate(-10deg); }
-.w4 { right: -14px; top: 65px; transform: rotate(10deg); }
+.w1 { left: 5px; transform: rotate(10deg); }
+.w2 { left: 4px; top: 64px; transform: rotate(-10deg); }
+.w3 { right: 5px; transform: rotate(-10deg); }
+.w4 { right: 4px; top: 64px; transform: rotate(10deg); }
 
-.bow-decoration {
+.kitty-bow {
     position: absolute;
-    right: -19px;
-    top: -15px;
+    right: 3px;
+    top: 9px;
+    z-index: 3;
     width: 37px;
-    height: 27px;
-    background: #f28bb2;
-    border-radius: 50%;
-    transform: rotate(-15deg);
+    height: 25px;
 }
 
-.bow-decoration::before,
-.bow-decoration::after {
+.kitty-bow::before,
+.kitty-bow::after {
     content: "";
     position: absolute;
-    top: 2px;
-    width: 23px;
-    height: 23px;
-    background: #f28bb2;
-    border-radius: 50% 50% 5px 50%;
+    width: 18px;
+    height: 19px;
+    background: #f47cac;
+    border: 2px solid #d85e91;
+    border-radius: 70% 25% 70% 25%;
 }
 
-.bow-decoration::before {
-    left: -14px;
-    transform: rotate(-30deg);
+.kitty-bow::before {
+    left: 0;
+    transform: rotate(-25deg);
 }
 
-.bow-decoration::after {
-    right: -14px;
-    transform: rotate(30deg);
+.kitty-bow::after {
+    right: 0;
+    transform: rotate(25deg) scaleX(-1);
 }
 
-#birthday h2 {
-    font-size: 30px;
-    color: #b96e91;
-    margin-bottom: 22px;
+.kitty-bow span {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: #e65c94;
+    border-radius: 50%;
+    left: 13px;
+    top: 7px;
+    z-index: 2;
+}
+
+.birthday-title {
+    font-size: clamp(25px, 7vw, 34px);
+    color: #c45f91;
+    margin: 8px 0 5px;
 }
 
 .message {
-    direction: rtl;
-    font-family: 'Amiri', serif;
-    font-size: 22px;
-    line-height: 2;
-    color: #795268;
+    line-height: 2.15;
+    font-size: 15px;
+    color: #86556e;
+    margin-top: 17px;
+    text-align: center;
 }
 
 .message p {
-    margin-bottom: 13px;
-}
-
-.message p:first-child {
-    color: #b26386;
-    font-weight: bold;
+    margin: 12px 0;
 }
 
 .signature {
-    margin-top: 25px;
-    color: #b56f90;
-    font-size: 17px;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 22px;
+    color: #c45f91;
+    margin-top: 22px;
+    direction: ltr;
 }
 
-.music-button {
-    margin-top: 25px;
+.music-btn {
+    margin-top: 22px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    background: linear-gradient(135deg, #e994ba, #cf75a1);
+    box-shadow: 0 6px 16px rgba(193, 91, 139, .2);
 }
 
-.music-status {
-    min-height: 18px;
-    margin-top: 12px;
-    font-size: 11px;
-    color: #b28a9e;
+.music-note {
+    font-size: 12px;
+    color: #b47b96;
+    margin-top: 9px;
 }
 
 .footer {
-    margin-top: 28px;
-    font-size: 9px;
-    letter-spacing: 3px;
-    color: #c18ba5;
+    margin-top: 20px;
+    color: #bd83a0;
+    font-family: 'Baloo 2', sans-serif;
+    font-size: 12px;
+    direction: ltr;
 }
 
-.floating {
+.particle {
     position: fixed;
-    bottom: -35px;
-    pointer-events: none;
+    bottom: -30px;
     z-index: 5;
-    animation: floatUp linear forwards;
+    pointer-events: none;
+    animation: rise 5s linear forwards;
 }
 
-@keyframes floatUp {
-    to {
-        transform: translateY(-110vh) rotate(360deg);
-        opacity: 0;
-    }
+@keyframes rise {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
 }
 
-@media(max-width: 480px) {
-    .panel, #birthday {
-        padding: 30px 20px;
-    }
-
-    .message { font-size: 20px; }
+@media(max-width: 420px) {
+    .panel { padding: 27px 18px; }
+    .message { font-size: 14px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="world" id="world"></div>
+<div class="decoration d1">🎀</div>
+<div class="decoration d2">♡</div>
+<div class="decoration d3">🌸</div>
+<div class="decoration d4">🎀</div>
+<div class="decoration d5">✧</div>
+<div class="decoration d6">♡</div>
 
-<div class="page">
+<main class="container">
 
-    <main class="panel" id="lockPanel">
-
-        <div class="small-label">WELCOME TO A LITTLE PINK WORLD</div>
-
-        <div class="lock">🎀</div>
-
-        <h1>Someone has a surprise ♡</h1>
-
-        <p class="subtitle">
-            A little secret is waiting just for you.
-        </p>
+    <section class="panel" id="lockScreen">
+        <div class="small-label">A LITTLE SURPRISE FOR YOU</div>
+        <div class="lock-icon">🔒</div>
+        <h1>عندنا لك مفاجأة!</h1>
+        <p class="subtitle">بس لازم تعرفين الرقم السري أول ♡</p>
 
         <input
-            id="secretCode"
+            id="code"
+            class="code-input"
             type="password"
-            maxlength="4"
             inputmode="numeric"
+            maxlength="4"
             placeholder="••••"
             autocomplete="off"
         >
 
-        <br>
-
-        <button onclick="unlockCard()">
-            Open your surprise ♡
+        <button class="unlock-btn" onclick="unlockCard()">
+            افتحي مفاجأتك 🎀
         </button>
 
-        <p class="error" id="error"></p>
+        <div class="error" id="error"></div>
+        <div class="footer">made with love ♡</div>
+    </section>
 
-        <div class="footer">MADE WITH LOVE · SFSQ</div>
+    <section class="panel" id="birthday">
 
-    </main>
+        <div class="small-label">A SPECIAL DAY FOR SOMEONE SPECIAL</div>
 
-    <section id="birthday">
-
-        <div class="ribbon">A SPECIAL DAY ♡</div>
-
-        <div class="kitty-face">
-            <div class="ear left"></div>
-            <div class="ear right"></div>
-            <div class="eye left"></div>
-            <div class="eye right"></div>
-            <div class="nose"></div>
-            <div class="whisker w1"></div>
-            <div class="whisker w2"></div>
-            <div class="whisker w3"></div>
-            <div class="whisker w4"></div>
-            <div class="bow-decoration"></div>
+        <div class="kitty-area">
+            <div class="kitty-head">
+                <div class="ear left"></div>
+                <div class="ear right"></div>
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="nose"></div>
+                <div class="whisker w1"></div>
+                <div class="whisker w2"></div>
+                <div class="whisker w3"></div>
+                <div class="whisker w4"></div>
+            </div>
+            <div class="kitty-bow"><span></span></div>
         </div>
 
-        <h2>Happy Birthday ♡</h2>
+        <h1 class="birthday-title">كل عام وأنتِ بخير يا عيوش! 🎂</h1>
 
         <div class="message">
-
             <p>يا عيوش، كل عام وأنتِ بخير يا قلبي! 💗</p>
 
             <p>
@@ -459,147 +436,110 @@ button:hover {
             </p>
 
             <p>
-                تستاهلين كل خير، وأتمنى لك أيام تجي أحلى
-                من اللي تتخيلينها، وذكريات تضحكين كل ما تذكرتيها.
+                تستاهلين كل خير، وأتمنى لك أيام تجي أحلى من اللي تتخيلينها،
+                وذكريات تضحكين كل ما تذكرتيها.
             </p>
 
             <p>
                 ومهما قلت، ما يوفيك حقك. انبسطي بيومك،
                 وعيشيه على كيفك، لأن اليوم يومك! 🫶
             </p>
-
         </div>
 
         <div class="signature">SFSQ ♡</div>
 
-        <button class="music-button" id="musicButton" onclick="toggleMusic()">
+        <button class="music-btn" id="musicButton" onclick="toggleMusic()">
             ♫ Play your birthday song
         </button>
 
-        <div class="music-status" id="musicStatus">
-            A little melody made for your special day ♡
-        </div>
+        <p class="music-note" id="musicNote">
+            اضغطي لتشغيل الأغنية ♡
+        </p>
 
-        <div class="footer">YOU DESERVE ALL THE HAPPINESS</div>
+        <audio id="birthdayMusic" loop preload="none">
+            <source src="./birthday-song.wav" type="audio/wav">
+        </audio>
+
+        <div class="footer">a little birthday magic ♡</div>
 
     </section>
 
-</div>
-
-<audio id="birthdayMusic" loop preload="none">
-    <source src="./birthday-song.wave" type="audio/wav">
-</audio>
+</main>
 
 <script>
-const world = document.getElementById("world");
+const SECRET_CODE = "2122";
 
-const decorations = [
-    ["🎀", "bow", "5%", "8%"],
-    ["♡", "heart", "16%", "25%"],
-    ["✧", "star", "80%", "15%"],
-    ["🎀", "bow", "87%", "55%"],
-    ["♡", "heart", "8%", "75%"],
-    ["✧", "star", "72%", "83%"],
-    ["♡", "heart", "45%", "10%"],
-    ["🎀", "bow", "60%", "70%"],
-    ["✧", "star", "30%", "88%"],
-    ["♡", "heart", "92%", "30%"]
-];
+function unlockCard() {
+    const input = document.getElementById("code");
+    const error = document.getElementById("error");
 
-decorations.forEach((item, index) => {
-    const element = document.createElement("div");
-    element.className = "world-item " + item[1];
-    element.textContent = item[0];
-    element.style.left = item[2];
-    element.style.top = item[3];
-    element.style.animationDelay = (index * .4) + "s";
-    world.appendChild(element);
-});
+    if (input.value === SECRET_CODE) {
+        document.getElementById("lockScreen").style.display = "none";
 
-for (let i = 0; i < 5; i++) {
-    const cloud = document.createElement("div");
-    cloud.className = "world-item cloud";
-    cloud.style.left = (i * 24 - 5) + "%";
-    cloud.style.top = (15 + (i % 2) * 65) + "%";
-    cloud.style.animationDelay = (i * .8) + "s";
-    world.appendChild(cloud);
+        const birthday = document.getElementById("birthday");
+        birthday.classList.add("show");
+
+        celebrate();
+    } else {
+        error.textContent = "مو هذا الرقم، جربي مرة ثانية ♡";
+        input.value = "";
+        input.focus();
+    }
 }
+
+document.getElementById("code").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        unlockCard();
+    }
+});
 
 const music = document.getElementById("birthdayMusic");
 const musicButton = document.getElementById("musicButton");
-const musicStatus = document.getElementById("musicStatus");
+const musicNote = document.getElementById("musicNote");
 
-function unlockCard() {
-    const code = document.getElementById("secretCode").value;
-    const error = document.getElementById("error");
+let musicPlaying = false;
 
-    if (code !== "2122") {
-        error.textContent = "Oops! That's not the secret code ♡";
-        return;
-    }
-
-    document.getElementById("lockPanel").style.display = "none";
-    document.getElementById("birthday").style.display = "block";
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-
-    celebration();
-}
-
-document.getElementById("secretCode").addEventListener("keydown", function(event) {
-    if (event.key === "Enter") unlockCard();
-});
-
-document.addEventListener("keydown", function(event) {
-    if (event.ctrlKey && event.shiftKey && event.key.toLowerCase() === "u") {
-        event.preventDefault();
-        document.getElementById("secretCode").focus();
-    }
-});
-
-function toggleMusic() {
-    if (music.paused) {
-        music.volume = 0.5;
-
-        music.play().then(() => {
-            musicButton.textContent = "♫ Pause music";
-            musicStatus.textContent = "Playing your birthday melody ♡";
-        }).catch(() => {
-            musicStatus.textContent = "Couldn't load the song. Check birthday-song.wave ♡";
-        });
+async function toggleMusic() {
+    if (!musicPlaying) {
+        try {
+            await music.play();
+            musicPlaying = true;
+            musicButton.textContent = "Ⅱ Pause your birthday song";
+            musicNote.textContent = "Enjoy your little birthday song ♡";
+        } catch (error) {
+            musicNote.textContent = "Couldn't load the song. Check birthday-song.wav ♡";
+            console.error("Music error:", error);
+        }
     } else {
         music.pause();
+        musicPlaying = false;
         musicButton.textContent = "♫ Play your birthday song";
-        musicStatus.textContent = "Music paused ♡";
+        musicNote.textContent = "اضغطي لتشغيل الأغنية ♡";
     }
 }
 
-music.addEventListener("ended", () => {
-    musicButton.textContent = "♫ Play your birthday song";
+music.addEventListener("error", function() {
+    musicNote.textContent = "Couldn't load the song. Check birthday-song.wav ♡";
 });
 
-music.addEventListener("error", () => {
-    musicStatus.textContent = "Couldn't load the song. Check birthday-song.wave ♡";
-});
+function celebrate() {
+    const decorations = ["💗", "🎀", "🦋", "🌸", "♡", "✧", "💕"];
 
-function celebration() {
-    const symbols = ["♡", "✿", "✨", "♥", "🦋", "🎀"];
-
-    for (let i = 0; i < 55; i++) {
+    for (let i = 0; i < 45; i++) {
         setTimeout(() => {
-            const item = document.createElement("div");
-            item.className = "floating";
-            item.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            const particle = document.createElement("div");
+            particle.className = "particle";
+            particle.textContent =
+                decorations[Math.floor(Math.random() * decorations.length)];
 
-            item.style.left = Math.random() * 100 + "vw";
-            item.style.fontSize = (15 + Math.random() * 22) + "px";
-            item.style.color = ["#e99abb", "#f2b8cf", "#ffffff"][Math.floor(Math.random() * 3)];
-            item.style.animationDuration = (4 + Math.random() * 5) + "s";
+            particle.style.left = Math.random() * 100 + "vw";
+            particle.style.fontSize = (15 + Math.random() * 22) + "px";
+            particle.style.animationDuration = (3 + Math.random() * 4) + "s";
 
-            document.body.appendChild(item);
+            document.body.appendChild(particle);
 
-            setTimeout(() => item.remove(), 9500);
-        }, i * 100);
+            setTimeout(() => particle.remove(), 7500);
+        }, i * 90);
     }
 }
 </script>
