@@ -4,11 +4,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Secret </title>
+<title>A Little Secret ♡</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -17,385 +15,464 @@
     box-sizing: border-box;
 }
 
+:root {
+    --pink: #e9a5c3;
+    --dark-pink: #b75f89;
+    --soft: #fff0f6;
+    --text: #97516f;
+}
+
 body {
     min-height: 100vh;
+    overflow-x: hidden;
     font-family: 'Baloo 2', cursive;
+    color: var(--text);
     background:
-        radial-gradient(circle, rgba(255,255,255,.55) 1.5px, transparent 2px),
-        linear-gradient(135deg, #ffe0ed, #ffc4dc, #f9d5eb, #ffd9e9);
-    background-size: 28px 28px, cover;
+        radial-gradient(circle at 15% 20%, #fff8fb 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 75%, #fff8fb 0 2px, transparent 3px),
+        linear-gradient(145deg, #ffeaf3, #f8c8dc, #fce4ef);
+    background-size: 45px 45px, 60px 60px, cover;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow-x: hidden;
-    padding: 25px;
-    color: #a34d78;
+    padding: 25px 15px;
 }
 
-.decoration {
-    position: fixed;
-    pointer-events: none;
-    user-select: none;
-    animation: float 5s ease-in-out infinite;
-    z-index: 0;
-}
-
-.d1 { top: 8%; left: 8%; font-size: 42px; }
-.d2 { top: 17%; right: 10%; font-size: 35px; animation-delay: 1s; }
-.d3 { bottom: 12%; left: 12%; font-size: 38px; animation-delay: 2s; }
-.d4 { bottom: 15%; right: 9%; font-size: 45px; animation-delay: .5s; }
-.d5 { top: 48%; left: 4%; font-size: 27px; animation-delay: 1.5s; }
-.d6 { top: 65%; right: 5%; font-size: 30px; animation-delay: 2.5s; }
-
-@keyframes float {
-    0%, 100% { transform: translateY(0) rotate(-5deg); }
-    50% { transform: translateY(-18px) rotate(8deg); }
-}
-
-.panel {
+.page {
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
     position: relative;
     z-index: 2;
-    width: 100%;
-    max-width: 510px;
-    padding: 42px 30px;
-    text-align: center;
-    border: 2px solid rgba(255,255,255,.8);
-    border-radius: 32px;
-    background: rgba(255,255,255,.48);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 18px 55px rgba(190, 91, 139, .18);
 }
 
-.small-label {
-    color: #c16b96;
-    font-size: 12px;
+.top-label {
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 3px;
+    letter-spacing: 4px;
+    color: #bd7898;
     margin-bottom: 12px;
 }
 
-.preparing-icon {
-    font-size: 62px;
-    margin: 8px 0;
-    animation: bow 3s ease-in-out infinite;
-}
-
-@keyframes bow {
-    0%, 100% { transform: rotate(-7deg) scale(1); }
-    50% { transform: rotate(7deg) scale(1.08); }
-}
-
 h1 {
-    color: #b94f82;
-    font-size: clamp(27px, 6vw, 36px);
-    line-height: 1.2;
-    margin: 8px 0 12px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 7vw, 46px);
+    font-weight: 500;
+    color: #a9507b;
+    margin-bottom: 8px;
 }
 
 .subtitle {
-    color: #a66b89;
     font-size: 16px;
+    color: #a76c89;
     margin-bottom: 28px;
 }
 
-.countdown {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 9px;
-    margin: 25px 0 30px;
+.scene {
+    position: relative;
+    min-height: 340px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.count-box {
-    background: rgba(255,255,255,.72);
-    border: 1px solid rgba(255,255,255,.9);
-    border-radius: 17px;
-    padding: 14px 4px;
-    box-shadow: 0 5px 15px rgba(194, 103, 148, .08);
+/* ENVELOPE */
+
+.envelope {
+    position: relative;
+    width: min(340px, 85vw);
+    height: 220px;
+    cursor: pointer;
+    filter: drop-shadow(0 18px 20px rgba(174, 87, 126, .18));
+    transition: transform .4s ease;
 }
 
-.count-number {
-    display: block;
-    font-size: clamp(22px, 5vw, 30px);
-    font-weight: 800;
-    color: #c25389;
-    line-height: 1.2;
+.envelope:hover {
+    transform: translateY(-7px);
 }
 
-.count-name {
-    display: block;
-    font-size: 10px;
-    letter-spacing: 1px;
-    color: #bd83a0;
-    margin-top: 5px;
-    font-weight: 700;
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #e9a8c4;
+    border-radius: 12px;
 }
 
-.unlock-btn {
-    width: 100%;
-    padding: 15px 20px;
-    border: none;
-    border-radius: 18px;
-    background: #e9a8c8;
+.letter-preview {
+    position: absolute;
+    left: 6%;
+    width: 88%;
+    height: 88%;
+    bottom: 5%;
+    background: #fffafc;
+    border-radius: 8px;
+    transition: transform 1.2s ease;
+}
+
+.letter-preview::before {
+    content: "A little secret ♡";
+    font-family: 'Playfair Display', serif;
+    color: #c17b9e;
+    font-size: 22px;
+    position: absolute;
+    top: 35px;
+    left: 0;
+    right: 0;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #f5bfd5, #e69abb);
+    clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+}
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #f8d0e0;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 4;
+}
+
+.seal {
+    position: absolute;
+    width: 57px;
+    height: 57px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff0f6, #d77ca7);
     color: white;
-    font-family: inherit;
-    font-size: 17px;
-    font-weight: 800;
-    cursor: not-allowed;
-    opacity: .8;
-    box-shadow: 0 7px 18px rgba(190, 91, 139, .15);
+    font-size: 26px;
+    display: grid;
+    place-items: center;
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    box-shadow: 0 4px 15px rgba(170, 70, 115, .25);
+    border: 2px solid rgba(255,255,255,.7);
+    transition: opacity .4s ease;
 }
 
-.locked-label {
-    margin-top: 17px;
-    color: #bd7298;
-    font-size: 12px;
-    letter-spacing: 3px;
-    font-weight: 800;
+.envelope-name {
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    right: 0;
+    z-index: 6;
+    color: #fff9fc;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    text-shadow: 0 2px 5px rgba(150,70,110,.2);
 }
 
-/* Birthday surprise remains hidden */
-#birthday {
+.open-hint {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #b66c90;
+    letter-spacing: 1px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .5; }
+}
+
+/* OPEN ANIMATION */
+
+.scene.opened .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.scene.opened .seal {
+    opacity: 0;
+}
+
+.scene.opened .letter-preview {
+    transform: translateY(-130px);
+    z-index: 6;
+}
+
+/* LETTER */
+
+.letter {
     display: none;
+    position: relative;
+    width: 100%;
+    background: rgba(255, 250, 252, .94);
+    border: 1px solid white;
+    border-radius: 25px;
+    padding: 38px 27px;
+    box-shadow: 0 20px 55px rgba(166, 83, 123, .16);
+    animation: letterAppear 1.2s ease forwards;
+    text-align: center;
 }
 
-.birthday-message {
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.letter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #b65c86;
+    margin-bottom: 18px;
+}
+
+.letter .arabic {
     direction: rtl;
     text-align: right;
-    color: #985071;
+    font-size: 18px;
     line-height: 2.1;
-    font-size: 17px;
+    color: #86516a;
 }
 
-.birthday-message h2 {
-    text-align: center;
-    color: #c25389;
-    margin-bottom: 20px;
+.letter .arabic p {
+    margin-bottom: 15px;
 }
 
-.hello-kitty {
-    position: relative;
-    width: 105px;
-    height: 90px;
-    background: #fff;
-    border: 3px solid #e9b5ce;
-    border-radius: 48% 48% 45% 45%;
-    margin: 25px auto;
+.flower-divider {
+    color: #d68eae;
+    font-size: 22px;
+    margin: 18px 0;
 }
 
-.hello-kitty::before,
-.hello-kitty::after {
-    content: "";
-    position: absolute;
-    top: -15px;
-    width: 32px;
-    height: 36px;
-    background: white;
-    border: 3px solid #e9b5ce;
-    z-index: -1;
-}
-
-.hello-kitty::before {
-    left: 5px;
-    transform: rotate(-25deg);
-    border-radius: 5px 20px 4px 20px;
-}
-
-.hello-kitty::after {
-    right: 5px;
-    transform: rotate(25deg);
-    border-radius: 20px 5px 20px 4px;
-}
-
-.eye {
-    position: absolute;
-    top: 39px;
-    width: 7px;
-    height: 11px;
-    border-radius: 50%;
-    background: #333;
-}
-
-.eye.left { left: 27px; }
-.eye.right { right: 27px; }
-
-.nose {
-    position: absolute;
-    top: 49px;
-    left: 45px;
-    width: 12px;
-    height: 8px;
-    border-radius: 50%;
-    background: #f3c34e;
-}
-
-.whisker {
-    position: absolute;
-    top: 55px;
-    width: 20px;
-    height: 1px;
-    background: #777;
-}
-
-.whisker.left { left: 3px; transform: rotate(10deg); }
-.whisker.right { right: 3px; transform: rotate(-10deg); }
-
-.kitty-bow {
-    position: absolute;
-    top: -15px;
-    right: -12px;
-    font-size: 33px;
-    z-index: 2;
-}
-
-.final-message {
-    opacity: 0;
-    animation: fadeIn 2s ease forwards;
-    animation-delay: 9s;
-}
-
-@keyframes fadeIn {
-    to { opacity: 1; }
-}
-
-.footer {
-    color: #c17b9e;
-    font-size: 12px;
+.signature {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: #b75f89;
     margin-top: 25px;
-    letter-spacing: 1px;
 }
 
-@media (max-width: 420px) {
-    .panel { padding: 32px 18px; }
-    .countdown { gap: 6px; }
-    .count-box { padding: 12px 2px; }
-    .count-name { font-size: 8px; }
+/* FLOATING DECORATIONS */
+
+.particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 10;
+    animation: floatUp 5s ease-out forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(.5) rotate(0);
+    }
+    15% { opacity: 1; }
+    100% {
+        opacity: 0;
+        transform: translateY(-85vh) scale(1.3) rotate(35deg);
+    }
+}
+
+.corner-flower {
+    position: fixed;
+    font-size: 34px;
+    opacity: .7;
+    pointer-events: none;
+    animation: gentleFloat 6s ease-in-out infinite;
+}
+
+.flower-one { top: 7%; left: 6%; }
+.flower-two { bottom: 7%; right: 7%; animation-delay: 2s; }
+.flower-three { top: 18%; right: 8%; animation-delay: 1s; }
+
+@keyframes gentleFloat {
+    50% { transform: translateY(-15px) rotate(12deg); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media(max-width: 420px) {
+    .scene { min-height: 300px; }
+    .letter { padding: 30px 20px; }
+    .letter .arabic { font-size: 16px; }
 }
 </style>
 </head>
 
 <body>
 
-<div class="decoration d1">🎀</div>
-<div class="decoration d2">♡</div>
-<div class="decoration d3">🌸</div>
-<div class="decoration d4">🎀</div>
-<div class="decoration d5">✨</div>
-<div class="decoration d6">💗</div>
+<div class="corner-flower flower-one">🌸</div>
+<div class="corner-flower flower-two">🦋</div>
+<div class="corner-flower flower-three">✨</div>
 
-<section class="panel" id="lockScreen">
-    <div class="small-label">Something is being prepared</div>
+<main class="page">
 
-    <div class="preparing-icon">🎀</div>
+    <!-- SECRET TEASER -->
+    <section id="teaser">
 
-    <h1>Something special awaits!</h1>
+        <div class="top-label">A PRIVATE LITTLE MYSTERY</div>
 
-    <p class="subtitle">
-        This Secret will unlock when the Right Time is up ♡
-    </p>
+        <h1>Something is waiting...</h1>
 
-    <div class="countdown">
-        <div class="count-box">
-            <span class="count-number" id="days">00</span>
-            <span class="count-name">DAYS</span>
-        </div>
-
-        <div class="count-box">
-            <span class="count-number" id="hours">00</span>
-            <span class="count-name">HOURS</span>
-        </div>
-
-        <div class="count-box">
-            <span class="count-number" id="minutes">00</span>
-            <span class="count-name">MINUTES</span>
-        </div>
-
-        <div class="count-box">
-            <span class="count-number" id="seconds">00</span>
-            <span class="count-name">SECONDS</span>
-        </div>
-    </div>
-
-    <button class="unlock-btn" disabled>
-        🔒 In Prepare 🧙‍♀️
-    </button>
-
-    <div class="locked-label">🔴 NOT YET!</div>
-</section>
-
-<section class="panel" id="birthday">
-    <div class="small-label">HAPPY BIRTHDAY ♡</div>
-
-    <div class="preparing-icon">🎀</div>
-
-    <div class="hello-kitty">
-        <div class="kitty-bow">🎀</div>
-        <div class="eye left"></div>
-        <div class="eye right"></div>
-        <div class="nose"></div>
-        <div class="whisker left"></div>
-        <div class="whisker right"></div>
-    </div>
-
-    <div class="birthday-message">
-        <h2> </h2>
-
-        <p>
-            إ
-
-
----
+        <p class="subtitle">
+            A little secret is being prepared for you. ♡
         </p>
 
-        <p class="final-message">
-        ،
-         
+        <div class="scene" id="scene">
+
+            <div class="envelope" id="envelope" onclick="openLetter()">
+
+                <div class="envelope-back"></div>
+
+                <div class="letter-preview"></div>
+
+                <div class="envelope-front"></div>
+
+                <div class="envelope-flap"></div>
+
+                <div class="seal">♡</div>
+
+                <div class="envelope-name">For Ayoush</div>
+
+            </div>
+
+        </div>
+
+        <p class="open-hint" id="hint">
+            ✧ Tap the envelope to discover your surprise ✧
         </p>
-    </div>
 
-    <div class="footer">a little birthday magic ♡</div>
+    </section>
 
-    <p style="margin-top:15px;color:#c16b96;font-weight:800;">
-        SFSQ ♡
-    </p>
-</section>
+    <!-- SECRET LETTER -->
+    <section class="letter" id="letter">
+
+        <div class="top-label">A LITTLE SOMETHING FOR YOU</div>
+
+        <h2>كل عام وأنتِ بخير يا عيوش ♡</h2>
+
+        <div class="flower-divider">✿ ✧ 🌷 ✧ ✿</div>
+
+        <div class="arabic">
+
+            <p>
+                يا عيوش، أتمنى لك من قلبي سنة جديدة مليانة
+                فرح وراحة وأيام حلوة، سنة تتحقق فيها أمنياتك
+                وتعيشين فيها لحظات تستاهلينها.
+            </p>
+
+            <p>
+                أتمنى دايم تلقين سبب يضحكك، وأتمنى إن كل
+                يوم جاي يحمل لك شيء أجمل من اللي قبله.
+                تستاهلين كل خير وكل شيء يفرّح قلبك.
+            </p>
+
+            <p>
+                وخليك دايم عارفة إنك إذا احتجتي أي شيء،
+                أنا موجود. لا تترددين أبدًا.
+            </p>
+
+            <p class="delayed">
+                وأخيرًا، أتمنى هالهدية البسيطة تكون ذكرى
+                حلوة تخلّيك تبتسمين كل ما تذكرتيها. ♡
+            </p>
+
+        </div>
+
+        <div class="flower-divider">🦋 ✧ 🌸 ✧ 🦋</div>
+
+        <div class="signature">SFSQ ♡</div>
+
+    </section>
+
+</main>
 
 <script>
-function updateCountdown() {
-    const birthdayDate = new Date(2027, 2, 14, 0, 0, 0);
-    const now = new Date();
-    const difference = birthdayDate - now;
 
-    if (difference <= 0) {
-        document.getElementById("days").textContent = "00";
-        document.getElementById("hours").textContent = "00";
-        document.getElementById("minutes").textContent = "00";
-        document.getElementById("seconds").textContent = "00";
+/* TEST MODE:
+   true  = open the envelope immediately when clicked
+   false = keep it closed until the chosen date
+*/
+
+const TEST_MODE = true;
+
+const UNLOCK_DATE = new Date(2027, 2, 14, 0, 0, 0);
+
+let alreadyOpened = false;
+
+function openLetter() {
+
+    if (alreadyOpened) return;
+
+    if (!TEST_MODE && new Date() < UNLOCK_DATE) {
+        document.getElementById("hint").textContent =
+            "Not just yet... some secrets need time. ♡";
         return;
     }
 
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((difference / (1000 * 60)) % 60);
-    const seconds = Math.floor((difference / 1000) % 60);
+    alreadyOpened = true;
 
-    document.getElementById("days").textContent =
-        String(days).padStart(2, "0");
+    const scene = document.getElementById("scene");
+    const teaser = document.getElementById("teaser");
+    const letter = document.getElementById("letter");
 
-    document.getElementById("hours").textContent =
-        String(hours).padStart(2, "0");
+    scene.classList.add("opened");
 
-    document.getElementById("minutes").textContent =
-        String(minutes).padStart(2, "0");
+    document.getElementById("hint").classList.add("hidden");
 
-    document.getElementById("seconds").textContent =
-        String(seconds).padStart(2, "0");
+    createMagic();
+
+    setTimeout(() => {
+        teaser.classList.add("hidden");
+        letter.style.display = "block";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+        createMagic();
+    }, 1300);
 }
 
-updateCountdown();
-setInterval(updateCountdown, 1000);
+function createMagic() {
 
-/* THE SURPRISE BUTTON STAYS LOCKED */
+    const decorations = ["🦋", "💗", "🌸", "✨", "♡", "🌷"];
+
+    for (let i = 0; i < 32; i++) {
+
+        setTimeout(() => {
+
+            const particle = document.createElement("div");
+
+            particle.className = "particle";
+
+            particle.textContent =
+                decorations[Math.floor(Math.random() * decorations.length)];
+
+            particle.style.left = Math.random() * 100 + "vw";
+            particle.style.top = (60 + Math.random() * 40) + "vh";
+            particle.style.fontSize = (15 + Math.random() * 22) + "px";
+            particle.style.animationDuration = (3 + Math.random() * 3) + "s";
+
+            document.body.appendChild(particle);
+
+            setTimeout(() => {
+                particle.remove();
+            }, 6000);
+
+        }, i * 100);
+
+    }
+}
+
 </script>
 
 </body>
