@@ -167,7 +167,6 @@ h1 {
     color: #fff9fc;
     font-family: 'Playfair Display', serif;
     font-size: 22px;
-    text-shadow: 0 2px 5px rgba(150,70,110,.2);
 }
 
 .open-hint {
@@ -255,6 +254,20 @@ h1 {
     font-size: 20px;
     color: #b75f89;
     margin-top: 25px;
+}
+
+/* FINAL MESSAGE DELAY */
+
+.delayed {
+    opacity: 0;
+    animation: fadeIn 2s ease forwards;
+    animation-delay: 9s;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
 }
 
 /* FLOATING DECORATIONS */
@@ -377,6 +390,14 @@ h1 {
             <p>
                 وخليك دايم عارفة إنك إذا احتجتي أي شيء،
                 أنا موجود. لا تترددين أبدًا.
+            </p>
+
+            <p>
+                وبالمناسبة، سويت لك هالشيء خصيصًا عشان يكون لك
+                ذكرى حلوة تحتفظين فيها، مو بس لليوم، حتى للمستقبل.
+                يمكن بعد فترة ترجعين تفتحينه، وتشوفين كل هالتفاصيل
+                وتبتسمين، وتتذكرين إن فيه شخص أخذ من وقته وسوى لك
+                شيء مميز عشان يفرّحك. وأتمنى كل ما شفتيه تتذكريني بالخير. ♡
             </p>
 
             <p class="delayed">
